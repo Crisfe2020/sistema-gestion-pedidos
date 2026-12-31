@@ -1,575 +1,575 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="278" failures="0" errors="0" time="20.2604798">
-    <testsuite name="pruebas/integracion/api.test.js" timestamp="2026-12-31T17:48:11.274Z" hostname="LUISALFONSO" tests="13" failures="0" errors="0" skipped="0" time="5.9197516">
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; informa su salud y envía cabeceras de seguridad" time="0.0315774">
+<testsuites name="vitest tests" tests="278" failures="0" errors="0" time="14.3407776">
+    <testsuite name="pruebas/integracion/api.test.js" timestamp="2026-12-31T17:56:54.521Z" hostname="LUISALFONSO" tests="13" failures="0" errors="0" skipped="0" time="4.2886976">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; informa su salud y envía cabeceras de seguridad" time="0.0339473">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; responde 401 sin sesión" time="0.0179884">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; responde 401 sin sesión" time="0.0221314">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; crea, consulta y avanza un pedido" time="0.0407571">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; crea, consulta y avanza un pedido" time="0.0477783">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; la ruta manda sobre un id distinto en el cuerpo" time="0.0110216">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; la ruta manda sobre un id distinto en el cuerpo" time="0.0115471">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; trata un intento de inyección como texto" time="0.038855">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; trata un intento de inyección como texto" time="0.0369719">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; rechaza JSON dañado, cuerpos grandes y rutas inexistentes" time="0.0458608">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; rechaza JSON dañado, cuerpos grandes y rutas inexistentes" time="0.0486304">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; solo permite CORS a orígenes autorizados" time="0.0115263">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; solo permite CORS a orígenes autorizados" time="0.0211757">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; dos ventas simultáneas no superan las existencias" time="0.0186264">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; dos ventas simultáneas no superan las existencias" time="0.024239">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; RNF-01: el canal en vivo avisa sin enviar datos y respeta los permisos" time="0.0450849">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; RNF-01: el canal en vivo avisa sin enviar datos y respeta los permisos" time="0.0373892">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; conserva los datos al reiniciar" time="3.037247">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; conserva los datos al reiniciar" time="3.0444086">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; avisa si el puerto está ocupado" time="0.4030475">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; avisa si el puerto está ocupado" time="0.0180813">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; en producción crea solo el administrador indicado" time="0.6644625">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; en producción crea solo el administrador indicado" time="0.5064789">
         </testcase>
-        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; no revela el detalle de un error interno" time="0.0175626">
-        </testcase>
-    </testsuite>
-    <testsuite name="pruebas/integracion/externos.test.js" timestamp="2026-12-31T17:48:11.293Z" hostname="LUISALFONSO" tests="3" failures="0" errors="0" skipped="0" time="1.5212072">
-        <testcase classname="pruebas/integracion/externos.test.js" name="OSRM: convierte a minutos y kilómetros, y ante un fallo devuelve la estimación" time="0.2613369">
-        </testcase>
-        <testcase classname="pruebas/integracion/externos.test.js" name="Nominatim: busca en Colombia y tolera que no responda" time="0.0945147">
-        </testcase>
-        <testcase classname="pruebas/integracion/externos.test.js" name="envía los avisos pendientes una vez, con el enlace del cliente" time="1.1623976">
+        <testcase classname="pruebas/integracion/api.test.js" name="API HTTP &gt; no revela el detalle de un error interno" time="0.0147407">
         </testcase>
     </testsuite>
-    <testsuite name="pruebas/unitarias/geo.test.js" timestamp="2026-12-31T17:48:11.295Z" hostname="LUISALFONSO" tests="18" failures="0" errors="0" skipped="0" time="3.4369333">
-        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; mide distancias conocidas" time="0.003361">
+    <testsuite name="pruebas/integracion/externos.test.js" timestamp="2026-12-31T17:56:54.538Z" hostname="LUISALFONSO" tests="3" failures="0" errors="0" skipped="0" time="0.6346172">
+        <testcase classname="pruebas/integracion/externos.test.js" name="OSRM: convierte a minutos y kilómetros, y ante un fallo devuelve la estimación" time="0.2697761">
         </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; queda a menos de 5 % del óptimo exacto con 7 paradas" time="0.2206332">
+        <testcase classname="pruebas/integracion/externos.test.js" name="Nominatim: busca en Colombia y tolera que no responda" time="0.0976823">
         </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; RNF-02: ordena 50 paradas en menos de 5 segundos, sin perder ni repetir" time="3.186614">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; pone primero las paradas prioritarias" time="0.0043797">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; tarda más en hora pico" time="0.0007603">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; reparte todos los puntos en grupos parejos" time="0.005369">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; cra 15 # 42-10 → Carrera 15 # 42-10" time="0.0029699">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; KRA. 15 No. 42 - 10 → Carrera 15 # 42-10" time="0.0010381">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Cr15 #42-10 → Carrera 15 # 42-10" time="0.0003578">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; cl 100 nro 14 – 46 torre 2 → Calle 100 # 14-46 torre 2" time="0.0018849">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Av Cra 30 # 45A-12 → Avenida Carrera 30 # 45A-12" time="0.0002887">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; ac 26 # 59-51 → Avenida Calle 26 # 59-51" time="0.0001996">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Dg 40 sur n° 8 - 21 → Diagonal 40 sur # 8-21" time="0.0004616">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; tv 22 bis #60-15 → Transversal 22 bis # 60-15" time="0.0005654">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Av. Boyacá # 80-94 → Avenida Boyacá # 80-94" time="0.0004668">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Vereda El Salitre, finca 3 → Vereda El Salitre, finca 3" time="0.0006522">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt;  → " time="0.000355">
-        </testcase>
-        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; solo los celulares reciben WhatsApp" time="0.0009302">
+        <testcase classname="pruebas/integracion/externos.test.js" name="envía los avisos pendientes una vez, con el enlace del cliente" time="0.2650895">
         </testcase>
     </testsuite>
-    <testsuite name="pruebas/unitarias/migracion.test.js" timestamp="2026-12-31T17:48:11.304Z" hostname="LUISALFONSO" tests="2" failures="0" errors="0" skipped="0" time="0.0840241">
-        <testcase classname="pruebas/unitarias/migracion.test.js" name="actualiza una base SQLite de la versión 1.0 sin perder datos" time="0.0789756">
+    <testsuite name="pruebas/unitarias/geo.test.js" timestamp="2026-12-31T17:56:54.543Z" hostname="LUISALFONSO" tests="18" failures="0" errors="0" skipped="0" time="2.678383">
+        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; mide distancias conocidas" time="0.0023114">
         </testcase>
-        <testcase classname="pruebas/unitarias/migracion.test.js" name="actualiza los datos guardados en el navegador por la versión 1.0" time="0.0026941">
+        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; queda a menos de 5 % del óptimo exacto con 7 paradas" time="0.2118985">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; RNF-02: ordena 50 paradas en menos de 5 segundos, sin perder ni repetir" time="2.4364839">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; pone primero las paradas prioritarias" time="0.003069">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; tarda más en hora pico" time="0.0007231">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="optimización de rutas &gt; reparte todos los puntos en grupos parejos" time="0.0060562">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; cra 15 # 42-10 → Carrera 15 # 42-10" time="0.0024702">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; KRA. 15 No. 42 - 10 → Carrera 15 # 42-10" time="0.0014137">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Cr15 #42-10 → Carrera 15 # 42-10" time="0.0004219">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; cl 100 nro 14 – 46 torre 2 → Calle 100 # 14-46 torre 2" time="0.0013455">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Av Cra 30 # 45A-12 → Avenida Carrera 30 # 45A-12" time="0.0036641">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; ac 26 # 59-51 → Avenida Calle 26 # 59-51" time="0.0004483">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Dg 40 sur n° 8 - 21 → Diagonal 40 sur # 8-21" time="0.0004896">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; tv 22 bis #60-15 → Transversal 22 bis # 60-15" time="0.0016523">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Av. Boyacá # 80-94 → Avenida Boyacá # 80-94" time="0.0004626">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; Vereda El Salitre, finca 3 → Vereda El Salitre, finca 3" time="0.0003603">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt;  → " time="0.0003303">
+        </testcase>
+        <testcase classname="pruebas/unitarias/geo.test.js" name="direcciones colombianas &gt; solo los celulares reciben WhatsApp" time="0.0008614">
         </testcase>
     </testsuite>
-    <testsuite name="pruebas/unitarias/reglas.test.js" timestamp="2026-12-31T17:48:11.306Z" hostname="LUISALFONSO" tests="78" failures="0" errors="0" skipped="0" time="0.0883852">
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="calcularTotales &gt; suma líneas con distintas tasas de IVA" time="0.0058104">
+    <testsuite name="pruebas/unitarias/migracion.test.js" timestamp="2026-12-31T17:56:54.553Z" hostname="LUISALFONSO" tests="2" failures="0" errors="0" skipped="0" time="0.1525813">
+        <testcase classname="pruebas/unitarias/migracion.test.js" name="actualiza una base SQLite de la versión 1.0 sin perder datos" time="0.1442845">
         </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="calcularTotales &gt; aplica el descuento antes del IVA" time="0.0007572">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="calcularTotales &gt; redondea a pesos enteros" time="0.0005621">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="calcularTotales &gt; da cero con descuento total o sin líneas" time="0.0019798">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → pendiente" time="0.0007662">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → en_preparacion" time="0.0063817">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → listo" time="0.0003207">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → en_ruta" time="0.0003464">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → entregado" time="0.0003712">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → fallido" time="0.0002537">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → cancelado" time="0.0041134">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → pendiente" time="0.0003481">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → en_preparacion" time="0.0002612">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → listo" time="0.0001875">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → en_ruta" time="0.0029327">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → entregado" time="0.0002577">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → fallido" time="0.0005275">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → cancelado" time="0.0002198">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → pendiente" time="0.0001436">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → en_preparacion" time="0.0002047">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → listo" time="0.0002218">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → en_ruta" time="0.0001346">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → entregado" time="0.0000956">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → fallido" time="0.0034665">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → cancelado" time="0.0003183">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → pendiente" time="0.0001962">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → en_preparacion" time="0.0002758">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → listo" time="0.0002036">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → en_ruta" time="0.0001738">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → entregado" time="0.0002633">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → fallido" time="0.0027065">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → cancelado" time="0.0003572">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → pendiente" time="0.0001993">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → en_preparacion" time="0.000282">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → listo" time="0.0002057">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → en_ruta" time="0.0002084">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → entregado" time="0.0001702">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → fallido" time="0.0005224">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → cancelado" time="0.007071">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → pendiente" time="0.0001935">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → en_preparacion" time="0.0001195">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → listo" time="0.0000829">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → en_ruta" time="0.0000772">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → entregado" time="0.0000729">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → fallido" time="0.0000718">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → cancelado" time="0.0000964">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → pendiente" time="0.0000923">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → en_preparacion" time="0.0001492">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → listo" time="0.0001354">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → en_ruta" time="0.0001335">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → entregado" time="0.0001332">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → fallido" time="0.0001327">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → cancelado" time="0.0001355">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; rechaza un estado inexistente" time="0.0015166">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza -1" time="0.0032211">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza 1.5" time="0.0027416">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza abc" time="0.0003608">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza " time="0.0003699">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza null" time="0.0004276">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza undefined" time="0.0038668">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza NaN" time="0.0002966">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza Infinity" time="0.0003555">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza true" time="0.0004672">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza 2000000000" time="0.0007435">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero acepta los límites y texto numérico" time="0.0006098">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza " time="0.00441">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza sin-arroba" time="0.0006948">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza a@b" time="0.0004311">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza a b@c.co" time="0.000283">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza null" time="0.0001776">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza {}" time="0.0001563">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo normaliza" time="0.0002495">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza Corta1" time="0.0039486">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza sololetras" time="0.000636">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza 12345678" time="0.000706">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza null" time="0.0003362">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1" time="0.0034098">
-        </testcase>
-        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; texto limita la longitud" time="0.0010557">
+        <testcase classname="pruebas/unitarias/migracion.test.js" name="actualiza los datos guardados en el navegador por la versión 1.0" time="0.0055732">
         </testcase>
     </testsuite>
-    <testsuite name="pruebas/unitarias/reparto.test.js" timestamp="2026-12-31T17:48:11.347Z" hostname="LUISALFONSO" tests="62" failures="0" errors="0" skipped="0" time="3.1562098">
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-01: muestra y filtra los pedidos del día, con los prioritarios primero" time="0.0675776">
+    <testsuite name="pruebas/unitarias/reglas.test.js" timestamp="2026-12-31T17:56:54.554Z" hostname="LUISALFONSO" tests="78" failures="0" errors="0" skipped="0" time="0.0481548">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="calcularTotales &gt; suma líneas con distintas tasas de IVA" time="0.0034976">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; avisa de los pedidos atrasados" time="0.0483914">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="calcularTotales &gt; aplica el descuento antes del IVA" time="0.0007314">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-02: cada producto lleva código, cantidad y observación" time="0.0512546">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="calcularTotales &gt; redondea a pesos enteros" time="0.0003512">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-03: consolida la carga por ruta y lo que falta asignar" time="0.0861824">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="calcularTotales &gt; da cero con descuento total o sin líneas" time="0.0004879">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-04: planifica todos los pedidos entre los repartidores" time="0.0593792">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → pendiente" time="0.0005417">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-04: usa las distancias por calles cuando el servidor las entrega" time="0.0318393">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → en_preparacion" time="0.0001609">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; no planifica clientes sin ubicación y los informa" time="0.1004784">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → listo" time="0.0001152">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-05: reordena y reasigna, y alerta a los repartidores" time="0.1897176">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → en_ruta" time="0.0001321">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; un pedido no puede estar en dos rutas, ni una ruta con un vendedor" time="0.1077143">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → entregado" time="0.0001167">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; eliminar, cancelar o reprogramar libera la ruta" time="0.0981663">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → fallido" time="0.0001185">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; optimizar mejora un orden manual malo" time="0.0991384">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; pendiente → cancelado" time="0.0001068">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; geocodifica con la dirección normalizada, o explica que falta el servidor" time="0.0948528">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → pendiente" time="0.0000941">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; guarda la bodega" time="0.0703079">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → en_preparacion" time="0.0000912">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; RF-07 y RF-08: su tablero resume la jornada y detalla las paradas" time="0.1004771">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → listo" time="0.0000863">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; no sale con pedidos sin alistar" time="0.0604643">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → en_ruta" time="0.0000946">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; RF-11: exige prueba para entregar y motivo para fallar" time="0.1038935">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → entregado" time="0.0000902">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; bloquea el código tras cinco intentos" time="0.0730486">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → fallido" time="0.0000912">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; RNF-07: repetir un cambio no lo duplica y conserva la hora real" time="0.0500309">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_preparacion → cancelado" time="0.0000635">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; un pedido fallido se reprograma y vuelve a salir" time="0.0661156">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → pendiente" time="0.0000744">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; solo va hacia una parada a la vez" time="0.0497142">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → en_preparacion" time="0.0000548">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; RF-12: recibe una parada prioritaria a mitad de ruta" time="0.0794328">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → listo" time="0.0001588">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; no termina la jornada con paradas abiertas; al terminar se borra su posición" time="0.0330661">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → en_ruta" time="0.0000931">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RF-14: ve sus etapas sin iniciar sesión" time="0.0283839">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → entregado" time="0.0000628">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RF-15: en ruta ve al repartidor, su código y el tiempo estimado" time="0.0278821">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → fallido" time="0.0000938">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RNF-03: no recibe ningún dato de los demás clientes" time="0.0371112">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; listo → cancelado" time="0.000071">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RNF-04: el enlace vence una hora después de la entrega" time="0.0282707">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → pendiente" time="0.0000665">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RF-16: avisa al salir y una sola vez al acercarse" time="0.0408999">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → en_preparacion" time="0.0001072">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; RNF-05 y RNF-11: aislamiento &gt; el repartidor no puede ejecutar nada de la oficina" time="0.0327981">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → listo" time="0.0000571">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; RNF-05 y RNF-11: aislamiento &gt; la oficina no puede actuar como repartidor" time="0.0187368">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → en_ruta" time="0.0000592">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; RNF-05 y RNF-11: aislamiento &gt; un repartidor no ve ni toca lo de otro" time="0.0207649">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → entregado" time="0.000057">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; RNF-05 y RNF-11: aislamiento &gt; cada canal en vivo recibe solo lo suyo" time="0.0166743">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → fallido" time="0.0000771">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-01: muestra y filtra los pedidos del día, con los prioritarios primero" time="0.0417353">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; en_ruta → cancelado" time="0.0000758">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; avisa de los pedidos atrasados" time="0.0306921">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → pendiente" time="0.0001106">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-02: cada producto lleva código, cantidad y observación" time="0.029849">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → en_preparacion" time="0.0000696">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-03: consolida la carga por ruta y lo que falta asignar" time="0.030296">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → listo" time="0.000087">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-04: planifica todos los pedidos entre los repartidores" time="0.0390816">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → en_ruta" time="0.0000645">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-04: usa las distancias por calles cuando el servidor las entrega" time="0.0272644">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → entregado" time="0.0000563">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; no planifica clientes sin ubicación y los informa" time="0.0432388">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → fallido" time="0.0000699">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-05: reordena y reasigna, y alerta a los repartidores" time="0.0431051">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; entregado → cancelado" time="0.0000563">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; un pedido no puede estar en dos rutas, ni una ruta con un vendedor" time="0.0498041">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → pendiente" time="0.0052358">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; eliminar, cancelar o reprogramar libera la ruta" time="0.0522297">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → en_preparacion" time="0.0003404">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; optimizar mejora un orden manual malo" time="0.050156">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → listo" time="0.0001325">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; geocodifica con la dirección normalizada, o explica que falta el servidor" time="0.030721">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → en_ruta" time="0.0000713">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; guarda la bodega" time="0.028818">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → entregado" time="0.0000566">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; RF-07 y RF-08: su tablero resume la jornada y detalla las paradas" time="0.0531">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → fallido" time="0.0000591">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; no sale con pedidos sin alistar" time="0.030746">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; fallido → cancelado" time="0.0000852">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; RF-11: exige prueba para entregar y motivo para fallar" time="0.0394194">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → pendiente" time="0.0000519">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; bloquea el código tras cinco intentos" time="0.0304773">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → en_preparacion" time="0.00005">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; RNF-07: repetir un cambio no lo duplica y conserva la hora real" time="0.0327526">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → listo" time="0.000048">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; un pedido fallido se reprograma y vuelve a salir" time="0.035186">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → en_ruta" time="0.0000645">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; solo va hacia una parada a la vez" time="0.0280638">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → entregado" time="0.0000437">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; RF-12: recibe una parada prioritaria a mitad de ruta" time="0.0432488">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → fallido" time="0.0000809">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; no termina la jornada con paradas abiertas; al terminar se borra su posición" time="0.0388241">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; cancelado → cancelado" time="0.0000547">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RF-14: ve sus etapas sin iniciar sesión" time="0.0244282">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="puedeCambiar &gt; rechaza un estado inexistente" time="0.0001655">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RF-15: en ruta ve al repartidor, su código y el tiempo estimado" time="0.0331578">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza -1" time="0.0015353">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RNF-03: no recibe ningún dato de los demás clientes" time="0.0396318">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza 1.5" time="0.0004638">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RNF-04: el enlace vence una hora después de la entrega" time="0.0373591">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza abc" time="0.0003638">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RF-16: avisa al salir y una sola vez al acercarse" time="0.0348423">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza " time="0.0011731">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; RNF-05 y RNF-11: aislamiento &gt; el repartidor no puede ejecutar nada de la oficina" time="0.0562147">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza null" time="0.0005324">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; RNF-05 y RNF-11: aislamiento &gt; la oficina no puede actuar como repartidor" time="0.0392354">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza undefined" time="0.0002635">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; RNF-05 y RNF-11: aislamiento &gt; un repartidor no ve ni toca lo de otro" time="0.0427628">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza NaN" time="0.0001927">
         </testcase>
-        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; RNF-05 y RNF-11: aislamiento &gt; cada canal en vivo recibe solo lo suyo" time="0.0326241">
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza Infinity" time="0.0001965">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza true" time="0.0003731">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero rechaza 2000000000" time="0.0002576">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; entero acepta los límites y texto numérico" time="0.0004882">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza " time="0.0040413">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza sin-arroba" time="0.0007103">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza a@b" time="0.0004451">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza a b@c.co" time="0.0042413">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza null" time="0.0004104">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo rechaza {}" time="0.0001941">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; correo normaliza" time="0.0003715">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza Corta1" time="0.0037586">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza sololetras" time="0.0004732">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza 12345678" time="0.0041423">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza null" time="0.0005625">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; clave rechaza a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1" time="0.0003416">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reglas.test.js" name="validaciones &gt; texto limita la longitud" time="0.003156">
         </testcase>
     </testsuite>
-    <testsuite name="pruebas/unitarias/seguridad.test.js" timestamp="2026-12-31T17:48:11.380Z" hostname="LUISALFONSO" tests="2" failures="0" errors="0" skipped="0" time="2.0175423">
-        <testcase classname="pruebas/unitarias/seguridad.test.js" name="cifra con sal única y costo alto, y verifica" time="2.0063359">
+    <testsuite name="pruebas/unitarias/reparto.test.js" timestamp="2026-12-31T17:56:54.603Z" hostname="LUISALFONSO" tests="62" failures="0" errors="0" skipped="0" time="2.1880831">
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-01: muestra y filtra los pedidos del día, con los prioritarios primero" time="0.0366221">
         </testcase>
-        <testcase classname="pruebas/unitarias/seguridad.test.js" name="genera tokens de 256 bits y huellas SHA-256" time="0.0060935">
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; avisa de los pedidos atrasados" time="0.0366498">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-02: cada producto lleva código, cantidad y observación" time="0.0466173">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-03: consolida la carga por ruta y lo que falta asignar" time="0.1085235">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-04: planifica todos los pedidos entre los repartidores" time="0.0545473">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-04: usa las distancias por calles cuando el servidor las entrega" time="0.0462169">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; no planifica clientes sin ubicación y los informa" time="0.1018401">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; RF-05: reordena y reasigna, y alerta a los repartidores" time="0.0681908">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; un pedido no puede estar en dos rutas, ni una ruta con un vendedor" time="0.0375648">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; eliminar, cancelar o reprogramar libera la ruta" time="0.0264417">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; optimizar mejora un orden manual malo" time="0.0275439">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; geocodifica con la dirección normalizada, o explica que falta el servidor" time="0.0245205">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; empresa &gt; guarda la bodega" time="0.0261726">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; RF-07 y RF-08: su tablero resume la jornada y detalla las paradas" time="0.0433968">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; no sale con pedidos sin alistar" time="0.0488896">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; RF-11: exige prueba para entregar y motivo para fallar" time="0.1060843">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; bloquea el código tras cinco intentos" time="0.055851">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; RNF-07: repetir un cambio no lo duplica y conserva la hora real" time="0.0455382">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; un pedido fallido se reprograma y vuelve a salir" time="0.0491923">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; solo va hacia una parada a la vez" time="0.0234299">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; RF-12: recibe una parada prioritaria a mitad de ruta" time="0.0385128">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; repartidor &gt; no termina la jornada con paradas abiertas; al terminar se borra su posición" time="0.0288423">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RF-14: ve sus etapas sin iniciar sesión" time="0.0165908">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RF-15: en ruta ve al repartidor, su código y el tiempo estimado" time="0.0215529">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RNF-03: no recibe ningún dato de los demás clientes" time="0.0277484">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RNF-04: el enlace vence una hora después de la entrega" time="0.0213829">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; cliente &gt; RF-16: avisa al salir y una sola vez al acercarse" time="0.0246491">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; RNF-05 y RNF-11: aislamiento &gt; el repartidor no puede ejecutar nada de la oficina" time="0.0279662">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; RNF-05 y RNF-11: aislamiento &gt; la oficina no puede actuar como repartidor" time="0.0210968">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; RNF-05 y RNF-11: aislamiento &gt; un repartidor no ve ni toca lo de otro" time="0.011929">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén memoria &gt; RNF-05 y RNF-11: aislamiento &gt; cada canal en vivo recibe solo lo suyo" time="0.0135106">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-01: muestra y filtra los pedidos del día, con los prioritarios primero" time="0.0283791">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; avisa de los pedidos atrasados" time="0.0237105">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-02: cada producto lleva código, cantidad y observación" time="0.0232214">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-03: consolida la carga por ruta y lo que falta asignar" time="0.0292968">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-04: planifica todos los pedidos entre los repartidores" time="0.030514">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-04: usa las distancias por calles cuando el servidor las entrega" time="0.0229415">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; no planifica clientes sin ubicación y los informa" time="0.0425749">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; RF-05: reordena y reasigna, y alerta a los repartidores" time="0.0359755">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; un pedido no puede estar en dos rutas, ni una ruta con un vendedor" time="0.0257659">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; eliminar, cancelar o reprogramar libera la ruta" time="0.0353647">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; optimizar mejora un orden manual malo" time="0.0329869">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; geocodifica con la dirección normalizada, o explica que falta el servidor" time="0.0212692">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; empresa &gt; guarda la bodega" time="0.0213249">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; RF-07 y RF-08: su tablero resume la jornada y detalla las paradas" time="0.0306823">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; no sale con pedidos sin alistar" time="0.0243434">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; RF-11: exige prueba para entregar y motivo para fallar" time="0.0299881">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; bloquea el código tras cinco intentos" time="0.0264512">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; RNF-07: repetir un cambio no lo duplica y conserva la hora real" time="0.0295346">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; un pedido fallido se reprograma y vuelve a salir" time="0.0253763">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; solo va hacia una parada a la vez" time="0.0319145">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; RF-12: recibe una parada prioritaria a mitad de ruta" time="0.0560899">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; repartidor &gt; no termina la jornada con paradas abiertas; al terminar se borra su posición" time="0.0356728">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RF-14: ve sus etapas sin iniciar sesión" time="0.0172647">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RF-15: en ruta ve al repartidor, su código y el tiempo estimado" time="0.0330864">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RNF-03: no recibe ningún dato de los demás clientes" time="0.0359936">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RNF-04: el enlace vence una hora después de la entrega" time="0.0294326">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; cliente &gt; RF-16: avisa al salir y una sola vez al acercarse" time="0.0302085">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; RNF-05 y RNF-11: aislamiento &gt; el repartidor no puede ejecutar nada de la oficina" time="0.0328396">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; RNF-05 y RNF-11: aislamiento &gt; la oficina no puede actuar como repartidor" time="0.0203555">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; RNF-05 y RNF-11: aislamiento &gt; un repartidor no ve ni toca lo de otro" time="0.0308196">
+        </testcase>
+        <testcase classname="pruebas/unitarias/reparto.test.js" name="Despacho y reparto con almacén sqlite &gt; RNF-05 y RNF-11: aislamiento &gt; cada canal en vivo recibe solo lo suyo" time="0.0185948">
         </testcase>
     </testsuite>
-    <testsuite name="pruebas/unitarias/servicio.test.js" timestamp="2026-12-31T17:48:11.382Z" hostname="LUISALFONSO" tests="100" failures="0" errors="0" skipped="0" time="4.0364263">
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; no expone la clave ni guarda el token en claro" time="0.0951968">
+    <testsuite name="pruebas/unitarias/seguridad.test.js" timestamp="2026-12-31T17:56:54.622Z" hostname="LUISALFONSO" tests="2" failures="0" errors="0" skipped="0" time="1.4795501">
+        <testcase classname="pruebas/unitarias/seguridad.test.js" name="cifra con sal única y costo alto, y verifica" time="1.4718328">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; responde igual ante correo inexistente y clave errónea" time="0.7477131">
+        <testcase classname="pruebas/unitarias/seguridad.test.js" name="genera tokens de 256 bits y huellas SHA-256" time="0.0042423">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; bloquea tras cinco intentos y se libera al minuto" time="0.1109054">
+    </testsuite>
+    <testsuite name="pruebas/unitarias/servicio.test.js" timestamp="2026-12-31T17:56:54.623Z" hostname="LUISALFONSO" tests="100" failures="0" errors="0" skipped="0" time="2.8707105">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; no expone la clave ni guarda el token en claro" time="0.0967394">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; vence a las ocho horas" time="0.0600322">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; responde igual ante correo inexistente y clave errónea" time="0.566904">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; exige sesión y rechaza operaciones que no están en el contrato" time="0.0682718">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; bloquea tras cinco intentos y se libera al minuto" time="0.0854247">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; cerrar sesión invalida el token" time="0.064426">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; vence a las ocho horas" time="0.0531447">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; cambiar la clave cierra las demás sesiones" time="0.2021798">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; exige sesión y rechaza operaciones que no están en el contrato" time="0.0328731">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede crearProducto" time="0.0413021">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; cerrar sesión invalida el token" time="0.0308776">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede editarProducto" time="0.0461812">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; sesión &gt; cambiar la clave cierra las demás sesiones" time="0.1098449">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede eliminarProducto" time="0.041551">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede crearProducto" time="0.0214992">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede eliminarCliente" time="0.0378513">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede editarProducto" time="0.0177302">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede listarUsuarios" time="0.0455368">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede eliminarProducto" time="0.0186807">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede crearUsuario" time="0.0417928">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede eliminarCliente" time="0.0154376">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede editarUsuario" time="0.0353712">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede listarUsuarios" time="0.0158867">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; crea, busca sin tildes, edita y elimina un cliente" time="0.0692362">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede crearUsuario" time="0.0156541">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza documentos y códigos repetidos" time="0.0287658">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; permisos &gt; el vendedor no puede editarUsuario" time="0.0178733">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { precio: 0 }" time="0.0350491">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; crea, busca sin tildes, edita y elimina un cliente" time="0.0311903">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { precio: 10.5 }" time="0.0287622">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza documentos y códigos repetidos" time="0.0271803">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { existencias: -1 }" time="0.0277999">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { precio: 0 }" time="0.015373">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { iva: 7 }" time="0.017232">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { precio: 10.5 }" time="0.0142081">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { nombre: &apos; &apos; }" time="0.0276319">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { existencias: -1 }" time="0.0157293">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; edita y elimina un producto sin alterar pedidos previos" time="0.0308065">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { iva: 7 }" time="0.0119566">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; crea con número, totales e historial y descuenta existencias" time="0.022113">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; rechaza un producto con { nombre: &apos; &apos; }" time="0.0200141">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; revierte todo si falta existencia en una línea" time="0.0248835">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; catálogos &gt; edita y elimina un producto sin alterar pedidos previos" time="0.017013">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 0" time="0.017341">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; crea con número, totales e historial y descuenta existencias" time="0.0165374">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 1" time="0.0179546">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; revierte todo si falta existencia en una línea" time="0.0153618">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 2" time="0.0141806">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 0" time="0.0130283">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 3" time="0.0167993">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 1" time="0.0127216">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 4" time="0.0147047">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 2" time="0.012719">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 5" time="0.0182139">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 3" time="0.0133804">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 6" time="0.0126991">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 4" time="0.0106982">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 7" time="0.0129074">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 5" time="0.0115332">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 8" time="0.0135316">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 6" time="0.0142858">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 9" time="0.0144392">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 7" time="0.0140494">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; ignora el precio enviado por el cliente" time="0.0135255">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 8" time="0.0116092">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; no admite clientes eliminados en pedidos nuevos" time="0.014992">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza datos inválidos 9" time="0.0108744">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; editar ajusta las existencias a la nueva cantidad" time="0.0207723">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; ignora el precio enviado por el cliente" time="0.0111945">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; la oficina alista el pedido, pero no puede darlo por entregado" time="0.0206988">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; no admite clientes eliminados en pedidos nuevos" time="0.0110294">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza saltos de etapa y ediciones tardías" time="0.0186476">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; editar ajusta las existencias a la nueva cantidad" time="0.0175361">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; cancelar devuelve las existencias una sola vez" time="0.0191521">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; la oficina alista el pedido, pero no puede darlo por entregado" time="0.0200753">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; filtra, busca y pagina" time="0.0380592">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; rechaza saltos de etapa y ediciones tardías" time="0.0187882">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; lista sin líneas ni historial y los trae al consultar uno" time="0.0238377">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; cancelar devuelve las existencias una sola vez" time="0.0118995">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; responde 404 si no existe" time="0.024127">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; filtra, busca y pagina" time="0.025889">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; resumen &gt; no cuenta cancelados y usa el día de Colombia" time="0.0287022">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; lista sin líneas ni historial y los trae al consultar uno" time="0.0157708">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; resumen &gt; avisa de los productos bajo el mínimo" time="0.0252759">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; pedidos &gt; responde 404 si no existe" time="0.0122917">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; usuarios &gt; crea y desactiva; la sesión abierta deja de servir" time="0.0452958">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; resumen &gt; no cuenta cancelados y usa el día de Colombia" time="0.0126606">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; usuarios &gt; valida rol, clave y correo repetido" time="0.0430575">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; resumen &gt; avisa de los productos bajo el mínimo" time="0.0121753">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; usuarios &gt; impide que el administrador se bloquee a sí mismo" time="0.019024">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; usuarios &gt; crea y desactiva; la sesión abierta deja de servir" time="0.0205065">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; la semilla no se repite" time="0.0161127">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; usuarios &gt; valida rol, clave y correo repetido" time="0.0151734">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; no expone la clave ni guarda el token en claro" time="0.0413443">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; usuarios &gt; impide que el administrador se bloquee a sí mismo" time="0.0116979">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; responde igual ante correo inexistente y clave errónea" time="0.3172217">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén memoria &gt; la semilla no se repite" time="0.0115317">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; bloquea tras cinco intentos y se libera al minuto" time="0.0446153">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; no expone la clave ni guarda el token en claro" time="0.0299661">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; vence a las ocho horas" time="0.0268167">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; responde igual ante correo inexistente y clave errónea" time="0.2549819">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; exige sesión y rechaza operaciones que no están en el contrato" time="0.033048">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; bloquea tras cinco intentos y se libera al minuto" time="0.0371228">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; cerrar sesión invalida el token" time="0.025856">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; vence a las ocho horas" time="0.0233394">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; cambiar la clave cierra las demás sesiones" time="0.0487578">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; exige sesión y rechaza operaciones que no están en el contrato" time="0.0228285">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede crearProducto" time="0.0467419">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; cerrar sesión invalida el token" time="0.0199294">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede editarProducto" time="0.0281614">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; sesión &gt; cambiar la clave cierra las demás sesiones" time="0.0367239">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede eliminarProducto" time="0.0298985">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede crearProducto" time="0.0197325">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede eliminarCliente" time="0.0399531">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede editarProducto" time="0.0202736">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede listarUsuarios" time="0.0269995">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede eliminarProducto" time="0.0232138">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede crearUsuario" time="0.0338201">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede eliminarCliente" time="0.0230313">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede editarUsuario" time="0.0249775">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede listarUsuarios" time="0.0184436">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; crea, busca sin tildes, edita y elimina un cliente" time="0.0324707">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede crearUsuario" time="0.0321572">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza documentos y códigos repetidos" time="0.0226683">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; permisos &gt; el vendedor no puede editarUsuario" time="0.0272845">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { precio: 0 }" time="0.0189309">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; crea, busca sin tildes, edita y elimina un cliente" time="0.0425719">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { precio: 10.5 }" time="0.0214379">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza documentos y códigos repetidos" time="0.0178367">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { existencias: -1 }" time="0.0179204">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { precio: 0 }" time="0.0150934">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { iva: 7 }" time="0.0216077">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { precio: 10.5 }" time="0.0164721">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { nombre: &apos; &apos; }" time="0.0226733">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { existencias: -1 }" time="0.0150724">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; edita y elimina un producto sin alterar pedidos previos" time="0.0216517">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { iva: 7 }" time="0.0204718">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; crea con número, totales e historial y descuenta existencias" time="0.0215166">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; rechaza un producto con { nombre: &apos; &apos; }" time="0.0157821">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; revierte todo si falta existencia en una línea" time="0.025007">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; catálogos &gt; edita y elimina un producto sin alterar pedidos previos" time="0.0167122">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 0" time="0.0286037">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; crea con número, totales e historial y descuenta existencias" time="0.0166675">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 1" time="0.0251666">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; revierte todo si falta existencia en una línea" time="0.0167275">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 2" time="0.0284541">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 0" time="0.0170944">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 3" time="0.0305482">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 1" time="0.0154792">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 4" time="0.0231076">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 2" time="0.014914">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 5" time="0.0245681">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 3" time="0.0156634">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 6" time="0.0217306">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 4" time="0.0163928">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 7" time="0.0265602">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 5" time="0.0179698">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 8" time="0.0218452">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 6" time="0.0163255">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 9" time="0.0229572">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 7" time="0.0158414">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; ignora el precio enviado por el cliente" time="0.0191934">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 8" time="0.0173329">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; no admite clientes eliminados en pedidos nuevos" time="0.0199399">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza datos inválidos 9" time="0.0148905">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; editar ajusta las existencias a la nueva cantidad" time="0.0219466">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; ignora el precio enviado por el cliente" time="0.0160428">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; la oficina alista el pedido, pero no puede darlo por entregado" time="0.0192084">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; no admite clientes eliminados en pedidos nuevos" time="0.0186165">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza saltos de etapa y ediciones tardías" time="0.0174944">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; editar ajusta las existencias a la nueva cantidad" time="0.0226954">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; cancelar devuelve las existencias una sola vez" time="0.0222526">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; la oficina alista el pedido, pero no puede darlo por entregado" time="0.0179562">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; filtra, busca y pagina" time="0.0332725">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; rechaza saltos de etapa y ediciones tardías" time="0.0167929">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; lista sin líneas ni historial y los trae al consultar uno" time="0.0222795">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; cancelar devuelve las existencias una sola vez" time="0.0179237">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; responde 404 si no existe" time="0.0159132">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; filtra, busca y pagina" time="0.0265122">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; resumen &gt; no cuenta cancelados y usa el día de Colombia" time="0.0189131">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; lista sin líneas ni historial y los trae al consultar uno" time="0.0148596">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; resumen &gt; avisa de los productos bajo el mínimo" time="0.0167466">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; pedidos &gt; responde 404 si no existe" time="0.0147156">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; usuarios &gt; crea y desactiva; la sesión abierta deja de servir" time="0.0231387">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; resumen &gt; no cuenta cancelados y usa el día de Colombia" time="0.0205695">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; usuarios &gt; valida rol, clave y correo repetido" time="0.0191064">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; resumen &gt; avisa de los productos bajo el mínimo" time="0.0157867">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; usuarios &gt; impide que el administrador se bloquee a sí mismo" time="0.0168038">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; usuarios &gt; crea y desactiva; la sesión abierta deja de servir" time="0.0192521">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; la semilla no se repite" time="0.0159536">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; usuarios &gt; valida rol, clave y correo repetido" time="0.016323">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="AlmacenMemoria con persistencia &gt; conserva los datos al reabrir y no guarda transacciones fallidas" time="0.0015382">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; usuarios &gt; impide que el administrador se bloquee a sí mismo" time="0.0202773">
         </testcase>
-        <testcase classname="pruebas/unitarias/servicio.test.js" name="AlmacenSqlite rechaza columnas desconocidas" time="0.0020535">
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="ServicioPedidos con almacén sqlite &gt; la semilla no se repite" time="0.0192452">
+        </testcase>
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="AlmacenMemoria con persistencia &gt; conserva los datos al reabrir y no guarda transacciones fallidas" time="0.0013492">
+        </testcase>
+        <testcase classname="pruebas/unitarias/servicio.test.js" name="AlmacenSqlite rechaza columnas desconocidas" time="0.0025444">
         </testcase>
     </testsuite>
 </testsuites>

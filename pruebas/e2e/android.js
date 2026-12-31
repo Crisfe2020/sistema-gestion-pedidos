@@ -89,7 +89,7 @@ await app.llenar('Cliente', '3');
 await app.llenar('Agregar producto', '1');
 await app.llenar('Cantidad de Café del Huila 500 g', '4');
 await app.pulsar('Crear pedido');
-await app.ver('PED-00007');
+await app.ver('PED-00011');
 await app.ver('119.700');
 await captura('android-02-detalle');
 app.cerrar();
@@ -97,7 +97,7 @@ adb('shell', 'am', 'force-stop', APP);
 console.log('ok  crea un pedido sin servidor');
 
 app = await abrir();
-await app.ver('PED-00007');
+await app.ver('PED-00011');
 await captura('android-03-panel');
 console.log('ok  conserva el pedido al reabrir');
 
@@ -109,8 +109,8 @@ await app.llenar('Dónde se guardan los datos', 'remoto');
 await app.llenar('Dirección del servidor', 'http://127.0.0.1:3900');
 await app.pulsar('Guardar conexión');
 await entrar(app);
-await app.ver('PED-00006');
-assert.equal(await app.contiene('PED-00007'), false);
+await app.ver('PED-00010');
+assert.equal(await app.contiene('PED-00011'), false);
 console.log('ok  se conecta al servidor web');
 
 app.cerrar();

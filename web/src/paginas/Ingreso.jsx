@@ -29,9 +29,9 @@ export function Ingreso({ alEntrar }) {
       {demo && (
         <div className="demo">
           <p>Cuentas de demostración</p>
-          {CUENTAS_DEMO.map(({ correo, clave, rol }) => (
+          {CUENTAS_DEMO.slice(0, 3).map(({ correo, clave, rol }) => (
             <button key={rol} type="button" onClick={() => setCuenta({ correo, clave })}>
-              {rol === 'admin' ? 'Usar administrador' : 'Usar vendedor'}
+              Usar {rol === 'admin' ? 'administrador' : rol}
             </button>
           ))}
         </div>

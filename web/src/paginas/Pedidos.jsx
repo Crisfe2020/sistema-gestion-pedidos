@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NOMBRE_ESTADO } from '../../../nucleo/reglas.js';
 import { Avance, Encabezado, Resultado } from '../componentes/basicos.jsx';
-import { dinero, fecha, ir, useConsulta, useRetraso } from '../utiles.js';
+import { dia, dinero, ir, useConsulta, useRetraso } from '../utiles.js';
 
 const FILTROS = [['', 'Todos'], ...Object.entries(NOMBRE_ESTADO)];
 
@@ -24,7 +24,7 @@ function TablaPedidos({ pedidos }) {
   return (
     <table>
       <thead>
-        <tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Fecha</th><th className="numero">Total</th></tr>
+        <tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Entrega</th><th className="numero">Total</th></tr>
       </thead>
       <tbody>
         {pedidos.map((p) => (
@@ -32,7 +32,7 @@ function TablaPedidos({ pedidos }) {
             <td className="fuerte"><a href={`#/pedidos/${p.id}`}>{p.numero}</a></td>
             <td data-titulo="Cliente">{p.cliente}</td>
             <td data-titulo="Estado"><Avance estado={p.estado} /></td>
-            <td data-titulo="Fecha">{fecha(p.creado)}</td>
+            <td data-titulo="Entrega">{dia(p.fechaEntrega)}</td>
             <td data-titulo="Total" className="numero">{dinero(p.total)}</td>
           </tr>
         ))}

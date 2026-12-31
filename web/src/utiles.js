@@ -1,9 +1,25 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
-import { api } from './api.js';
+import { diaDe } from '../../nucleo/fechas.js';
+import { api, escuchar } from './api.js';
 
 const pesos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
 const fechaCorta = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
 const fechaLarga = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
+
+const hora = new Intl.DateTimeFormat('es-CO', { timeStyle: 'short' });
+const diaLargo = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+export const hoy = () => diaDe(new Date());
+export const horaCorta = (iso) => hora.format(new Date(iso));
+/** Para fechas sin hora, como el día de entrega. */
+export const dia = (valor) => diaLargo.format(new Date(valor));
+export const kilometros = (valor) => `${valor.toLocaleString('es-CO')} km`;
+export const cantidad = (n, singular, plural = `${singular}s`) => `${n} ${n === 1 ? singular : plural}`;
+
+export function duracion(minutos) {
+  const horas = Math.floor(minutos / 60);
+  return horas ? `${horas} h ${minutos % 60} min` : `${minutos} min`;
+}
 
 export const dinero = (valor) => pesos.format(valor || 0); // evita «-$ 0»
 export const fecha = (iso) => fechaCorta.format(new Date(iso));
@@ -41,6 +57,23 @@ export function useConsulta(nombre, datos = {}) {
   }, [nombre, firma, vuelta]);
   const recargar = useCallback(() => setVuelta((v) => v + 1), []);
   return { ...estado, recargar };
+}
+
+/** Repite `accion` cuando hay cambios, como máximo una vez por segundo. */
+export function useEnVivo(accion, seguimiento) {
+  useEffect(() => {
+    let reloj = null;
+    const dejar = escuchar(() => {
+      reloj ??= setTimeout(() => {
+        reloj = null;
+        accion();
+      }, 1000);
+    }, seguimiento);
+    return () => {
+      dejar();
+      clearTimeout(reloj);
+    };
+  }, [accion, seguimiento]);
 }
 
 /** Envía una acción evitando dobles envíos y conserva el mensaje de error. */

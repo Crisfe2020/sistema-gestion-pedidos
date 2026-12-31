@@ -17,7 +17,7 @@ test('rechaza credenciales erróneas', async ({ page }, info) => {
   await expect(page.getByRole('alert')).toHaveText('El correo o la contraseña no coinciden.');
 });
 
-test('crea un pedido, lo confirma y lo cancela', async ({ page }, info) => {
+test('crea un pedido, lo alista y lo cancela', async ({ page }, info) => {
   const { name } = info.project;
   await entrar(page);
   await captura(page, `${name}-02-panel`);
@@ -27,11 +27,11 @@ test('crea un pedido, lo confirma y lo cancela', async ({ page }, info) => {
   await captura(page, `${name}-03-nuevo-pedido`);
   await page.getByRole('button', { name: 'Crear pedido' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/PED-\d{5}/);
-  await page.getByRole('button', { name: 'Confirmar pedido' }).click();
-  await expect(page.getByRole('button', { name: 'Iniciar preparación' })).toBeVisible();
+  await page.getByRole('button', { name: 'Iniciar preparación' }).click();
+  await expect(page.getByRole('button', { name: 'Marcar como listo' })).toBeVisible();
   await captura(page, `${name}-04-detalle`);
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Iniciar preparación' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Marcar como listo' })).toBeVisible();
   await page.getByRole('button', { name: 'Cancelar pedido' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Cancelar pedido' }).click();
   await expect(page.getByText('Este pedido fue cancelado')).toBeVisible();
@@ -81,7 +81,7 @@ test('el vendedor no ve la administración', async ({ page }) => {
 
 test('ninguna pantalla se desborda a lo ancho', async ({ page }) => {
   await entrar(page);
-  for (const seccion of ['Panel', 'Pedidos', 'Clientes', 'Productos', 'Usuarios', 'Ajustes']) {
+  for (const seccion of ['Panel', 'Pedidos', 'Despacho', 'Monitoreo', 'Clientes', 'Productos', 'Usuarios', 'Ajustes']) {
     await irA(page, seccion);
     await expect(page.getByRole('heading', { name: seccion, level: 1 })).toBeVisible();
     await expect(page.getByText('Cargando…')).toHaveCount(0);

@@ -44,16 +44,19 @@ const PEDIDOS = [
   [8, [[1, 5], [6, 3]], 0, 'en_preparacion', 0],
 ];
 
-export async function crearCuentas(almacen, cuentas) {
+/** Las claves de demostración son públicas: cifrarlas despacio solo demora la primera apertura. */
+const ITERACIONES_DEMO = 1000;
+
+export async function crearCuentas(almacen, cuentas, iteraciones) {
   const nuevas = cuentas.filter(({ correo }) => !almacen.buscar('usuarios', 'correo', correo));
-  const cifradas = await Promise.all(nuevas.map(async (cuenta) => ({ ...cuenta, activo: true, clave: await cifrarClave(cuenta.clave) })));
+  const cifradas = await Promise.all(nuevas.map(async (cuenta) => ({ ...cuenta, activo: true, clave: await cifrarClave(cuenta.clave, iteraciones) })));
   for (const cuenta of cifradas) almacen.guardar('usuarios', cuenta);
 }
 
 /** Carga datos ficticios una sola vez, cuando el almacén no tiene usuarios. */
 export async function sembrarDemo(almacen, ahora = new Date()) {
   const nuevo = almacen.listar('usuarios').length === 0;
-  await crearCuentas(almacen, CUENTAS_DEMO); // agrega las que falten en bases anteriores
+  await crearCuentas(almacen, CUENTAS_DEMO, ITERACIONES_DEMO); // agrega las que falten en bases anteriores
   if (!nuevo) return false;
   const base = new ServicioBase({ almacen, ahora: () => ahora });
   almacen.transaccion(() => {

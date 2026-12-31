@@ -1,6 +1,7 @@
 // Mide el código y reúne los resultados de pruebas en docs/metricas/REPORTE.md.
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { relative } from 'node:path';
 import { ESLint } from 'eslint';
 
 const json = (ruta) => (existsSync(ruta) ? JSON.parse(readFileSync(ruta, 'utf8')) : null);
@@ -14,7 +15,7 @@ async function complejidades() {
   const eslint = new ESLint({ overrideConfig: { rules: { complexity: ['warn', 0] } } });
   const resultados = await eslint.lintFiles(MODULOS);
   return resultados.map(({ filePath, messages, source }) => ({
-    archivo: filePath.replaceAll('\\', '/').split('/sistema-gestion-pedidos/').pop(),
+    archivo: relative(process.cwd(), filePath).replaceAll('\\', '/'),
     lineas: (source ?? readFileSync(filePath, 'utf8')).split('\n').filter((l) => l.trim() && !/^\s*(\/\/|\/?\*)/.test(l)).length,
     funciones: messages.filter((m) => m.ruleId === 'complexity').map((m) => ({ nombre: m.message.split(' has a complexity')[0], linea: m.line, valor: Number(m.message.match(/complexity of (\d+)/)[1]) })),
   }));
