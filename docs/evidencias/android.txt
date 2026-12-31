@@ -1,0 +1,3 @@
+ok  crea un pedido sin servidor
+ok  conserva el pedido al reabrir
+ok  se conecta al servidor web

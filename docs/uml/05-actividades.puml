@@ -1,0 +1,32 @@
+@startuml 05-actividades
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam ArrowColor #0b5d51
+skinparam roundCorner 8
+title Actividad: ciclo de un pedido
+start
+:Iniciar sesión;
+:Elegir cliente;
+repeat
+  :Agregar producto y cantidad;
+repeat while (¿Más productos?) is (sí) not (no)
+:Validar datos y existencias;
+if (¿Es válido?) then (no)
+  :Mostrar el motivo;
+  stop
+else (sí)
+endif
+:Guardar y descontar existencias;
+:Confirmar;
+:Preparar;
+if (¿Se cancela antes del envío?) then (sí)
+  :Devolver existencias;
+  stop
+else (no)
+endif
+:Enviar;
+:Entregar;
+stop
+@enduml

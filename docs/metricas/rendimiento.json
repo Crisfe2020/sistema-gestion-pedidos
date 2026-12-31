@@ -1,0 +1,43 @@
+{
+  "conexiones": 20,
+  "segundos": 8,
+  "pedidosPrevios": 500,
+  "resultados": [
+    {
+      "nombre": "Consultar productos",
+      "porSegundo": 1552,
+      "p50": 12,
+      "p97_5": 19,
+      "p99": 23,
+      "solicitudes": 12419,
+      "errores": 0
+    },
+    {
+      "nombre": "Listar pedidos",
+      "porSegundo": 218,
+      "p50": 94,
+      "p97_5": 117,
+      "p99": 136,
+      "solicitudes": 1740,
+      "errores": 0
+    },
+    {
+      "nombre": "Ver el panel",
+      "porSegundo": 103,
+      "p50": 202,
+      "p97_5": 219,
+      "p99": 243,
+      "solicitudes": 820,
+      "errores": 0
+    },
+    {
+      "nombre": "Crear pedido",
+      "porSegundo": 975,
+      "p50": 19,
+      "p97_5": 31,
+      "p99": 39,
+      "solicitudes": 7800,
+      "errores": 0
+    }
+  ]
+}

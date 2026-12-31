@@ -1,0 +1,85 @@
+@startuml 08-entidad-relacion
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam ArrowColor #0b5d51
+skinparam roundCorner 8
+title Modelo de datos (SQLite)
+hide circle
+entity usuarios {
+  *id : INTEGER <<PK>>
+  --
+  *nombre : TEXT
+  *correo : TEXT <<UNIQUE>>
+  *rol : TEXT
+  *activo : INTEGER
+  *clave : TEXT
+}
+entity sesiones {
+  *id : TEXT <<PK>>
+  --
+  *usuarioId : INTEGER <<FK>>
+  *expira : TEXT
+}
+entity clientes {
+  *id : INTEGER <<PK>>
+  --
+  *nombre : TEXT
+  *documento : TEXT <<UNIQUE>>
+  *correo : TEXT
+  *telefono : TEXT
+  *direccion : TEXT
+  *ciudad : TEXT
+  *activo : INTEGER
+}
+entity productos {
+  *id : INTEGER <<PK>>
+  --
+  *codigo : TEXT <<UNIQUE>>
+  *nombre : TEXT
+  *precio : INTEGER
+  *iva : INTEGER
+  *existencias : INTEGER
+  *minimo : INTEGER
+  *activo : INTEGER
+}
+entity pedidos {
+  *id : INTEGER <<PK>>
+  --
+  *numero : TEXT
+  *clienteId : INTEGER <<FK>>
+  *estado : TEXT
+  *creado : TEXT
+  *descuentoPct : INTEGER
+  *notas : TEXT
+  *subtotal : INTEGER
+  *descuento : INTEGER
+  *iva : INTEGER
+  *total : INTEGER
+}
+entity pedido_items {
+  *pedidoId : INTEGER <<PK, FK>>
+  *orden : INTEGER <<PK>>
+  --
+  *productoId : INTEGER <<FK>>
+  *nombre : TEXT
+  *precio : INTEGER
+  *iva : INTEGER
+  *cantidad : INTEGER
+}
+entity pedido_historial {
+  *pedidoId : INTEGER <<PK, FK>>
+  *orden : INTEGER <<PK>>
+  --
+  *estado : TEXT
+  *fecha : TEXT
+  *usuario : TEXT
+  *nota : TEXT
+}
+usuarios ||--o{ sesiones
+clientes ||--o{ pedidos
+pedidos ||--|{ pedido_items
+pedidos ||--|{ pedido_historial
+productos ||--o{ pedido_items
+@enduml

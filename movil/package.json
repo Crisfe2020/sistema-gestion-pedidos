@@ -1,0 +1,6 @@
+{
+  "name": "gestion-pedidos-movil",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": { "@capacitor/android": "*", "@capacitor/core": "*" }
+}

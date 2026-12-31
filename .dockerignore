@@ -1,0 +1,11 @@
+node_modules
+**/dist
+**/dist-local
+movil
+escritorio
+ejecutables
+docs
+coverage
+datos
+.git
+.env

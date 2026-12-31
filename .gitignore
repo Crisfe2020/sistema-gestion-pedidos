@@ -1,0 +1,14 @@
+node_modules/
+web/dist/
+web/dist-local/
+escritorio/app/
+escritorio/salida/
+coverage/
+playwright-report/
+test-results/
+datos/
+*.db
+*.db-*
+.env
+.vscode/
+.idea/

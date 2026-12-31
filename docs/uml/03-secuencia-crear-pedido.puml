@@ -1,0 +1,42 @@
+@startuml 03-secuencia-crear-pedido
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam ArrowColor #0b5d51
+skinparam roundCorner 8
+title Secuencia: crear pedido
+actor Vendedor
+participant "Interfaz React" as UI
+participant "API Express" as API
+participant ServicioPedidos as S
+database Almacén as A
+Vendedor -> UI : Elige cliente y productos
+UI -> UI : Calcula totales de vista previa
+Vendedor -> UI : Crear pedido
+UI -> API : POST /api/pedidos (token)
+API -> S : ejecutar("crearPedido", datos, token)
+S -> A : obtener sesión y usuario
+alt sesión vencida
+  S --> API : ErrorDominio 401
+  API --> UI : 401
+  UI --> Vendedor : Vuelve al ingreso
+else sesión válida
+  S -> A : iniciar transacción
+  S -> A : obtener cliente y productos vigentes
+  S -> A : descontar existencias
+  alt faltan existencias
+    S -> A : revertir
+    S --> API : ErrorDominio 409
+    API --> UI : 409 "Solo quedan N unidades"
+  else hay existencias
+    S -> S : calcularTotales(items, descuento)
+    S -> A : guardar pedido, líneas e historial
+    S -> A : confirmar
+    S --> API : pedido
+    API --> UI : 201
+    UI --> Vendedor : Muestra PED-00007
+  end
+end
+note over UI, S : En móvil no hay API: la interfaz llama a ServicioPedidos en el dispositivo.
+@enduml

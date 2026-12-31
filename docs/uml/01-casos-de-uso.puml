@@ -1,0 +1,46 @@
+@startuml 01-casos-de-uso
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam ArrowColor #0b5d51
+skinparam roundCorner 8
+title Casos de uso
+left to right direction
+actor Vendedor
+actor Administrador
+Administrador --|> Vendedor
+rectangle "Gestión de Pedidos" {
+  usecase "Iniciar y cerrar sesión" as CU1
+  usecase "Cambiar contraseña" as CU2
+  usecase "Consultar panel" as CU3
+  usecase "Crear pedido" as CU4
+  usecase "Editar pedido pendiente" as CU5
+  usecase "Avanzar estado del pedido" as CU6
+  usecase "Cancelar pedido" as CU7
+  usecase "Buscar y filtrar pedidos" as CU8
+  usecase "Registrar y editar clientes" as CU9
+  usecase "Consultar productos" as CU10
+  usecase "Eliminar clientes" as CU11
+  usecase "Administrar productos" as CU12
+  usecase "Administrar usuarios" as CU13
+  usecase "Validar existencias" as CU14
+  usecase "Devolver existencias" as CU15
+}
+Vendedor --> CU1
+Vendedor --> CU2
+Vendedor --> CU3
+Vendedor --> CU4
+Vendedor --> CU5
+Vendedor --> CU6
+Vendedor --> CU7
+Vendedor --> CU8
+Vendedor --> CU9
+Vendedor --> CU10
+Administrador --> CU11
+Administrador --> CU12
+Administrador --> CU13
+CU4 ..> CU14 : <<include>>
+CU5 ..> CU14 : <<include>>
+CU7 ..> CU15 : <<include>>
+@enduml

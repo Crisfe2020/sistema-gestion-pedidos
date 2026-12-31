@@ -1,0 +1,124 @@
+@startuml 02-clases
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam ArrowColor #0b5d51
+skinparam roundCorner 8
+title Clases del dominio y almacenes
+skinparam classAttributeIconSize 0
+class ServicioPedidos {
+  +ejecutar(nombre, datos, token)
+  +iniciarSesion(datos)
+  +cerrarSesion()
+  +cambiarClave(datos)
+  +listarClientes(filtro)
+  +crearCliente(datos)
+  +listarProductos(filtro)
+  +crearProducto(datos)
+  +listarPedidos(filtro)
+  +crearPedido(datos)
+  +editarPedido(datos)
+  +cambiarEstado(datos)
+  +resumen()
+  +crearUsuario(datos)
+  -autenticar(token)
+  -moverExistencias(items, signo)
+}
+interface Almacen {
+  +listar(coleccion)
+  +obtener(coleccion, id)
+  +buscar(coleccion, campo, valor)
+  +guardar(coleccion, fila)
+  +eliminar(coleccion, id)
+  +transaccion(accion)
+}
+class AlmacenSqlite {
+  -db: DatabaseSync
+  +cerrar()
+}
+class AlmacenMemoria {
+  -datos
+  -persistencia
+  +recargar()
+}
+class ErrorDominio {
+  +mensaje: texto
+  +estado: entero
+}
+class Usuario {
+  +id: entero
+  +nombre: texto
+  +correo: texto
+  +rol: admin | vendedor
+  +activo: booleano
+  -clave: hash
+}
+class Sesion {
+  +id: huella del token
+  +expira: fecha
+}
+class Cliente {
+  +id: entero
+  +nombre: texto
+  +documento: texto
+  +correo: texto
+  +telefono: texto
+  +direccion: texto
+  +ciudad: texto
+  +activo: booleano
+}
+class Producto {
+  +id: entero
+  +codigo: texto
+  +nombre: texto
+  +precio: entero
+  +iva: 0 | 5 | 19
+  +existencias: entero
+  +minimo: entero
+  +activo: booleano
+}
+class Pedido {
+  +id: entero
+  +numero: texto
+  +estado: Estado
+  +creado: fecha
+  +descuentoPct: entero
+  +notas: texto
+  +subtotal: entero
+  +descuento: entero
+  +iva: entero
+  +total: entero
+}
+class Item {
+  +nombre: texto
+  +precio: entero
+  +iva: entero
+  +cantidad: entero
+}
+class CambioEstado {
+  +estado: Estado
+  +fecha: fecha
+  +usuario: texto
+  +nota: texto
+}
+enum Estado {
+  pendiente
+  confirmado
+  en_preparacion
+  enviado
+  entregado
+  cancelado
+}
+AlmacenSqlite ..|> Almacen
+AlmacenMemoria ..|> Almacen
+ServicioPedidos --> Almacen
+ServicioPedidos ..> ErrorDominio
+ServicioPedidos ..> Pedido
+Usuario "1" -- "0..*" Sesion
+Cliente "1" -- "0..*" Pedido
+Pedido "1" *-- "1..100" Item
+Pedido "1" *-- "1..*" CambioEstado
+Producto "1" -- "0..*" Item
+Pedido --> Estado
+@enduml

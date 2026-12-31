@@ -1,0 +1,34 @@
+<testsuites id="" name="" tests="13" failures="0" skipped="0" errors="0" time="41.144553">
+<testsuite name="interfaz.spec.js" timestamp="2026-12-31T16:50:58.040Z" hostname="web" tests="6" failures="0" skipped="0" time="11.834" errors="0">
+<testcase name="rechaza credenciales erróneas" classname="interfaz.spec.js" time="4.852">
+</testcase>
+<testcase name="crea un pedido, lo confirma y lo cancela" classname="interfaz.spec.js" time="2.179">
+</testcase>
+<testcase name="edita un pedido pendiente" classname="interfaz.spec.js" time="1.379">
+</testcase>
+<testcase name="administra clientes y productos" classname="interfaz.spec.js" time="1.314">
+</testcase>
+<testcase name="el vendedor no ve la administración" classname="interfaz.spec.js" time="0.959">
+</testcase>
+<testcase name="ninguna pantalla se desborda a lo ancho" classname="interfaz.spec.js" time="1.151">
+</testcase>
+</testsuite>
+<testsuite name="interfaz.spec.js" timestamp="2026-12-31T16:50:58.040Z" hostname="movil" tests="6" failures="0" skipped="0" time="36.05" errors="0">
+<testcase name="rechaza credenciales erróneas" classname="interfaz.spec.js" time="8.216">
+</testcase>
+<testcase name="crea un pedido, lo confirma y lo cancela" classname="interfaz.spec.js" time="5.746">
+</testcase>
+<testcase name="edita un pedido pendiente" classname="interfaz.spec.js" time="5.982">
+</testcase>
+<testcase name="administra clientes y productos" classname="interfaz.spec.js" time="5.584">
+</testcase>
+<testcase name="el vendedor no ve la administración" classname="interfaz.spec.js" time="5.183">
+</testcase>
+<testcase name="ninguna pantalla se desborda a lo ancho" classname="interfaz.spec.js" time="5.339">
+</testcase>
+</testsuite>
+<testsuite name="escritorio.spec.js" timestamp="2026-12-31T16:50:58.040Z" hostname="escritorio" tests="1" failures="0" skipped="0" time="7.691" errors="0">
+<testcase name="la app de escritorio guarda los pedidos entre reinicios" classname="escritorio.spec.js" time="7.691">
+</testcase>
+</testsuite>
+</testsuites>

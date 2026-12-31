@@ -1,0 +1,24 @@
+@startuml 06-componentes
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam ArrowColor #0b5d51
+skinparam roundCorner 8
+title Componentes
+component "web\nReact + Vite" as WEB
+component "nucleo\nreglas, servicio, operaciones" as NUCLEO
+component "servidor\nExpress" as SERVIDOR
+component "escritorio\nElectron" as ESCRITORIO
+component "movil\nCapacitor Android" as MOVIL
+database "SQLite" as DB
+database "localStorage" as LS
+WEB --> SERVIDOR : HTTP /api
+WEB --> NUCLEO : modo en dispositivo
+SERVIDOR --> NUCLEO
+SERVIDOR --> DB
+WEB --> LS : modo en dispositivo
+ESCRITORIO --> SERVIDOR : incluye
+ESCRITORIO --> WEB : muestra
+MOVIL --> WEB : muestra
+@enduml

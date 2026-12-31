@@ -1,0 +1,27 @@
+@startuml 04-estados-pedido
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam ArrowColor #0b5d51
+skinparam roundCorner 8
+title Estados del pedido
+hide empty description
+state "Pendiente" as P
+state "Confirmado" as C
+state "En preparación" as E
+state "Enviado" as V
+state "Entregado" as D
+state "Cancelado" as X
+[*] --> P : crear / descuenta existencias
+P --> P : editar
+P --> C : confirmar
+C --> E : iniciar preparación
+E --> V : enviar
+V --> D : entregar
+P --> X : cancelar / devuelve existencias
+C --> X : cancelar / devuelve existencias
+E --> X : cancelar / devuelve existencias
+D --> [*]
+X --> [*]
+@enduml

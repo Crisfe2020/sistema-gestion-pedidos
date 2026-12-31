@@ -1,0 +1,129 @@
+# Sistema de Gestión de Pedidos
+
+Registra clientes, productos y pedidos, controla las existencias y sigue cada pedido hasta su entrega. Funciona en tres entornos con el mismo código de negocio:
+
+| Entorno | Tecnología | Dónde guarda los datos |
+| --- | --- | --- |
+| Web | React, Express | SQLite en el servidor |
+| Escritorio (Windows) | Electron | SQLite en el computador |
+| Móvil (Android 8 o superior) | Capacitor | En el teléfono |
+
+Cada entorno funciona por separado y sin internet. Para compartir los datos, abre **Ajustes > Conexión** en el escritorio o el móvil y escribe la dirección del servidor web.
+
+## Contenido del repositorio
+
+| Entregable | Ubicación |
+| --- | --- |
+| Código web | [`web/`](web) y [`servidor/`](servidor) |
+| Código de escritorio | [`escritorio/`](escritorio) |
+| Código móvil | [`movil/`](movil) |
+| Reglas de negocio compartidas | [`nucleo/`](nucleo) |
+| Ejecutables e instaladores | [`ejecutables/`](ejecutables) |
+| Diagramas UML | [`docs/uml/`](docs/uml) |
+| Evidencias de pruebas | [`docs/evidencias/`](docs/evidencias) |
+| Reporte de métricas | [`docs/metricas/REPORTE.md`](docs/metricas/REPORTE.md) |
+| Integración y despliegue continuos | [`.gitlab-ci.yml`](.gitlab-ci.yml) |
+
+## Cuentas de demostración
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Administrador | `admin@pedidos.local` | `Admin2026` |
+| Vendedor | `ventas@pedidos.local` | `Ventas2026` |
+
+El vendedor gestiona pedidos y clientes. El administrador, además, gestiona productos y usuarios y elimina clientes. Estas cuentas y los datos de ejemplo no se crean en producción.
+
+## Instalar los ejecutables
+
+Los ejecutables se guardan con Git LFS. Descárgalos desde la página del repositorio, o ejecuta `git lfs install` antes de clonar.
+
+**Windows:** abre `ejecutables/GestionPedidos-Instalador-1.0.0.exe`. El instalador no tiene firma digital, y eso tiene dos efectos posibles:
+
+- **SmartScreen** muestra un aviso: elige **Más información > Ejecutar de todas formas**.
+- **Smart App Control**, si está activo, lo bloquea sin dar esa opción. En ese equipo usa la versión desde el código con `npm run escritorio`. La solución definitiva es firmar el instalador con un certificado.
+
+**Android:** copia `ejecutables/GestionPedidos-1.0.0.apk` al teléfono, ábrelo y permite instalar aplicaciones de ese origen. Es una compilación de depuración, pensada para evaluar la aplicación y no para publicarla en Google Play.
+
+## Ejecutar desde el código
+
+Necesitas [Node.js 24](https://nodejs.org) o superior.
+
+```bash
+npm ci
+npm run build:web
+npm start
+```
+
+Abre <http://localhost:3000>. La base de datos se crea en `datos/pedidos.db`.
+
+Para programar con recarga automática usa `npm run dev` y abre <http://localhost:5173>.
+
+### Escritorio
+
+```bash
+npm run escritorio         # abre la aplicación
+npm run build:escritorio   # genera el instalador en escritorio/salida/
+```
+
+Si aparece `EBUSY` sobre `app.asar`, Visual Studio Code tiene abierto el resultado anterior: ciérralo y repite.
+
+### Móvil
+
+Necesitas JDK 21 y el SDK de Android, con las variables `JAVA_HOME` y `ANDROID_HOME`.
+
+```bash
+npm run build:movil        # genera ejecutables/GestionPedidos-1.0.0.apk
+```
+
+## Desplegar en la web
+
+**Demostración en GitLab Pages.** El trabajo `pages` publica la aplicación en cada cambio de la rama principal. Es la versión sin servidor: cada visitante guarda sus propios datos en el navegador.
+
+**Servidor con base de datos.** El `Dockerfile` sirve en cualquier plataforma de contenedores:
+
+```bash
+docker build -t pedidos .
+docker run -p 3000:3000 -v pedidos:/datos \
+  -e ADMIN_CORREO=admin@miempresa.com -e ADMIN_CLAVE=UnaClaveSegura1 pedidos
+```
+
+| Variable | Uso |
+| --- | --- |
+| `ADMIN_CORREO`, `ADMIN_CLAVE` | Primer administrador. Obligatorias en producción |
+| `PORT` | Puerto. Por defecto, 3000 |
+| `BASE_DATOS` | Ruta del archivo SQLite |
+| `CORS_ORIGENES` | Otros sitios web que pueden usar la API, separados por comas |
+
+Publica el servidor detrás de HTTPS: las contraseñas viajan en la solicitud de ingreso.
+
+## Pruebas y métricas
+
+```bash
+npm run lint
+npm test                   # unitarias e integración, con cobertura
+npm run build:web && npm run build:web-local && node herramientas/empaquetar-escritorio.js
+npm run test:e2e           # web, móvil y escritorio; en Windows usa Microsoft Edge
+npm run test:rendimiento   # carga de la API
+npm run metricas           # reúne todo en docs/metricas/REPORTE.md
+node pruebas/e2e/android.js   # APK en un emulador o teléfono con depuración USB
+```
+
+## Arquitectura
+
+La interfaz nunca toca los datos directamente: pide operaciones por nombre. [`nucleo/operaciones.js`](nucleo/operaciones.js) define ese contrato una sola vez. El servidor crea con él las rutas HTTP y el modo sin servidor ejecuta el mismo `ServicioPedidos` en el dispositivo.
+
+![Componentes](docs/uml/06-componentes.png)
+
+Reglas principales:
+
+- Un pedido avanza de pendiente a confirmado, en preparación, enviado y entregado. No puede saltar etapas.
+- Crear un pedido descuenta existencias. Cancelarlo antes del envío las devuelve.
+- Solo se editan pedidos pendientes, y al guardarlos toman los precios vigentes.
+- El IVA (0, 5 o 19 %) se calcula por línea, después del descuento, en pesos enteros.
+
+## Límites conocidos
+
+- Los datos del modo en dispositivo no se copian al servidor al cambiar la conexión.
+- En el móvil, desinstalar la aplicación borra sus datos.
+- El listado y el panel leen todos los pedidos en cada consulta. Con decenas de miles convendría filtrar en SQL.
+- `node:sqlite` todavía aparece como experimental en Node.js 24 y muestra un aviso al iniciar.

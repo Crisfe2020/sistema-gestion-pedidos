@@ -1,0 +1,75 @@
+stages: [verificar, construir, publicar]
+
+default:
+  image: node:24
+  cache:
+    key: { files: [package-lock.json] }
+    paths: [.npm/]
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+variables:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+calidad:
+  stage: verificar
+  script:
+    - npm run lint
+    - npm test
+    - npm audit --omit=dev
+  coverage: '/Lines\s*:\s*([\d.]+)%/'
+  artifacts:
+    when: always
+    paths: [coverage/]
+    reports:
+      junit: docs/evidencias/junit-unitarias-integracion.xml
+
+e2e:
+  stage: verificar
+  script:
+    - npx playwright install --with-deps chromium
+    - npm run build:web
+    - npm run build:web-local
+    - npx playwright test --project=web --project=movil
+  artifacts:
+    when: always
+    paths: [docs/evidencias/capturas/]
+    reports:
+      junit: docs/evidencias/junit-e2e.xml
+
+apk:
+  stage: construir
+  image: ghcr.io/cirruslabs/android-sdk:36
+  before_script:
+    - curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && apt-get install -y nodejs
+    - npm ci
+  script:
+    - npm run build:movil
+  artifacts:
+    paths: [ejecutables/*.apk]
+
+instalador-windows:
+  stage: construir
+  image: electronuserland/builder:wine
+  variables:
+    ELECTRON_SKIP_BINARY_DOWNLOAD: ''
+  before_script:
+    - curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && apt-get install -y nodejs
+    - npm ci
+  script:
+    - npm run build:web
+    - node herramientas/empaquetar-escritorio.js
+    - npx electron-builder --projectDir escritorio --win --publish never
+  artifacts:
+    paths: [escritorio/salida/*.exe]
+
+pages:
+  stage: publicar
+  script:
+    - npm run build:web-local
+    - mv web/dist-local public
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
