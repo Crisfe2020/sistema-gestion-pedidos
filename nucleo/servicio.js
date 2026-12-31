@@ -1,7 +1,13 @@
+import { Despacho } from './despacho.js';
 import { ErrorDominio } from './errores.js';
-import { OPERACIONES } from './operaciones.js';
+import { normalizarDireccion } from './direcciones.js';
+import { diaDe, validarDia } from './fechas.js';
+import { OFICINA, OPERACIONES } from './operaciones.js';
 import * as reglas from './reglas.js';
+import { Reparto } from './reparto.js';
 import { CLAVE_SENUELO, cifrarClave, huella, nuevoToken, verificarClave } from './seguridad.js';
+import { Seguimiento } from './seguimiento.js';
+import { normalizar, ServicioBase } from './servicio-base.js';
 
 const DURACION_SESION = 8 * 60 * 60 * 1000;
 const MAX_FALLOS = 5;
@@ -9,20 +15,39 @@ const BLOQUEO = 60 * 1000;
 const POR_PAGINA = 20;
 const DIA = 24 * 60 * 60 * 1000;
 
-/** Día calendario en Colombia, que usa UTC-5 todo el año. */
-const diaDe = (fecha) => new Date(new Date(fecha).getTime() - 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
-const normalizar = (valor) => String(valor ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const publico = ({ clave: _clave, ...usuario }) => usuario;
 
 /** Casos de uso del sistema, independientes de la interfaz y de la base de datos. */
-export class ServicioPedidos {
-  #almacen;
-  #ahora;
+export class ServicioPedidos extends ServicioBase {
   #fallos = new Map();
+  #modulos;
+  #oyentes = new Set();
 
-  constructor(almacen, { ahora = () => new Date() } = {}) {
-    this.#almacen = almacen;
-    this.#ahora = ahora;
+  constructor(almacen, { ahora = () => new Date(), matriz, buscarDireccion } = {}) {
+    const emitir = (evento) => this.#oyentes.forEach((oyente) => oyente(evento));
+    const contexto = { almacen, ahora, emitir, matriz, buscarDireccion };
+    super(contexto);
+    this.#modulos = {
+      despacho: new Despacho(contexto),
+      reparto: new Reparto(contexto),
+      seguimiento: new Seguimiento(contexto),
+    };
+  }
+
+  /** Avisa de cada cambio con los pedidos y repartidores afectados, sin datos. */
+  escuchar(oyente) {
+    this.#oyentes.add(oyente);
+    return () => this.#oyentes.delete(oyente);
+  }
+
+  /** Comprueba el acceso a un canal en vivo y devuelve qué avisos le corresponden. */
+  async autorizarCanal({ token, seguimiento }) {
+    if (seguimiento) {
+      const { pedidoId } = this.#modulos.seguimiento.exigirVigente(seguimiento);
+      return ({ pedidos = [] }) => pedidos.includes(pedidoId);
+    }
+    const { id, rol } = await this.#autenticar(token);
+    return ({ repartidores = [] }) => rol !== 'repartidor' || repartidores.includes(id);
   }
 
   /** Punto de entrada único: valida sesión y rol antes de cada operación. */
@@ -30,29 +55,30 @@ export class ServicioPedidos {
     const operacion = Object.hasOwn(OPERACIONES, nombre) ? OPERACIONES[nombre] : null;
     if (!operacion) throw new ErrorDominio('Operación desconocida.', 404);
     const usuario = operacion.publica ? null : await this.#autenticar(token);
-    if (operacion.rol && usuario.rol !== operacion.rol) {
+    if (usuario && !(operacion.roles ?? OFICINA).includes(usuario.rol)) {
       throw new ErrorDominio('Tu rol no permite hacer esto.', 403);
     }
-    return this[nombre](datos, usuario, token);
+    const servicio = operacion.modulo ? this.#modulos[operacion.modulo] : this;
+    return servicio[nombre](datos, usuario, token);
   }
 
   /* ---------- Sesión ---------- */
 
   async #autenticar(token) {
-    const sesion = token ? this.#almacen.obtener('sesiones', await huella(token)) : null;
-    if (!sesion || sesion.expira < this.#ahora().toISOString()) {
+    const sesion = token ? this.almacen.obtener('sesiones', await huella(token)) : null;
+    if (!sesion || sesion.expira < this.ahora().toISOString()) {
       throw new ErrorDominio('Tu sesión terminó. Inicia sesión de nuevo.', 401);
     }
-    const usuario = this.#almacen.obtener('usuarios', sesion.usuarioId);
+    const usuario = this.almacen.obtener('usuarios', sesion.usuarioId);
     if (!usuario?.activo) throw new ErrorDominio('Tu cuenta está desactivada.', 401);
     return usuario;
   }
 
   async iniciarSesion(datos) {
     const correo = reglas.correo(datos.correo);
-    const ahora = this.#ahora().getTime();
+    const ahora = this.ahora().getTime();
     this.#revisarBloqueo(correo, ahora);
-    const usuario = this.#almacen.buscar('usuarios', 'correo', correo);
+    const usuario = this.almacen.buscar('usuarios', 'correo', correo);
     // Se verifica siempre una clave para que el tiempo no revele qué correos existen.
     const coincide = await verificarClave(String(datos.clave ?? ''), usuario?.clave ?? CLAVE_SENUELO);
     if (!coincide || !usuario?.activo) {
@@ -62,7 +88,7 @@ export class ServicioPedidos {
     this.#fallos.delete(correo);
     this.#borrarSesiones((sesion) => sesion.expira < new Date(ahora).toISOString());
     const token = nuevoToken();
-    this.#almacen.guardar('sesiones', {
+    this.almacen.guardar('sesiones', {
       id: await huella(token),
       usuarioId: usuario.id,
       expira: new Date(ahora + DURACION_SESION).toISOString(),
@@ -84,8 +110,8 @@ export class ServicioPedidos {
   }
 
   #borrarSesiones(condicion) {
-    for (const sesion of this.#almacen.listar('sesiones')) {
-      if (condicion(sesion)) this.#almacen.eliminar('sesiones', sesion.id);
+    for (const sesion of this.almacen.listar('sesiones')) {
+      if (condicion(sesion)) this.almacen.eliminar('sesiones', sesion.id);
     }
   }
 
@@ -94,7 +120,7 @@ export class ServicioPedidos {
   }
 
   async cerrarSesion(_datos, _usuario, token) {
-    this.#almacen.eliminar('sesiones', await huella(token));
+    this.almacen.eliminar('sesiones', await huella(token));
     return { ok: true };
   }
 
@@ -104,8 +130,8 @@ export class ServicioPedidos {
     }
     const clave = await cifrarClave(reglas.clave(nueva));
     const vigente = await huella(token);
-    this.#almacen.transaccion(() => {
-      this.#almacen.guardar('usuarios', { ...this.#exigir('usuarios', usuario.id), clave });
+    this.almacen.transaccion(() => {
+      this.almacen.guardar('usuarios', { ...this.exigir('usuarios', usuario.id), clave });
       this.#borrarSesiones((sesion) => sesion.usuarioId === usuario.id && sesion.id !== vigente);
     });
     return { ok: true };
@@ -114,7 +140,7 @@ export class ServicioPedidos {
   /* ---------- Clientes ---------- */
 
   listarClientes({ texto = '' } = {}) {
-    return this.#activos('clientes', texto, ['nombre', 'documento', 'telefono', 'ciudad']);
+    return this.activos('clientes', texto, ['nombre', 'documento', 'telefono', 'ciudad']);
   }
 
   crearCliente(datos) {
@@ -122,7 +148,7 @@ export class ServicioPedidos {
   }
 
   editarCliente(datos) {
-    return this.#guardarCliente(this.#exigirActivo('clientes', datos.id), datos);
+    return this.#guardarCliente(this.exigirActivo('clientes', datos.id), datos);
   }
 
   #guardarCliente(base, datos) {
@@ -132,21 +158,24 @@ export class ServicioPedidos {
       documento: reglas.texto(datos.documento, 'el documento', { max: 20 }),
       correo: datos.correo ? reglas.correo(datos.correo) : '',
       telefono: reglas.textoOpcional(datos.telefono, 'El teléfono', 20),
-      direccion: reglas.textoOpcional(datos.direccion, 'La dirección', 160),
+      direccion: normalizarDireccion(reglas.textoOpcional(datos.direccion, 'La dirección', 160)),
       ciudad: reglas.textoOpcional(datos.ciudad, 'La ciudad', 60),
+      barrio: reglas.textoOpcional(datos.barrio, 'El barrio', 60),
+      referencia: reglas.textoOpcional(datos.referencia, 'La referencia', 160),
+      ...reglas.ubicacion(datos),
     };
-    this.#exigirUnico('clientes', 'documento', cliente, 'Ya existe un cliente con ese documento.');
-    return this.#almacen.guardar('clientes', cliente);
+    this.exigirUnico('clientes', 'documento', cliente, 'Ya existe un cliente con ese documento.');
+    return this.almacen.guardar('clientes', cliente);
   }
 
   eliminarCliente({ id }) {
-    return this.#desactivar('clientes', id);
+    return this.desactivar('clientes', id);
   }
 
   /* ---------- Productos ---------- */
 
   listarProductos({ texto = '' } = {}) {
-    return this.#activos('productos', texto, ['nombre', 'codigo']);
+    return this.activos('productos', texto, ['nombre', 'codigo']);
   }
 
   crearProducto(datos) {
@@ -154,7 +183,7 @@ export class ServicioPedidos {
   }
 
   editarProducto(datos) {
-    return this.#guardarProducto(this.#exigirActivo('productos', datos.id), datos);
+    return this.#guardarProducto(this.exigirActivo('productos', datos.id), datos);
   }
 
   #guardarProducto(base, datos) {
@@ -167,12 +196,12 @@ export class ServicioPedidos {
       existencias: reglas.entero(datos.existencias, 'Las existencias'),
       minimo: reglas.entero(datos.minimo ?? 0, 'El mínimo'),
     };
-    this.#exigirUnico('productos', 'codigo', producto, 'Ya existe un producto con ese código.');
-    return this.#almacen.guardar('productos', producto);
+    this.exigirUnico('productos', 'codigo', producto, 'Ya existe un producto con ese código.');
+    return this.almacen.guardar('productos', producto);
   }
 
   eliminarProducto({ id }) {
-    return this.#desactivar('productos', id);
+    return this.desactivar('productos', id);
   }
 
   /* ---------- Pedidos ---------- */
@@ -181,7 +210,7 @@ export class ServicioPedidos {
     const actual = reglas.entero(pagina, 'La página', { min: 1 });
     const buscado = normalizar(texto);
     const clientes = this.#nombresDeClientes();
-    const filtrados = this.#almacen
+    const filtrados = this.almacen
       .listar('pedidos')
       .map((pedido) => ({ ...pedido, cliente: clientes.get(pedido.clienteId) }))
       .filter((p) => (!estado || p.estado === estado) && (!buscado || normalizar(`${p.numero} ${p.cliente}`).includes(buscado)))
@@ -196,58 +225,107 @@ export class ServicioPedidos {
   }
 
   obtenerPedido({ id }) {
-    return this.#completar(this.#exigir('pedidos', id));
+    return this.#completar(this.exigir('pedidos', id));
   }
 
   crearPedido(datos, usuario) {
-    return this.#almacen.transaccion(() => {
-      const fecha = this.#ahora().toISOString();
-      const guardado = this.#almacen.guardar('pedidos', {
+    const nuevo = this.almacen.transaccion(() => {
+      const fecha = this.ahora().toISOString();
+      const guardado = this.almacen.guardar('pedidos', {
         ...this.#armarPedido(datos),
         numero: '',
         estado: 'pendiente',
         creado: fecha,
+        rutaId: null,
         historial: [{ estado: 'pendiente', fecha, usuario: usuario.nombre, nota: '' }],
       });
       guardado.numero = `PED-${String(guardado.id).padStart(5, '0')}`;
-      return this.#completar(this.#almacen.guardar('pedidos', guardado));
+      this.crearSeguimiento(guardado);
+      return this.#completar(this.almacen.guardar('pedidos', guardado));
     });
+    this.avisarCambio([nuevo]);
+    return nuevo;
   }
 
   editarPedido(datos) {
-    return this.#almacen.transaccion(() => {
-      const pedido = this.#exigir('pedidos', datos.id);
+    const previo = this.exigir('pedidos', datos.id);
+    const editado = this.almacen.transaccion(() => {
+      const pedido = this.exigir('pedidos', datos.id);
       if (pedido.estado !== 'pendiente') {
         throw new ErrorDominio('Solo se pueden editar pedidos pendientes.', 409);
       }
       this.#moverExistencias(pedido.items, 1);
-      return this.#completar(this.#almacen.guardar('pedidos', { ...pedido, ...this.#armarPedido(datos, pedido) }));
+      const cambios = this.#armarPedido(datos, pedido);
+      const rutaId = cambios.fechaEntrega === pedido.fechaEntrega ? pedido.rutaId : null;
+      if (pedido.rutaId && !rutaId) this.quitarDeRuta(pedido);
+      return this.#completar(this.almacen.guardar('pedidos', { ...pedido, ...cambios, rutaId }));
     });
+    this.avisarCambio([previo]);
+    return editado;
   }
 
   cambiarEstado({ id, estado, nota }, usuario) {
-    return this.#almacen.transaccion(() => {
-      const pedido = this.#exigir('pedidos', id);
-      if (!reglas.puedeCambiar(pedido.estado, estado)) {
+    const previo = this.exigir('pedidos', id);
+    const completo = this.almacen.transaccion(() => {
+      const pedido = this.exigir('pedidos', id);
+      if (!reglas.cambiosManuales(pedido).includes(estado)) {
         const destino = reglas.NOMBRE_ESTADO[estado] ?? 'un estado desconocido';
         throw new ErrorDominio(`Un pedido en «${reglas.NOMBRE_ESTADO[pedido.estado]}» no puede pasar a «${destino}».`, 409);
       }
-      if (estado === 'cancelado') this.#moverExistencias(pedido.items, 1);
-      const cambio = {
-        estado,
-        fecha: this.#ahora().toISOString(),
-        usuario: usuario.nombre,
-        nota: reglas.textoOpcional(nota, 'La nota'),
-      };
+      if (estado === 'cancelado') {
+        this.#moverExistencias(pedido.items, 1);
+        this.quitarDeRuta(pedido);
+        pedido.rutaId = null;
+      }
+      return this.#completar(this.registrarEstado(pedido, estado, usuario, reglas.textoOpcional(nota, 'La nota')));
+    });
+    this.avisarCambio([previo]);
+    return completo;
+  }
+
+  /** Cambia el día de entrega y libera la ruta; un pedido fallido vuelve a estar listo. */
+  reprogramarPedido({ id, fechaEntrega }, usuario) {
+    const previo = this.exigir('pedidos', id);
+    const dia = this.#diaFuturo(fechaEntrega);
+    const completo = this.almacen.transaccion(() => {
+      const pedido = this.exigir('pedidos', id);
+      if (['en_ruta', 'entregado', 'cancelado'].includes(pedido.estado)) {
+        throw new ErrorDominio(`Un pedido en «${reglas.NOMBRE_ESTADO[pedido.estado]}» no se puede reprogramar.`, 409);
+      }
+      this.quitarDeRuta(pedido);
+      const nuevo = { ...pedido, fechaEntrega: dia, rutaId: null };
+      this.extenderSeguimiento(nuevo);
       return this.#completar(
-        this.#almacen.guardar('pedidos', { ...pedido, estado, historial: [...pedido.historial, cambio] }),
+        pedido.estado === 'fallido'
+          ? this.registrarEstado(nuevo, 'listo', usuario, `Reprogramado para el ${dia}`)
+          : this.almacen.guardar('pedidos', nuevo),
       );
     });
+    this.avisarCambio([previo]);
+    return completo;
+  }
+
+  pruebaEntrega({ id }) {
+    const prueba = this.almacen.buscar('pruebas', 'pedidoId', this.exigir('pedidos', id).id);
+    if (!prueba) throw new ErrorDominio('Este pedido no tiene prueba de entrega.', 404);
+    return prueba;
+  }
+
+  /** Editar un pedido atrasado no obliga a cambiarle el día. */
+  #diaDeEntrega(valor, previo) {
+    return previo && valor === previo.fechaEntrega ? valor : this.#diaFuturo(valor);
+  }
+
+  #diaFuturo(valor) {
+    const hoy = diaDe(this.ahora());
+    const dia = valor ? validarDia(valor, 'La entrega') : hoy;
+    if (dia < hoy) throw new ErrorDominio('La fecha de entrega ya pasó.');
+    return dia;
   }
 
   /** Valida, toma los precios vigentes y descuenta existencias. */
   #armarPedido(datos, previo) {
-    const cliente = this.#exigir('clientes', datos.clienteId);
+    const cliente = this.exigir('clientes', datos.clienteId);
     if (!cliente.activo && cliente.id !== previo?.clienteId) throw new ErrorDominio('Ese cliente ya no está activo.');
     if (!Array.isArray(datos.items) || datos.items.length === 0) {
       throw new ErrorDominio('Agrega al menos un producto al pedido.');
@@ -263,42 +341,50 @@ export class ServicioPedidos {
       clienteId: cliente.id,
       items,
       descuentoPct,
+      fechaEntrega: this.#diaDeEntrega(datos.fechaEntrega, previo),
+      prioridad: datos.prioridad === true,
       notas: reglas.textoOpcional(datos.notas, 'Las notas'),
       ...reglas.calcularTotales(items, descuentoPct),
     };
   }
 
-  #armarItem({ productoId, cantidad }) {
-    const producto = this.#exigirActivo('productos', productoId);
+  #armarItem({ productoId, cantidad, observacion }) {
+    const producto = this.exigirActivo('productos', productoId);
     return {
       productoId: producto.id,
+      codigo: producto.codigo,
       nombre: producto.nombre,
       precio: producto.precio,
       iva: producto.iva,
       cantidad: reglas.entero(cantidad, `La cantidad de ${producto.nombre}`, { min: 1, max: 100_000 }),
+      observacion: reglas.textoOpcional(observacion, 'La observación', 160),
     };
   }
 
   #moverExistencias(items, signo) {
     for (const { productoId, cantidad } of items) {
-      const producto = this.#exigir('productos', productoId);
+      const producto = this.exigir('productos', productoId);
       const existencias = producto.existencias + signo * cantidad;
       if (existencias < 0) {
         throw new ErrorDominio(`Solo quedan ${producto.existencias} unidades de ${producto.nombre}.`, 409);
       }
-      this.#almacen.guardar('productos', { ...producto, existencias });
+      this.almacen.guardar('productos', { ...producto, existencias });
     }
   }
 
   #completar(pedido) {
-    return { ...pedido, cliente: this.#almacen.obtener('clientes', pedido.clienteId) };
+    return {
+      ...pedido,
+      cliente: this.almacen.obtener('clientes', pedido.clienteId),
+      seguimiento: this.almacen.buscar('seguimientos', 'pedidoId', pedido.id)?.id,
+    };
   }
 
   /* ---------- Resumen ---------- */
 
   resumen() {
-    const pedidos = this.#almacen.listar('pedidos');
-    const ahora = this.#ahora();
+    const pedidos = this.almacen.listar('pedidos');
+    const ahora = this.ahora();
     const mes = diaDe(ahora).slice(0, 7);
     const porEstado = Object.fromEntries(Object.keys(reglas.NOMBRE_ESTADO).map((estado) => [estado, 0]));
     const dias = Array.from({ length: 7 }, (_, i) => ({ dia: diaDe(ahora.getTime() - (6 - i) * DIA), total: 0 }));
@@ -328,7 +414,7 @@ export class ServicioPedidos {
   /* ---------- Usuarios ---------- */
 
   listarUsuarios() {
-    return this.#almacen.listar('usuarios').map(publico);
+    return this.almacen.listar('usuarios').map(publico);
   }
 
   async crearUsuario(datos) {
@@ -339,12 +425,12 @@ export class ServicioPedidos {
       activo: true,
       clave: await cifrarClave(reglas.clave(datos.clave)),
     };
-    this.#exigirUnico('usuarios', 'correo', usuario, 'Ya existe un usuario con ese correo.');
-    return publico(this.#almacen.guardar('usuarios', usuario));
+    this.exigirUnico('usuarios', 'correo', usuario, 'Ya existe un usuario con ese correo.');
+    return publico(this.almacen.guardar('usuarios', usuario));
   }
 
   editarUsuario(datos, quien) {
-    const usuario = this.#exigir('usuarios', datos.id);
+    const usuario = this.exigir('usuarios', datos.id);
     const cambios = {
       ...usuario,
       nombre: reglas.texto(datos.nombre, 'el nombre'),
@@ -354,43 +440,10 @@ export class ServicioPedidos {
     if (usuario.id === quien.id && (!cambios.activo || cambios.rol !== 'admin')) {
       throw new ErrorDominio('No puedes desactivar ni quitarle permisos a tu propia cuenta.');
     }
-    return publico(this.#almacen.guardar('usuarios', cambios));
-  }
-
-  /* ---------- Utilidades ---------- */
-
-  #exigir(coleccion, id) {
-    const fila = this.#almacen.obtener(coleccion, reglas.entero(id, 'El identificador', { min: 1 }));
-    if (!fila) throw new ErrorDominio('No encontramos ese registro.', 404);
-    return fila;
-  }
-
-  #exigirActivo(coleccion, id) {
-    const fila = this.#exigir(coleccion, id);
-    if (!fila.activo) throw new ErrorDominio('Ese registro fue eliminado.', 404);
-    return fila;
-  }
-
-  #exigirUnico(coleccion, campo, fila, mensaje) {
-    const otra = this.#almacen.buscar(coleccion, campo, fila[campo]);
-    if (otra && otra.id !== fila.id) throw new ErrorDominio(mensaje, 409);
-  }
-
-  /** Borrado lógico: los pedidos anteriores conservan sus referencias. */
-  #desactivar(coleccion, id) {
-    this.#almacen.guardar(coleccion, { ...this.#exigirActivo(coleccion, id), activo: false });
-    return { ok: true };
-  }
-
-  #activos(coleccion, texto, campos) {
-    const buscado = normalizar(texto);
-    return this.#almacen
-      .listar(coleccion)
-      .filter((fila) => fila.activo && normalizar(campos.map((c) => fila[c]).join(' ')).includes(buscado))
-      .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    return publico(this.almacen.guardar('usuarios', cambios));
   }
 
   #nombresDeClientes() {
-    return new Map(this.#almacen.listar('clientes').map((c) => [c.id, c.nombre]));
+    return new Map(this.almacen.listar('clientes').map((c) => [c.id, c.nombre]));
   }
 }

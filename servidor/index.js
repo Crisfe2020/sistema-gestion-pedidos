@@ -20,6 +20,12 @@ const servidor = await iniciarServidor({
   origenes: (env.CORS_ORIGENES ?? '').split(',').filter(Boolean),
   demo: !produccion,
   admin: produccion ? { correo: correo(env.ADMIN_CORREO), clave: clave(env.ADMIN_CLAVE) } : undefined,
+  servicios: {
+    osrmUrl: env.OSRM_URL,
+    geocodificadorUrl: env.GEOCODIFICADOR_URL ?? 'https://nominatim.openstreetmap.org',
+    avisosUrl: env.AVISOS_URL,
+    urlPublica: env.URL_PUBLICA ?? '',
+  },
 });
 console.log(`Sistema de pedidos en http://localhost:${servidor.puerto}`);
 

@@ -1,32 +1,53 @@
 import { ErrorDominio } from './errores.js';
 
-/** Etapas del pedido en orden; `cancelado` queda fuera de la ruta normal. */
-export const RUTA = ['pendiente', 'confirmado', 'en_preparacion', 'enviado', 'entregado'];
+/** Etapas del pedido en orden; `fallido` y `cancelado` quedan fuera de la ruta normal. */
+export const RUTA = ['pendiente', 'en_preparacion', 'listo', 'en_ruta', 'entregado'];
 
 export const NOMBRE_ESTADO = {
   pendiente: 'Pendiente',
-  confirmado: 'Confirmado',
   en_preparacion: 'En preparación',
-  enviado: 'Enviado',
+  listo: 'Listo',
+  en_ruta: 'En ruta',
   entregado: 'Entregado',
+  fallido: 'Fallido',
   cancelado: 'Cancelado',
 };
 
 export const TRANSICIONES = {
-  pendiente: ['confirmado', 'cancelado'],
-  confirmado: ['en_preparacion', 'cancelado'],
-  en_preparacion: ['enviado', 'cancelado'],
-  enviado: ['entregado'],
+  pendiente: ['en_preparacion', 'cancelado'],
+  en_preparacion: ['listo', 'cancelado'],
+  listo: ['en_ruta', 'cancelado'],
+  en_ruta: ['entregado', 'fallido', 'listo'],
   entregado: [],
+  fallido: ['listo', 'cancelado'],
   cancelado: [],
 };
 
+export const MOTIVOS = {
+  ausente: 'Cliente ausente',
+  direccion: 'Dirección errada',
+  rechazado: 'Cliente rechazó el pedido',
+  averiado: 'Producto averiado',
+  acceso: 'No se pudo acceder al lugar',
+  otro: 'Otro motivo',
+};
+
 export const TASAS_IVA = [0, 5, 19];
-export const ROLES = ['admin', 'vendedor'];
+export const ROLES = ['admin', 'vendedor', 'repartidor'];
 const MAXIMO = 1_000_000_000;
 
 export function puedeCambiar(actual, nuevo) {
   return TRANSICIONES[actual]?.includes(nuevo) ?? false;
+}
+
+/**
+ * Cambios que hace la oficina. Salir, entregar o fallar lo registra el repartidor,
+ * salvo en pedidos que ya estaban en camino sin una ruta asignada.
+ */
+export function cambiosManuales({ estado, rutaId }) {
+  if (estado === 'en_ruta') return rutaId ? [] : ['entregado', 'fallido'];
+  if (estado === 'fallido') return ['cancelado'];
+  return TRANSICIONES[estado].filter((nuevo) => nuevo !== 'en_ruta');
 }
 
 /** Totales en pesos enteros. El IVA se calcula por línea, después del descuento. */
@@ -62,6 +83,17 @@ export function entero(valor, campo, { min = 0, max = MAXIMO } = {}) {
     throw new ErrorDominio(`${campo} debe ser un número entero entre ${min} y ${max}.`);
   }
   return numero;
+}
+
+/** Latitud y longitud juntas, o ambas vacías. */
+export function ubicacion({ lat, lng }, obligatoria = false) {
+  const falta = (v) => v == null || v === '';
+  if (!obligatoria && falta(lat) && falta(lng)) return { lat: null, lng: null };
+  const punto = { lat: Number(lat), lng: Number(lng) };
+  if (falta(lat) || falta(lng) || !(Math.abs(punto.lat) <= 90) || !(Math.abs(punto.lng) <= 180)) {
+    throw new ErrorDominio('La ubicación no es válida.');
+  }
+  return punto;
 }
 
 export function correo(valor) {

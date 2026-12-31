@@ -1,4 +1,9 @@
-const COLECCIONES = ['usuarios', 'sesiones', 'clientes', 'productos', 'pedidos'];
+import { migrarDatos } from './migracion.js';
+
+const COLECCIONES = [
+  'usuarios', 'sesiones', 'clientes', 'productos', 'pedidos', 'seguimientos', 'pruebas',
+  'rutas', 'jornadas', 'posiciones', 'alertas', 'notificaciones', 'configuracion',
+];
 
 function vacio() {
   return { secuencias: {}, ...Object.fromEntries(COLECCIONES.map((c) => [c, {}])) };
@@ -20,10 +25,10 @@ export class AlmacenMemoria {
 
   recargar() {
     const guardado = this.#persistencia?.leer();
-    this.#datos = guardado ? { ...vacio(), ...JSON.parse(guardado) } : vacio();
+    this.#datos = guardado ? { ...vacio(), ...migrarDatos(JSON.parse(guardado)) } : vacio();
   }
 
-  /** Los pedidos se listan sin líneas ni historial; `obtener` los trae completos. */
+  /** Los pedidos se listan sin líneas ni historial; `obtener` y `filtrar` los traen completos. */
   listar(coleccion) {
     const filas = Object.values(this.#datos[coleccion]);
     if (coleccion === 'pedidos') return filas.map(({ items: _items, historial: _historial, ...pedido }) => pedido);
@@ -35,7 +40,12 @@ export class AlmacenMemoria {
   }
 
   buscar(coleccion, campo, valor) {
-    return this.listar(coleccion).find((fila) => fila[campo] === valor);
+    return this.filtrar(coleccion, campo, valor)[0];
+  }
+
+  /** Filas completas, con sus detalles, cuyo campo es igual al valor. */
+  filtrar(coleccion, campo, valor) {
+    return structuredClone(Object.values(this.#datos[coleccion]).filter((fila) => fila[campo] === valor));
   }
 
   guardar(coleccion, fila) {
