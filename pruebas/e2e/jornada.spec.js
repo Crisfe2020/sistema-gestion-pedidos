@@ -125,6 +125,7 @@ test('un día de reparto: empresa, repartidor y cliente en vivo', async ({ page:
 
   await irA(oficina, 'Despacho');
   await oficina.getByRole('button', { name: 'Fallido (1)' }).click();
+  await expect(oficina.getByRole('link', { name: /^PED-/ })).toHaveCount(1); // la lista ya se filtró
   await oficina.getByRole('link', { name: /^PED-/ }).click();
   await expect(oficina.getByText('No se pudo entregar. Cliente ausente')).toBeVisible();
   await oficina.getByRole('button', { name: 'Reprogramar' }).click();
