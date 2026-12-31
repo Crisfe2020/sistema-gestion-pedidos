@@ -7,7 +7,9 @@ import { ServicioPedidos } from '../../nucleo/servicio.js';
 const CLAVE_CONEXION = 'pedidos.conexion';
 const CLAVE_TOKEN = 'pedidos.token';
 const CLAVE_DATOS = 'pedidos.datos';
+const CLAVE_USUARIO = 'pedidos.usuario';
 const ESPERA_MAXIMA = 15_000;
+const REINTENTO = 3000;
 
 /** `local`: datos en este dispositivo. `servidor`: API; url vacía es la que sirvió la página. */
 const CONEXION_INICIAL = { modo: __MODO_LOCAL__ ? 'local' : 'servidor', url: '' };
@@ -24,7 +26,16 @@ export function guardarConexion(conexion) {
 }
 
 export const haySesion = () => Boolean(localStorage.getItem(CLAVE_TOKEN));
-export const olvidarSesion = () => localStorage.removeItem(CLAVE_TOKEN);
+export function olvidarSesion() {
+  localStorage.removeItem(CLAVE_TOKEN);
+  localStorage.removeItem(CLAVE_USUARIO);
+}
+
+/** Dirección pública que recibe el cliente para ver su pedido. */
+export function enlaceSeguimiento(token) {
+  const base = leerConexion().url || location.origin + location.pathname.replace(/index\.html$/, '');
+  return `${base.replace(/\/$/, '')}/#/seguimiento/${token}`;
+}
 
 function construirRuta(ruta, datos) {
   const resto = { ...datos };
@@ -64,7 +75,45 @@ function clienteHttp(url) {
       });
     },
     esDemo: async () => (await pedirJson(`${url}/api/salud`)).demo,
+    escuchar: (seguimiento, alCambiar) => escucharServidor(url, seguimiento, alCambiar),
   };
+}
+
+const pausa = (ms) => new Promise((listo) => { setTimeout(listo, ms); });
+
+async function leerAvisos(respuesta, alCambiar) {
+  const lector = respuesta.body.pipeThrough(new TextDecoderStream()).getReader();
+  for (;;) {
+    const { done, value } = await lector.read();
+    if (done) return;
+    if (value.includes('data:')) alCambiar();
+  }
+}
+
+/** Abre el canal hasta que se corte. Devuelve false si el servidor lo negó. */
+async function abrirCanal(direccion, opciones, alCambiar, esReintento) {
+  const respuesta = await fetch(direccion, opciones);
+  if ([401, 403, 404].includes(respuesta.status)) return false;
+  if (!respuesta.ok) return true;
+  if (esReintento) alCambiar(); // recupera lo ocurrido durante el corte
+  await leerAvisos(respuesta, alCambiar);
+  return true;
+}
+
+/** Mantiene abierto el canal en vivo y lo retoma cuando vuelve la red. */
+function escucharServidor(url, seguimiento, alCambiar) {
+  const control = new AbortController();
+  const ruta = seguimiento ? `/seguimiento/${encodeURIComponent(seguimiento)}/eventos` : '/eventos';
+  (async () => {
+    for (let intento = 0; !control.signal.aborted; intento++) {
+      try {
+        const headers = seguimiento ? {} : { Authorization: `Bearer ${localStorage.getItem(CLAVE_TOKEN) ?? ''}` };
+        if (!(await abrirCanal(`${url}/api${ruta}`, { headers, signal: control.signal }, alCambiar, intento > 0))) return;
+      } catch { /* sin red: se reintenta */ }
+      await pausa(REINTENTO);
+    }
+  })();
+  return () => control.abort();
 }
 
 async function clienteLocal() {
@@ -73,10 +122,23 @@ async function clienteLocal() {
     escribir: (texto) => localStorage.setItem(CLAVE_DATOS, texto),
   });
   // Otra pestaña puede haber cambiado los datos.
-  window.addEventListener('storage', (evento) => evento.key === CLAVE_DATOS && almacen.recargar());
+  const oyentes = new Set();
+  window.addEventListener('storage', (evento) => {
+    if (evento.key !== CLAVE_DATOS) return;
+    almacen.recargar();
+    oyentes.forEach((oyente) => oyente());
+  });
   await sembrarDemo(almacen);
   const servicio = new ServicioPedidos(almacen);
-  return { ejecutar: (...args) => servicio.ejecutar(...args), esDemo: async () => true };
+  const escuchar = (_seguimiento, alCambiar) => {
+    oyentes.add(alCambiar);
+    const dejar = servicio.escuchar(alCambiar);
+    return () => {
+      dejar();
+      oyentes.delete(alCambiar);
+    };
+  };
+  return { ejecutar: (...args) => servicio.ejecutar(...args), esDemo: async () => true, escuchar };
 }
 
 let cliente;
@@ -91,6 +153,32 @@ export async function esDemo() {
   return (await obtenerCliente()).esDemo();
 }
 
+/** Llama a `alCambiar` cuando cambia algo que este usuario o enlace puede ver. */
+export function escuchar(alCambiar, seguimiento) {
+  let dejar = null;
+  let cerrado = false;
+  obtenerCliente().then((c) => {
+    if (!cerrado) dejar = c.escuchar(seguimiento, alCambiar);
+  });
+  return () => {
+    cerrado = true;
+    dejar?.();
+  };
+}
+
+/** Usuario de la sesión; sin red se usa el último conocido para no expulsar al repartidor. */
+export async function recuperarUsuario() {
+  try {
+    const usuario = await api('sesionActual');
+    localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
+    return usuario;
+  } catch (error) {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE_USUARIO));
+    if (error.estado === 503 && guardado) return guardado;
+    throw error;
+  }
+}
+
 export async function probarServidor(url) {
   const { estado } = await pedirJson(`${url}/api/salud`);
   if (estado !== 'ok') throw new ErrorDominio('Esa dirección no es un servidor de pedidos.');
@@ -100,7 +188,10 @@ export async function probarServidor(url) {
 export async function api(nombre, datos = {}) {
   try {
     const resultado = await (await obtenerCliente()).ejecutar(nombre, datos, localStorage.getItem(CLAVE_TOKEN) ?? '');
-    if (nombre === 'iniciarSesion') localStorage.setItem(CLAVE_TOKEN, resultado.token);
+    if (nombre === 'iniciarSesion') {
+      localStorage.setItem(CLAVE_TOKEN, resultado.token);
+      localStorage.setItem(CLAVE_USUARIO, JSON.stringify(resultado.usuario));
+    }
     return resultado;
   } catch (error) {
     if (error.estado === 401 && nombre !== 'iniciarSesion') {

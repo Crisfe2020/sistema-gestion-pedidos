@@ -3,7 +3,7 @@ import { api } from '../api.js';
 import { useAccion, useConsulta, useRetraso } from '../utiles.js';
 import { Aviso, Campo, Confirmar, Dialogo, Encabezado, Resultado } from './basicos.jsx';
 
-function Formulario({ singular, fila, campos, crear, editar, alGuardar, alCerrar }) {
+function Formulario({ singular, fila, campos, crear, editar, alGuardar, alCerrar, extra: Extra }) {
   const guardar = useAccion(async (evento) => {
     const datos = Object.fromEntries(new FormData(evento.target));
     if ('activo' in datos) datos.activo = datos.activo === 'true';
@@ -18,6 +18,7 @@ function Formulario({ singular, fila, campos, crear, editar, alGuardar, alCerrar
             <Campo key={campo.name} {...campo} defaultValue={String(fila[campo.name] ?? campo.defaultValue ?? '')} />
           ))}
         </div>
+        {Extra && <Extra inicial={fila} />}
         <Aviso>{guardar.error}</Aviso>
         <div className="pie">
           <button type="button" onClick={alCerrar}>Volver</button>
@@ -50,7 +51,7 @@ function Tabla({ filas, columnas, acciones }) {
 }
 
 /** Pantalla de listado, búsqueda, alta, edición y borrado de un catálogo. */
-export function Catalogo({ titulo, singular, operaciones, columnas, campos, puedeEditar, puedeEliminar, buscable = true }) {
+export function Catalogo({ titulo, singular, operaciones, columnas, campos, puedeEditar, puedeEliminar, buscable = true, extra }) {
   const [texto, setTexto] = useState('');
   const [editada, setEditada] = useState(null);
   const [borrada, setBorrada] = useState(null);
@@ -85,7 +86,7 @@ export function Catalogo({ titulo, singular, operaciones, columnas, campos, pued
       </Resultado>
       {editada && (
         <Formulario
-          singular={singular} fila={editada} campos={campos} crear={operaciones.crear} editar={operaciones.editar}
+          singular={singular} fila={editada} extra={extra} campos={campos} crear={operaciones.crear} editar={operaciones.editar}
           alCerrar={() => setEditada(null)}
           alGuardar={() => { setEditada(null); consulta.recargar(); }}
         />

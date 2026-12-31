@@ -1,19 +1,21 @@
 import { TASAS_IVA } from '../../../nucleo/reglas.js';
 import { Catalogo } from '../componentes/Catalogo.jsx';
+import { Ubicacion } from '../componentes/Ubicacion.jsx';
 import { dinero } from '../utiles.js';
 
-const NOMBRE_ROL = { admin: 'Administrador', vendedor: 'Vendedor' };
+const NOMBRE_ROL = { admin: 'Administrador', vendedor: 'Vendedor', repartidor: 'Repartidor' };
 
 export function Clientes({ usuario }) {
   return (
     <Catalogo
-      titulo="Clientes" singular="cliente" puedeEditar puedeEliminar={usuario.rol === 'admin'}
+      titulo="Clientes" singular="cliente" extra={Ubicacion} puedeEditar puedeEliminar={usuario.rol === 'admin'}
       operaciones={{ listar: 'listarClientes', crear: 'crearCliente', editar: 'editarCliente', eliminar: 'eliminarCliente' }}
       columnas={[
         { titulo: 'Cliente', clase: 'fuerte', valor: (c) => c.nombre },
         { titulo: 'Documento', valor: (c) => c.documento },
         { titulo: 'Teléfono', valor: (c) => c.telefono || '—' },
-        { titulo: 'Ciudad', valor: (c) => c.ciudad || '—' },
+        { titulo: 'Dirección', valor: (c) => [c.direccion, c.barrio, c.ciudad].filter(Boolean).join(', ') || '—' },
+        { titulo: 'En el mapa', valor: (c) => (c.lat === null ? <strong className="bajo">Falta</strong> : 'Sí') },
       ]}
       campos={[
         { name: 'nombre', etiqueta: 'Nombre', required: true, maxLength: 120 },
@@ -21,7 +23,9 @@ export function Clientes({ usuario }) {
         { name: 'correo', etiqueta: 'Correo', type: 'email' },
         { name: 'telefono', etiqueta: 'Teléfono', type: 'tel', maxLength: 20 },
         { name: 'direccion', etiqueta: 'Dirección', maxLength: 160 },
+        { name: 'barrio', etiqueta: 'Barrio', maxLength: 60 },
         { name: 'ciudad', etiqueta: 'Ciudad', maxLength: 60 },
+        { name: 'referencia', etiqueta: 'Referencia para llegar', maxLength: 160 },
       ]}
     />
   );

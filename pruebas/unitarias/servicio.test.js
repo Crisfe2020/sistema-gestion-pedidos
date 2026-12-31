@@ -81,12 +81,12 @@ describe.each([
 
   describe('catálogos', () => {
     it('crea, busca sin tildes, edita y elimina un cliente', async () => {
-      const cliente = await vendedor('crearCliente', { nombre: 'Panadería Ñandú', documento: '123' });
-      expect(await vendedor('listarClientes', { texto: 'panaderia' })).toHaveLength(1);
+      const cliente = await vendedor('crearCliente', { nombre: 'Lácteos Ñandú', documento: '123' });
+      expect(await vendedor('listarClientes', { texto: 'nandu' })).toHaveLength(1);
       await vendedor('editarCliente', { ...cliente, ciudad: 'Tunja' });
       expect((await vendedor('listarClientes', { texto: 'tunja' }))[0].id).toBe(cliente.id);
       await admin('eliminarCliente', { id: cliente.id });
-      expect(await vendedor('listarClientes', { texto: 'panaderia' })).toHaveLength(0);
+      expect(await vendedor('listarClientes', { texto: 'nandu' })).toHaveLength(0);
       await expect(vendedor('editarCliente', cliente)).rejects.toMatchObject({ estado: 404 });
     });
     it('rechaza documentos y códigos repetidos', async () => {
@@ -111,7 +111,7 @@ describe.each([
     it('crea con número, totales e historial y descuenta existencias', async () => {
       const antes = await existencias(1);
       const nuevo = await vendedor('crearPedido', pedido({ descuentoPct: 10, notas: 'Portería' }));
-      expect(nuevo).toMatchObject({ numero: 'PED-00007', estado: 'pendiente', subtotal: 57_000, descuento: 5_700, iva: 2_565, total: 53_865, notas: 'Portería' });
+      expect(nuevo).toMatchObject({ numero: 'PED-00011', estado: 'pendiente', subtotal: 57_000, descuento: 5_700, iva: 2_565, total: 53_865, notas: 'Portería' });
       expect(nuevo.cliente.nombre).toBe('Tienda La Esquina');
       expect(nuevo.historial).toMatchObject([{ estado: 'pendiente', usuario: VENDEDOR.nombre }]);
       expect(await existencias(1)).toBe(antes - 2);
@@ -121,11 +121,11 @@ describe.each([
       const items = [{ productoId: 1, cantidad: 5 }, { productoId: 6, cantidad: 999 }];
       await expect(vendedor('crearPedido', pedido({ items }))).rejects.toMatchObject({ estado: 409, message: expect.stringContaining('Solo quedan 6') });
       expect(await existencias(1)).toBe(antes);
-      expect((await vendedor('listarPedidos')).total).toBe(6);
+      expect((await vendedor('listarPedidos')).total).toBe(10);
     });
     it.each([
       { items: [] }, { items: null }, { items: [{ productoId: 1, cantidad: 0 }] }, { items: [{ productoId: 1, cantidad: -3 }] },
-      { items: [{ productoId: 1, cantidad: 1 }, { productoId: 1, cantidad: 1 }] }, { descuentoPct: 101 }, { clienteId: 'x' },
+      { items: [{ productoId: 1, cantidad: 1 }, { productoId: 1, cantidad: 1 }] }, { descuentoPct: 101 }, { clienteId: 'x' }, { fechaEntrega: '2026-02-30' }, { fechaEntrega: '2026-03-09' },
       { items: Array(101).fill({ productoId: 1, cantidad: 1 }) },
     ])('rechaza datos inválidos %#', async (cambio) => {
       await expect(vendedor('crearPedido', pedido(cambio))).rejects.toMatchObject({ estado: 400 });
@@ -146,19 +146,20 @@ describe.each([
       await expect(vendedor('editarPedido', pedido({ id: nuevo.id, items: [{ productoId: 1, cantidad: 9999 }] }))).rejects.toMatchObject({ estado: 409 });
       expect(await existencias(1)).toBe(antes - 7);
     });
-    it('recorre todas las etapas y registra quién las hizo', async () => {
+    it('la oficina alista el pedido, pero no puede darlo por entregado', async () => {
       const { id } = await vendedor('crearPedido', pedido());
-      for (const estado of ['confirmado', 'en_preparacion', 'enviado', 'entregado']) await admin('cambiarEstado', { id, estado });
+      for (const estado of ['en_preparacion', 'listo']) await admin('cambiarEstado', { id, estado });
+      await expect(admin('cambiarEstado', { id, estado: 'en_ruta' })).rejects.toMatchObject({ estado: 409 });
       const final = await vendedor('obtenerPedido', { id });
-      expect(final.estado).toBe('entregado');
-      expect(final.historial).toHaveLength(5);
+      expect(final.estado).toBe('listo');
+      expect(final.historial).toHaveLength(3);
       expect(final.historial.at(-1).usuario).toBe(ADMIN.nombre);
     });
     it('rechaza saltos de etapa y ediciones tardías', async () => {
       const { id } = await vendedor('crearPedido', pedido());
-      await expect(vendedor('cambiarEstado', { id, estado: 'enviado' })).rejects.toMatchObject({ estado: 409 });
+      await expect(vendedor('cambiarEstado', { id, estado: 'listo' })).rejects.toMatchObject({ estado: 409 });
       await expect(vendedor('cambiarEstado', { id, estado: 'nada' })).rejects.toThrow('desconocido');
-      await vendedor('cambiarEstado', { id, estado: 'confirmado' });
+      await vendedor('cambiarEstado', { id, estado: 'en_preparacion' });
       await expect(vendedor('editarPedido', pedido({ id }))).rejects.toMatchObject({ estado: 409 });
     });
     it('cancelar devuelve las existencias una sola vez', async () => {
@@ -173,14 +174,14 @@ describe.each([
       expect((await vendedor('listarPedidos', { texto: 'fogon' })).total).toBe(2);
       for (let i = 0; i < 15; i++) await vendedor('crearPedido', pedido());
       const segunda = await vendedor('listarPedidos', { pagina: 2 });
-      expect(segunda).toMatchObject({ total: 21, paginas: 2, pagina: 2 });
-      expect(segunda.pedidos.map((p) => p.numero)).toEqual(['PED-00001']);
+      expect(segunda).toMatchObject({ total: 25, paginas: 2, pagina: 2 });
+      expect(segunda.pedidos.map((p) => p.numero)).toEqual(['PED-00005', 'PED-00004', 'PED-00003', 'PED-00002', 'PED-00001']);
     });
     it('lista sin líneas ni historial y los trae al consultar uno', async () => {
       const [primero] = (await vendedor('listarPedidos')).pedidos;
       expect(primero).not.toHaveProperty('items');
       expect(primero).not.toHaveProperty('historial');
-      expect((await vendedor('obtenerPedido', { id: primero.id })).items).toHaveLength(3);
+      expect((await vendedor('obtenerPedido', { id: primero.id })).items).toHaveLength(2);
     });
     it('responde 404 si no existe', () => expect(vendedor('obtenerPedido', { id: 999 })).rejects.toMatchObject({ estado: 404 }));
   });
@@ -188,7 +189,7 @@ describe.each([
   describe('resumen', () => {
     it('no cuenta cancelados y usa el día de Colombia', async () => {
       const base = await admin('resumen');
-      expect(base.pedidosMes).toBe(6);
+      expect(base.pedidosMes).toBe(10);
       hora = new Date('2026-03-11T03:00:00Z'); // 10 de marzo, 10 p. m. en Bogotá
       const { id, total } = await vendedor('crearPedido', pedido());
       const despues = await admin('resumen');

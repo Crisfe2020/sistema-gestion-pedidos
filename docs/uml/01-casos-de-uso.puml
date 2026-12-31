@@ -9,6 +9,8 @@ title Casos de uso
 left to right direction
 actor Vendedor
 actor Administrador
+actor Repartidor
+actor "Cliente final" as Final
 Administrador --|> Vendedor
 rectangle "Gestión de Pedidos" {
   usecase "Iniciar y cerrar sesión" as CU1
@@ -24,6 +26,18 @@ rectangle "Gestión de Pedidos" {
   usecase "Eliminar clientes" as CU11
   usecase "Administrar productos" as CU12
   usecase "Administrar usuarios" as CU13
+  usecase "Ver pedidos del día y lista de carga" as CU16
+  usecase "Monitorear repartidores" as CU17
+  usecase "Enviar avisos a clientes" as CU18
+  usecase "Reprogramar pedido" as CU19
+  usecase "Planificar y optimizar rutas" as CU20
+  usecase "Asignar y reordenar paradas" as CU21
+  usecase "Iniciar y finalizar jornada" as CU22
+  usecase "Consultar hoja de ruta" as CU23
+  usecase "Compartir ubicación" as CU24
+  usecase "Entregar con prueba" as CU25
+  usecase "Registrar novedad" as CU26
+  usecase "Seguir pedido con enlace" as CU27
   usecase "Validar existencias" as CU14
   usecase "Devolver existencias" as CU15
 }
@@ -40,6 +54,19 @@ Vendedor --> CU10
 Administrador --> CU11
 Administrador --> CU12
 Administrador --> CU13
+Vendedor --> CU16
+Vendedor --> CU17
+Vendedor --> CU18
+Vendedor --> CU19
+Administrador --> CU20
+Administrador --> CU21
+Repartidor --> CU1
+Repartidor --> CU22
+Repartidor --> CU23
+Repartidor --> CU25
+Repartidor --> CU26
+Final --> CU27
+CU22 ..> CU24 : <<include>>
 CU4 ..> CU14 : <<include>>
 CU5 ..> CU14 : <<include>>
 CU7 ..> CU15 : <<include>>

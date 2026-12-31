@@ -7,6 +7,13 @@ skinparam ArrowColor #0b5d51
 skinparam roundCorner 8
 title Clases del dominio y almacenes
 skinparam classAttributeIconSize 0
+class ServicioBase {
+  +escuchar(oyente)
+  -exigir(coleccion, id)
+  -registrarEstado(pedido, estado, nota)
+  -alertar(repartidorId, mensaje)
+  -notificar(pedido, tipo)
+}
 class ServicioPedidos {
   +ejecutar(nombre, datos, token)
   +iniciarSesion(datos)
@@ -22,13 +29,36 @@ class ServicioPedidos {
   +cambiarEstado(datos)
   +resumen()
   +crearUsuario(datos)
+  +autorizarCanal(credencial)
   -autenticar(token)
   -moverExistencias(items, signo)
+}
+class "despacho" as Despacho <<módulo>> {
+  +pedidosDelDia(filtro)
+  +cargaDelDia(filtro)
+  +planificarRutas(datos)
+  +crearRuta(datos)
+  +editarRuta(datos)
+  +monitoreo()
+}
+class "reparto" as Reparto <<módulo>> {
+  +miJornada()
+  +iniciarRuta()
+  +actualizarParada(datos)
+  +registrarPosicion(datos)
+}
+class "seguimiento" as ModuloSeguimiento <<módulo>> {
+  +verSeguimiento(datos)
+}
+class "geo" as Geo <<módulo>> {
+  +optimizar(nodos, minutos)
+  +repartir(puntos, origen, grupos)
 }
 interface Almacen {
   +listar(coleccion)
   +obtener(coleccion, id)
   +buscar(coleccion, campo, valor)
+  +filtrar(coleccion, campo, valor)
   +guardar(coleccion, fila)
   +eliminar(coleccion, id)
   +transaccion(accion)
@@ -50,7 +80,7 @@ class Usuario {
   +id: entero
   +nombre: texto
   +correo: texto
-  +rol: admin | vendedor
+  +rol: admin | vendedor | repartidor
   +activo: booleano
   -clave: hash
 }
@@ -65,7 +95,11 @@ class Cliente {
   +correo: texto
   +telefono: texto
   +direccion: texto
+  +barrio: texto
   +ciudad: texto
+  +referencia: texto
+  +lat: real
+  +lng: real
   +activo: booleano
 }
 class Producto {
@@ -83,6 +117,8 @@ class Pedido {
   +numero: texto
   +estado: Estado
   +creado: fecha
+  +fechaEntrega: día
+  +prioridad: booleano
   +descuentoPct: entero
   +notas: texto
   +subtotal: entero
@@ -90,7 +126,40 @@ class Pedido {
   +iva: entero
   +total: entero
 }
+class Ruta {
+  +fecha: día
+  +vehiculo: texto
+  +estado: planificada | en_curso | finalizada
+  +distanciaKm: real
+  +duracionMin: entero
+}
+class Parada {
+  +estado: pendiente | en_camino | entregada | fallida
+  +llegadaMin: entero
+  +motivo: texto
+}
+class Jornada {
+  +inicio: fecha
+  +fin: fecha
+}
+class Posicion {
+  +lat: real
+  +lng: real
+  +fecha: fecha
+}
+class PruebaEntrega {
+  +tipo: foto | firma | pin
+  +imagen: texto
+  +recibe: texto
+}
+class Seguimiento {
+  +token: texto
+  +pin: texto
+  +expira: fecha
+}
 class Item {
+  +codigo: texto
+  +observacion: texto
   +nombre: texto
   +precio: entero
   +iva: entero
@@ -104,15 +173,21 @@ class CambioEstado {
 }
 enum Estado {
   pendiente
-  confirmado
   en_preparacion
-  enviado
+  listo
+  en_ruta
   entregado
+  fallido
   cancelado
 }
 AlmacenSqlite ..|> Almacen
 AlmacenMemoria ..|> Almacen
-ServicioPedidos --> Almacen
+ServicioPedidos --|> ServicioBase
+ServicioPedidos --> Despacho
+ServicioPedidos --> Reparto
+ServicioPedidos --> ModuloSeguimiento
+Despacho --> Geo
+ServicioBase --> Almacen
 ServicioPedidos ..> ErrorDominio
 ServicioPedidos ..> Pedido
 Usuario "1" -- "0..*" Sesion
@@ -120,5 +195,12 @@ Cliente "1" -- "0..*" Pedido
 Pedido "1" *-- "1..100" Item
 Pedido "1" *-- "1..*" CambioEstado
 Producto "1" -- "0..*" Item
+Usuario "1" -- "0..*" Ruta
+Usuario "1" -- "0..*" Jornada
+Usuario "1" -- "0..1" Posicion
+Ruta "1" *-- "1..*" Parada
+Pedido "1" -- "0..*" Parada
+Pedido "1" -- "0..*" PruebaEntrega
+Pedido "1" -- "1" Seguimiento
 Pedido --> Estado
 @enduml

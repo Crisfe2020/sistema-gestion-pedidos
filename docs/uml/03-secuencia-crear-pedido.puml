@@ -35,7 +35,7 @@ else sesión válida
     S -> A : confirmar
     S --> API : pedido
     API --> UI : 201
-    UI --> Vendedor : Muestra PED-00007
+    UI --> Vendedor : Muestra PED-00011
   end
 end
 note over UI, S : En móvil no hay API: la interfaz llama a ServicioPedidos en el dispositivo.

@@ -1,42 +1,64 @@
 {
   "conexiones": 20,
-  "segundos": 8,
+  "segundos": 6,
   "pedidosPrevios": 500,
+  "optimizacion": {
+    "paradas": 50,
+    "ms": 639
+  },
   "resultados": [
     {
       "nombre": "Consultar productos",
-      "porSegundo": 1552,
-      "p50": 12,
-      "p97_5": 19,
-      "p99": 23,
-      "solicitudes": 12419,
+      "porSegundo": 1787,
+      "p50": 10,
+      "p97_5": 16,
+      "p99": 22,
+      "solicitudes": 10720,
       "errores": 0
     },
     {
       "nombre": "Listar pedidos",
-      "porSegundo": 218,
-      "p50": 94,
-      "p97_5": 117,
-      "p99": 136,
-      "solicitudes": 1740,
+      "porSegundo": 207,
+      "p50": 98,
+      "p97_5": 127,
+      "p99": 132,
+      "solicitudes": 1240,
       "errores": 0
     },
     {
       "nombre": "Ver el panel",
       "porSegundo": 103,
-      "p50": 202,
-      "p97_5": 219,
-      "p99": 243,
-      "solicitudes": 820,
+      "p50": 197,
+      "p97_5": 230,
+      "p99": 230,
+      "solicitudes": 620,
       "errores": 0
     },
     {
       "nombre": "Crear pedido",
-      "porSegundo": 975,
-      "p50": 19,
-      "p97_5": 31,
-      "p99": 39,
-      "solicitudes": 7800,
+      "porSegundo": 893,
+      "p50": 21,
+      "p97_5": 35,
+      "p99": 47,
+      "solicitudes": 5360,
+      "errores": 0
+    },
+    {
+      "nombre": "Seguimiento del cliente",
+      "porSegundo": 1333,
+      "p50": 10,
+      "p97_5": 49,
+      "p99": 64,
+      "solicitudes": 8000,
+      "errores": 0
+    },
+    {
+      "nombre": "Recibir una ubicación",
+      "porSegundo": 1107,
+      "p50": 16,
+      "p97_5": 39,
+      "p99": 57,
+      "solicitudes": 6640,
       "errores": 0
     }
   ]

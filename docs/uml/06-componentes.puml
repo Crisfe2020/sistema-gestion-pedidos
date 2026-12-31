@@ -11,9 +11,16 @@ component "nucleo\nreglas, servicio, operaciones" as NUCLEO
 component "servidor\nExpress" as SERVIDOR
 component "escritorio\nElectron" as ESCRITORIO
 component "movil\nCapacitor Android" as MOVIL
+cloud "OpenStreetMap\nmosaicos y Nominatim" as OSM
+cloud "OSRM\n(opcional)" as OSRM
+cloud "Proveedor de avisos\n(opcional)" as AVISOS
 database "SQLite" as DB
 database "localStorage" as LS
-WEB --> SERVIDOR : HTTP /api
+WEB --> SERVIDOR : HTTP /api y canal en vivo (SSE)
+WEB --> OSM : mapa
+SERVIDOR --> OSM : buscar dirección
+SERVIDOR --> OSRM : tiempos por calles
+SERVIDOR --> AVISOS : webhook
 WEB --> NUCLEO : modo en dispositivo
 SERVIDOR --> NUCLEO
 SERVIDOR --> DB

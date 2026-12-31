@@ -20,11 +20,11 @@ describe('calcularTotales', () => {
 
 describe('puedeCambiar', () => {
   const estados = Object.keys(reglas.NOMBRE_ESTADO);
-  const validas = ['pendiente>confirmado', 'pendiente>cancelado', 'confirmado>en_preparacion', 'confirmado>cancelado', 'en_preparacion>enviado', 'en_preparacion>cancelado', 'enviado>entregado'];
+  const validas = ['pendiente>en_preparacion', 'pendiente>cancelado', 'en_preparacion>listo', 'en_preparacion>cancelado', 'listo>en_ruta', 'listo>cancelado', 'en_ruta>entregado', 'en_ruta>fallido', 'en_ruta>listo', 'fallido>listo', 'fallido>cancelado'];
   it.each(estados.flatMap((a) => estados.map((b) => [a, b])))('%s → %s', (a, b) => {
     expect(reglas.puedeCambiar(a, b)).toBe(validas.includes(`${a}>${b}`));
   });
-  it('rechaza un estado inexistente', () => expect(reglas.puedeCambiar('otro', 'enviado')).toBe(false));
+  it('rechaza un estado inexistente', () => expect(reglas.puedeCambiar('otro', 'listo')).toBe(false));
 });
 
 describe('validaciones', () => {

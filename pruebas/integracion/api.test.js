@@ -43,7 +43,7 @@ describe('API HTTP', () => {
     const creado = await pedir('POST', '/pedidos', { clienteId: 1, items: [{ productoId: 2, cantidad: 3 }] });
     expect(creado).toMatchObject({ estado: 201, json: { total: 21_600, estado: 'pendiente' } });
     const ruta = `/pedidos/${creado.json.id}`;
-    expect((await pedir('POST', `${ruta}/estado`, { estado: 'confirmado' })).json.estado).toBe('confirmado');
+    expect((await pedir('POST', `${ruta}/estado`, { estado: 'en_preparacion' })).json.estado).toBe('en_preparacion');
     expect((await pedir('GET', ruta)).json.historial).toHaveLength(2);
   });
   it('la ruta manda sobre un id distinto en el cuerpo', async () => {
@@ -69,6 +69,21 @@ describe('API HTTP', () => {
     const vender = () => pedir('POST', '/pedidos', { clienteId: 1, items: [{ productoId: 5, cantidad: 30 }] });
     const estados = (await Promise.all([vender(), vender()])).map((r) => r.estado).sort();
     expect(estados).toEqual([201, 409]);
+  });
+  it('RNF-01: el canal en vivo avisa sin enviar datos y respeta los permisos', async () => {
+    const sinPermiso = await fetch(`${base}/api/eventos`);
+    expect(sinPermiso.status).toBe(401);
+    expect((await fetch(`${base}/api/seguimiento/inventado/eventos`)).status).toBe(404);
+    const canal = await fetch(`${base}/api/eventos`, { headers: { Authorization: `Bearer ${token}` } });
+    expect(canal.headers.get('content-type')).toContain('text/event-stream');
+    const lector = canal.body.pipeThrough(new TextDecoderStream()).getReader();
+    let recibido = (await lector.read()).value;
+    const inicio = performance.now();
+    await pedir('POST', '/pedidos', { clienteId: 1, items: [{ productoId: 2, cantidad: 1 }] });
+    while (!recibido.includes('data:')) recibido += (await lector.read()).value;
+    expect(performance.now() - inicio).toBeLessThan(1000);
+    expect(recibido).toBe(': conectado\n\ndata: cambio\n\n');
+    await lector.cancel();
   });
   it('conserva los datos al reiniciar', async () => {
     const antes = (await pedir('GET', '/pedidos')).json.total;

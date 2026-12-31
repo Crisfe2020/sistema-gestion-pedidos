@@ -1,6 +1,7 @@
 // Mide el código y reúne los resultados de pruebas en docs/metricas/REPORTE.md.
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { relative } from 'node:path';
 import { ESLint } from 'eslint';
 
 const json = (ruta) => (existsSync(ruta) ? JSON.parse(readFileSync(ruta, 'utf8')) : null);
@@ -14,7 +15,7 @@ async function complejidades() {
   const eslint = new ESLint({ overrideConfig: { rules: { complexity: ['warn', 0] } } });
   const resultados = await eslint.lintFiles(MODULOS);
   return resultados.map(({ filePath, messages, source }) => ({
-    archivo: filePath.replaceAll('\\', '/').split('/sistema-gestion-pedidos/').pop(),
+    archivo: relative(process.cwd(), filePath).replaceAll('\\', '/'),
     lineas: (source ?? readFileSync(filePath, 'utf8')).split('\n').filter((l) => l.trim() && !/^\s*(\/\/|\/?\*)/.test(l)).length,
     funciones: messages.filter((m) => m.ruleId === 'complexity').map((m) => ({ nombre: m.message.split(' has a complexity')[0], linea: m.line, valor: Number(m.message.match(/complexity of (\d+)/)[1]) })),
   }));
@@ -90,15 +91,17 @@ ${carga.conexiones} conexiones simultáneas durante ${carga.segundos} segundos p
 
 ${tabla(['Operación', 'Solicitudes por segundo', 'Mediana (ms)', 'p97,5 (ms)', 'p99 (ms)', 'Errores'], carga.resultados.map((r) => [r.nombre, r.porSegundo, r.p50, r.p97_5, r.p99, r.errores]))}
 
+Ordenar una ruta de ${carga.optimizacion.paradas} paradas tomó ${carga.optimizacion.ms} ms, con la solicitud completa incluida (meta: menos de 5.000 ms).
+
 ## Relación con ISO/IEC 25010
 
 ${tabla(['Característica', 'Evidencia'], [
   ['Adecuación funcional', 'Pruebas unitarias, de integración y de extremo a extremo de cada caso de uso'],
   ['Eficiencia de desempeño', 'Prueba de carga de la API'],
   ['Compatibilidad', 'Las mismas pruebas de interfaz en web y móvil, y una propia de escritorio'],
-  ['Usabilidad', 'Controles con nombre accesible, objetivos táctiles de 44 px y ausencia de desborde horizontal'],
-  ['Fiabilidad', 'Reversión de transacciones, ventas simultáneas y conservación de datos al reiniciar'],
-  ['Seguridad', 'Contraseñas derivadas, bloqueo por intentos, permisos por rol, CORS y auditoría de dependencias'],
+  ['Usabilidad', 'Controles con nombre accesible, objetivos táctiles de 44 px (48 px o más para el repartidor) y ausencia de desborde horizontal'],
+  ['Fiabilidad', 'Reversión de transacciones, ventas simultáneas, trabajo sin conexión y conservación de datos al reiniciar'],
+  ['Seguridad', 'Contraseñas derivadas, bloqueo por intentos, permisos por rol, aislamiento entre repartidores y clientes, CORS y auditoría de dependencias'],
   ['Mantenibilidad', 'Complejidad, duplicación y cobertura'],
   ['Portabilidad', 'Un solo código para navegador, Windows y Android'],
 ])}

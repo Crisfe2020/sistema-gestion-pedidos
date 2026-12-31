@@ -18,7 +18,9 @@ node "Teléfono Android 8+" as TEL {
   artifact "GestionPedidos.apk" as A3
   database "Datos del WebView" as D3
 }
-node "Navegador" as NAV
+node "Navegador de la empresa" as NAV
+node "Teléfono del repartidor (navegador)" as REP
+node "Teléfono del cliente (navegador)" as CLI
 node "GitHub" as GL {
   artifact "Repositorio y CI/CD" as R
   artifact "Pages: demostración" as PG
@@ -27,6 +29,8 @@ A1 --> D1
 A2 --> D2
 A3 --> D3
 NAV --> A1 : HTTPS
+REP --> A1 : HTTPS
+CLI --> A1 : HTTPS, enlace único
 NAV --> PG : HTTPS
 A2 ..> A1 : opcional
 A3 ..> A1 : opcional

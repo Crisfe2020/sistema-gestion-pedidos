@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { api, guardarConexion, leerConexion, permiteLocal, probarServidor } from '../api.js';
-import { Aviso, Campo, Encabezado } from '../componentes/basicos.jsx';
-import { useAccion } from '../utiles.js';
+import { Aviso, Campo, Encabezado, Resultado } from '../componentes/basicos.jsx';
+import { Ubicacion } from '../componentes/Ubicacion.jsx';
+import { useAccion, useConsulta } from '../utiles.js';
 
 /** Solo se conserva el origen: una ruta o credenciales en la dirección romperían las llamadas. */
 function origenDe(texto) {
@@ -39,6 +40,31 @@ export function Conexion() {
   );
 }
 
+function Bodega() {
+  const consulta = useConsulta('obtenerConfiguracion');
+  const [listo, setListo] = useState(false);
+  const guardar = useAccion(async (formulario) => {
+    setListo(false);
+    await api('guardarConfiguracion', Object.fromEntries(new FormData(formulario)));
+    setListo(true);
+  });
+  return (
+    <Resultado consulta={consulta}>
+      {(datos) => (
+        <form className="tarjeta" onSubmit={(e) => { e.preventDefault(); guardar.ejecutar(e.target); }}>
+          <h2>Empresa y bodega</h2>
+          <Campo etiqueta="Nombre que ve el cliente" name="empresa" required maxLength={80} defaultValue={datos.empresa} />
+          <Campo etiqueta="Dirección de la bodega" name="direccion" maxLength={160} defaultValue={datos.direccion} />
+          <Ubicacion inicial={datos} />
+          <Aviso>{guardar.error}</Aviso>
+          {listo && <Aviso tipo="exito">Datos guardados. Las rutas nuevas salen desde este punto.</Aviso>}
+          <div className="pie"><button className="principal" disabled={guardar.ocupado}>Guardar empresa</button></div>
+        </form>
+      )}
+    </Resultado>
+  );
+}
+
 function CambiarClave() {
   const [listo, setListo] = useState(false);
   const guardar = useAccion(async (formulario) => {
@@ -69,6 +95,7 @@ export function Ajustes({ usuario, salir }) {
       <div className="ajustes">
         <CambiarClave />
         <Conexion />
+        {usuario.rol === 'admin' && <Bodega />}
       </div>
     </>
   );

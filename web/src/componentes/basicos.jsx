@@ -63,6 +63,16 @@ export function Avance({ estado }) {
   );
 }
 
+export function Pestanas({ nombre, opciones, actual, alElegir }) {
+  return (
+    <div className="filtros" role="group" aria-label={nombre}>
+      {opciones.map(([valor, texto]) => (
+        <button key={valor} type="button" aria-pressed={actual === valor} onClick={() => alElegir(valor)}>{texto}</button>
+      ))}
+    </div>
+  );
+}
+
 export function Dialogo({ titulo, alCerrar, children }) {
   const ref = useRef(null);
   const id = useId();
