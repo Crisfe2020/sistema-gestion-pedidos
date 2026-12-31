@@ -1,0 +1,41 @@
+@startuml 09-secuencia-entrega
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor white
+skinparam ArrowColor #0b5d51
+skinparam roundCorner 8
+title Secuencia: reparto y seguimiento en vivo
+actor Repartidor
+participant "Web del repartidor" as W
+participant "Servidor" as S
+participant "Web de la empresa" as E
+participant "Web del cliente" as C
+actor "Cliente final" as F
+Repartidor -> W : Salir con la ruta
+W -> S : POST /api/mi-ruta
+S -> S : pedidos en ruta, avisos por enviar
+S --> E : cambio (canal en vivo)
+F -> C : Abre su enlace
+C -> S : GET /api/seguimiento/:token
+S --> C : solo su pedido, código y ubicación
+loop cada 8 segundos durante la jornada
+  W -> S : PUT /api/mi-posicion
+  S --> E : cambio
+  S --> C : cambio
+  C -> S : GET /api/seguimiento/:token
+end
+F -> Repartidor : Dice su código al recibir
+Repartidor -> W : Entregar con código, foto o firma
+W -> W : guarda en la cola del dispositivo
+alt hay red
+  W -> S : PUT /api/mi-ruta/paradas/:id
+else sin red
+  W -> W : conserva y reintenta cada 10 s
+  W -> S : envía en orden, con la hora original
+end
+S -> S : valida, guarda la prueba y vence el enlace en 1 h
+S --> E : cambio
+S --> C : cambio
+C --> F : Entregamos tu pedido
+@enduml

@@ -40,7 +40,7 @@ export function Mapa({ puntos, lineas = [], alElegir, nombre }) {
   });
 
   useEffect(() => {
-    const mapa = L.map(contenedor.current, { center: CENTRO, zoom: 12, scrollWheelZoom: false });
+    const mapa = L.map(contenedor.current, { center: CENTRO, zoom: 12, scrollWheelZoom: false, fadeAnimation: false });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',

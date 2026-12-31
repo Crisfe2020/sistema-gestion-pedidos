@@ -80,6 +80,10 @@ test('un día de reparto: empresa, repartidor y cliente en vivo', async ({ page:
   // Entrega con el código que solo conoce el cliente.
   const pin = await cliente.locator('.codigo .cifra').textContent();
   await primera.getByRole('button', { name: 'Entregar', exact: true }).click();
+  await telefono.getByRole('button', { name: 'Foto', exact: true }).click();
+  await telefono.getByLabel('Tomar foto').setInputFiles('docs/evidencias/capturas/web-02-panel.png');
+  await expect(telefono.getByAltText('Foto de la entrega')).toHaveAttribute('src', /^data:image\/jpeg/);
+  await telefono.getByRole('button', { name: 'Código', exact: true }).click();
   await telefono.getByLabel('Código de 4 dígitos del cliente').fill(pin);
   await captura(telefono, 'repartidor-03-entrega');
   await telefono.getByRole('button', { name: 'Confirmar entrega' }).click();

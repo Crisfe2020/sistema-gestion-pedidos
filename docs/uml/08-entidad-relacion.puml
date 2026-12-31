@@ -32,6 +32,10 @@ entity clientes {
   *direccion : TEXT
   *ciudad : TEXT
   *activo : INTEGER
+  *barrio : TEXT
+  *referencia : TEXT
+  lat : REAL
+  lng : REAL
 }
 entity productos {
   *id : INTEGER <<PK>>
@@ -57,6 +61,9 @@ entity pedidos {
   *descuento : INTEGER
   *iva : INTEGER
   *total : INTEGER
+  *fechaEntrega : TEXT
+  *prioridad : INTEGER
+  rutaId : INTEGER
 }
 entity pedido_items {
   *pedidoId : INTEGER <<PK, FK>>
@@ -67,6 +74,8 @@ entity pedido_items {
   *precio : INTEGER
   *iva : INTEGER
   *cantidad : INTEGER
+  *codigo : TEXT
+  *observacion : TEXT
 }
 entity pedido_historial {
   *pedidoId : INTEGER <<PK, FK>>
@@ -77,9 +86,102 @@ entity pedido_historial {
   *usuario : TEXT
   *nota : TEXT
 }
+entity seguimientos {
+  *id : TEXT <<PK>>
+  --
+  *pedidoId : INTEGER <<FK, UNIQUE>>
+  *pin : TEXT
+  *intentos : INTEGER
+  *expira : TEXT
+}
+entity pruebas {
+  *id : INTEGER <<PK>>
+  --
+  *pedidoId : INTEGER <<FK>>
+  *tipo : TEXT
+  *imagen : TEXT
+  *recibe : TEXT
+  *repartidor : TEXT
+  *fecha : TEXT
+}
+entity rutas {
+  *id : INTEGER <<PK>>
+  --
+  *fecha : TEXT
+  *repartidorId : INTEGER <<FK>>
+  *vehiculo : TEXT
+  *estado : TEXT
+  *inicio : TEXT
+  *fin : TEXT
+  *distanciaKm : REAL
+  *duracionMin : INTEGER
+  *fuente : TEXT
+}
+entity ruta_paradas {
+  *rutaId : INTEGER <<PK, FK>>
+  *orden : INTEGER <<PK>>
+  --
+  *pedidoId : INTEGER <<FK>>
+  *estado : TEXT
+  *km : REAL
+  *llegadaMin : INTEGER
+  *fecha : TEXT
+  *motivo : TEXT
+}
+entity jornadas {
+  *id : INTEGER <<PK>>
+  --
+  *repartidorId : INTEGER <<FK>>
+  *inicio : TEXT
+  *fin : TEXT
+}
+entity posiciones {
+  *id : INTEGER <<PK, FK>>
+  --
+  *lat : REAL
+  *lng : REAL
+  *precision : INTEGER
+  *fecha : TEXT
+}
+entity alertas {
+  *id : INTEGER <<PK>>
+  --
+  *repartidorId : INTEGER <<FK>>
+  *mensaje : TEXT
+  *fecha : TEXT
+  *leida : INTEGER
+}
+entity notificaciones {
+  *id : INTEGER <<PK>>
+  --
+  *pedidoId : INTEGER <<FK>>
+  *tipo : TEXT
+  *canal : TEXT
+  *destino : TEXT
+  *mensaje : TEXT
+  *estado : TEXT
+  *fecha : TEXT
+}
+entity configuracion {
+  *id : INTEGER <<PK>>
+  --
+  *empresa : TEXT
+  *direccion : TEXT
+  *lat : REAL
+  *lng : REAL
+}
 usuarios ||--o{ sesiones
 clientes ||--o{ pedidos
 pedidos ||--|{ pedido_items
 pedidos ||--|{ pedido_historial
 productos ||--o{ pedido_items
+pedidos ||--|| seguimientos
+pedidos ||--o{ pruebas
+pedidos ||--o{ notificaciones
+usuarios ||--o{ rutas
+rutas ||--|{ ruta_paradas
+pedidos ||--o{ ruta_paradas
+usuarios ||--o{ jornadas
+usuarios ||--o| posiciones
+usuarios ||--o{ alertas
 @enduml

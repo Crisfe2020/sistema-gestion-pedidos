@@ -33,3 +33,7 @@ Cada imagen se genera desde su archivo `.puml` con `npm run uml`.
 ## Modelo de datos (SQLite)
 
 ![Modelo de datos (SQLite)](08-entidad-relacion.png)
+
+## Secuencia: reparto y seguimiento en vivo
+
+![Secuencia: reparto y seguimiento en vivo](09-secuencia-entrega.png)

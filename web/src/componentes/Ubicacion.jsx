@@ -7,11 +7,13 @@ import { Mapa } from './Mapa.jsx';
 function Resultados({ resultados, alElegir }) {
   if (!resultados) return null;
   if (resultados.length === 0) return <Aviso tipo="neutro">No encontramos esa dirección. Marca el punto tocando el mapa.</Aviso>;
-  if (resultados.length === 1) return null;
   return (
-    <select aria-label="Resultados" onChange={(e) => alElegir(resultados[e.target.value])}>
-      {resultados.map((r, i) => <option key={r.nombre + i} value={i}>{r.nombre}</option>)}
-    </select>
+    <>
+      <Aviso tipo="neutro">El buscador suele encontrar la calle, pero no el número. Toca el mapa para marcar el punto exacto.</Aviso>
+      <select aria-label="Resultados" onChange={(e) => alElegir(resultados[e.target.value])}>
+        {resultados.map((r, i) => <option key={r.nombre + i} value={i}>{r.nombre}</option>)}
+      </select>
+    </>
   );
 }
 

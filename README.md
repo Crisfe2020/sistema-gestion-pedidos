@@ -2,13 +2,21 @@
 
 [![Integración continua](https://github.com/Crisfe2020/sistema-gestion-pedidos/actions/workflows/ci.yml/badge.svg)](https://github.com/Crisfe2020/sistema-gestion-pedidos/actions/workflows/ci.yml)
 
-Registra clientes, productos y pedidos, controla las existencias y sigue cada pedido hasta su entrega. Funciona en tres entornos con el mismo código de negocio:
+Registra clientes, productos y pedidos, planifica las rutas de reparto y sigue cada pedido hasta su entrega. En la web hay tres vistas:
+
+- **Empresa:** pedidos del día, lista de carga, rutas optimizadas, mapa en vivo y avisos a clientes.
+- **Repartidor:** jornada, hoja de ruta, navegación, prueba de entrega y trabajo sin señal.
+- **Cliente final:** seguimiento en vivo con un enlace único, sin registrarse.
+
+Funciona en tres entornos con el mismo código de negocio:
 
 | Entorno | Tecnología | Dónde guarda los datos |
 | --- | --- | --- |
 | Web | React, Express | SQLite en el servidor |
 | Escritorio (Windows) | Electron | SQLite en el computador |
 | Móvil (Android 8 o superior) | Capacitor | En el teléfono |
+
+> Los ejecutables publicados son la versión 1.0, anterior al módulo de reparto. Para usar las tres vistas, abre la web.
 
 Cada entorno funciona por separado y sin internet. Para compartir los datos, abre **Ajustes > Conexión** en el escritorio o el móvil y escribe la dirección del servidor web.
 
@@ -23,6 +31,7 @@ Cada entorno funciona por separado y sin internet. Para compartir los datos, abr
 | Ejecutables e instaladores | [`ejecutables/`](ejecutables) |
 | Diagramas UML | [`docs/uml/`](docs/uml) |
 | Evidencias de pruebas | [`docs/evidencias/`](docs/evidencias) |
+| Trazabilidad de requerimientos | [`docs/trazabilidad.md`](docs/trazabilidad.md) |
 | Reporte de métricas | [`docs/metricas/REPORTE.md`](docs/metricas/REPORTE.md) |
 | Integración y despliegue continuos | [`.github/workflows/`](.github/workflows) |
 
@@ -32,8 +41,10 @@ Cada entorno funciona por separado y sin internet. Para compartir los datos, abr
 | --- | --- | --- |
 | Administrador | `admin@pedidos.local` | `Admin2026` |
 | Vendedor | `ventas@pedidos.local` | `Ventas2026` |
+| Repartidor | `repartidor@pedidos.local` | `Reparto2026` |
+| Repartidor | `repartidor2@pedidos.local` | `Reparto2026` |
 
-El vendedor gestiona pedidos y clientes. El administrador, además, gestiona productos y usuarios y elimina clientes. Estas cuentas y los datos de ejemplo no se crean en producción.
+El vendedor gestiona pedidos y clientes, y consulta el despacho. El administrador, además, planifica rutas, gestiona productos y usuarios y elimina clientes. El repartidor solo ve su propia jornada. Estas cuentas y los datos de ejemplo no se crean en producción.
 
 ## Instalar los ejecutables
 
@@ -59,6 +70,13 @@ npm start
 ```
 
 Abre <http://localhost:3000>. La base de datos se crea en `datos/pedidos.db`.
+
+### Probar el reparto completo
+
+1. Entra como administrador. En **Despacho > Rutas**, elige **Planificar rutas**.
+2. En otra ventana privada entra como repartidor, inicia la jornada y sal con los pedidos.
+3. Como administrador abre un pedido en ruta y elige **Ver como cliente**.
+4. Entrega con el código que muestra la vista del cliente. Las tres ventanas se actualizan solas.
 
 Para programar con recarga automática usa `npm run dev` y abre <http://localhost:5173>.
 
@@ -97,8 +115,14 @@ docker run -p 3000:3000 -v pedidos:/datos \
 | `PORT` | Puerto. Por defecto, 3000 |
 | `BASE_DATOS` | Ruta del archivo SQLite |
 | `CORS_ORIGENES` | Otros sitios web que pueden usar la API, separados por comas |
+| `URL_PUBLICA` | Dirección del sitio, para los enlaces de los avisos automáticos |
+| `AVISOS_URL` | Servicio que recibe cada aviso por POST y lo envía por WhatsApp, SMS o correo |
+| `OSRM_URL` | Servidor [OSRM](https://project-osrm.org) para calcular las rutas por calles |
+| `GEOCODIFICADOR_URL` | Servidor Nominatim. Por defecto, el público de OpenStreetMap; vacío lo desactiva |
 
-Publica el servidor detrás de HTTPS: las contraseñas viajan en la solicitud de ingreso.
+Publica el servidor detrás de HTTPS. Las contraseñas viajan en la solicitud de ingreso, y los navegadores solo comparten la ubicación en sitios seguros.
+
+Los servidores públicos de OpenStreetMap sirven para evaluar el sistema. Para operar a diario usa un proveedor propio de mapas y direcciones, porque su política limita el uso.
 
 ## Pruebas y métricas
 
@@ -120,12 +144,19 @@ La interfaz nunca toca los datos directamente: pide operaciones por nombre. [`nu
 
 Reglas principales:
 
-- Un pedido avanza de pendiente a confirmado, en preparación, enviado y entregado. No puede saltar etapas.
-- Crear un pedido descuenta existencias. Cancelarlo antes del envío las devuelve.
+- Un pedido avanza de pendiente a en preparación, listo, en ruta y entregado. No puede saltar etapas. Si falla la entrega, se reprograma o se cancela.
+- Solo el repartidor asignado registra la salida, la entrega o la novedad.
+- Crear un pedido descuenta existencias. Cancelarlo antes de salir, o tras una entrega fallida, las devuelve.
 - Solo se editan pedidos pendientes, y al guardarlos toman los precios vigentes.
 - El IVA (0, 5 o 19 %) se calcula por línea, después del descuento, en pesos enteros.
 
 ## Límites conocidos
+
+- **GPS en segundo plano:** la web envía la ubicación mientras la página está abierta y la pantalla encendida. Con el teléfono bloqueado el navegador la suspende; eso exige la aplicación nativa.
+- **Tráfico:** los tiempos se estiman con la distancia y la velocidad típica de cada hora. Con `OSRM_URL` la distancia sigue las calles, pero tampoco incluye el tráfico del momento.
+- **Direcciones:** el buscador público suele ubicar la calle, pero no el número. Marca el punto exacto en el mapa al crear cada cliente.
+- **Avisos:** sin `AVISOS_URL`, la empresa los envía con un clic por WhatsApp o correo desde **Monitoreo**.
+- **Actualización:** al abrir una base de la versión 1.0, el servidor la convierte y no se puede volver atrás. Haz antes una copia del archivo.
 
 - Los datos del modo en dispositivo no se copian al servidor al cambiar la conexión.
 - En el móvil, desinstalar la aplicación borra sus datos.

@@ -87,7 +87,7 @@ td { overflow-wrap: anywhere; }
 
 .filtros { display: flex; gap: .375rem; overflow-x: auto; padding: 4px; margin: -4px -4px 1rem; }
 .filtros button { border-radius: 22px; flex: none; }
-.filtros [aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.filtros [aria-pressed='true'], .filtros [aria-pressed='true']:not(:disabled):hover { background: var(--tinta); border-color: var(--tinta); color: #fff; }
 .paginas { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-top: 1rem; color: var(--suave); }
 
 .tarjeta { background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 1.25rem; }
@@ -148,7 +148,7 @@ dialog h2 { font-size: 1.25rem; margin-bottom: 1rem; }
   }
   .marca { display: none; }
   .menu a { flex: 1; min-width: 0; min-height: 54px; flex-direction: column; justify-content: center; gap: 2px; padding: 0; font-size: .6875rem; }
-  .barras .valor { display: none; }
+  .barras .valor { visibility: hidden; }
   .buscar { max-width: none; }
   thead { position: absolute; clip-path: inset(50%); }
   table, tbody { display: block; background: none; border: 0; overflow: visible; }

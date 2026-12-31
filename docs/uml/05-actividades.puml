@@ -19,14 +19,25 @@ if (¿Es válido?) then (no)
 else (sí)
 endif
 :Guardar y descontar existencias;
-:Confirmar;
-:Preparar;
-if (¿Se cancela antes del envío?) then (sí)
+:Preparar y marcar listo;
+if (¿Se cancela antes de salir?) then (sí)
   :Devolver existencias;
   stop
 else (no)
 endif
-:Enviar;
-:Entregar;
+:Planificar la ruta y asignar repartidor;
+repeat
+  :Salir a ruta y avisar al cliente;
+  :Ir a la parada y compartir ubicación;
+  if (¿Se pudo entregar?) then (sí)
+    :Tomar foto, firma o código;
+    :Marcar entregado;
+    stop
+  else (no)
+    :Registrar el motivo;
+  endif
+backward :Reprogramar y asignar otra ruta;
+repeat while (¿Se intenta de nuevo?) is (sí) not (no)
+:Cancelar y devolver existencias;
 stop
 @enduml
