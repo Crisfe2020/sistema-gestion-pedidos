@@ -23,13 +23,13 @@ Las herramientas de desarrollo suman 8 avisos (0 críticos, 1 altos, 7 moderados
 
 | Módulo | Archivos | Líneas de código | Funciones | Complejidad promedio |
 | --- | --- | --- | --- | --- |
-| `nucleo` | 15 | 1476 | 318 | 2,10 |
-| `servidor` | 5 | 425 | 74 | 1,62 |
-| `web/src` | 24 | 2255 | 464 | 1,75 |
+| `nucleo` | 15 | 1479 | 319 | 2,10 |
+| `servidor` | 5 | 431 | 75 | 1,63 |
+| `web/src` | 25 | 2378 | 498 | 1,76 |
 | `escritorio` | 1 | 47 | 9 | 1,78 |
-| `pruebas` | 14 | 1316 | 290 | 1,20 |
+| `pruebas` | 14 | 1443 | 311 | 1,21 |
 
-Por cada línea del producto hay 0,31 líneas de prueba.
+Por cada línea del producto hay 0,33 líneas de prueba.
 
 ## Funciones más complejas
 
@@ -42,7 +42,7 @@ Por cada línea del producto hay 0,31 líneas de prueba.
 | Function 'Pagina' | `web/src/App.jsx:48` | 10 |
 | Function 'entero' | `nucleo/reglas.js:80` | 9 |
 | Function 'ubicacion' | `nucleo/reglas.js:89` | 9 |
-| Method 'actualizarParada' | `nucleo/reparto.js:143` | 9 |
+| Method 'actualizarParada' | `nucleo/reparto.js:148` | 9 |
 
 ## Rendimiento de la API
 

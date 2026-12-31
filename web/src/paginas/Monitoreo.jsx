@@ -1,4 +1,4 @@
-import { api, enlaceSeguimiento } from '../api.js';
+import { api, enlacesPublicos, enlaceSeguimiento } from '../api.js';
 import { Aviso, Encabezado, Resultado } from '../componentes/basicos.jsx';
 import { Mapa } from '../componentes/Mapa.jsx';
 import { cantidad, fechaHora, horaCorta, useAccion, useConsulta, useEnVivo } from '../utiles.js';
@@ -28,7 +28,7 @@ function Repartidor({ nombre, desde, posicion, ruta }) {
 }
 
 function enlaceEnvio({ canal, destino, mensaje, seguimiento }) {
-  const texto = encodeURIComponent(`${mensaje} ${enlaceSeguimiento(seguimiento)}`);
+  const texto = encodeURIComponent(enlacesPublicos() ? `${mensaje} ${enlaceSeguimiento(seguimiento)}` : mensaje);
   return canal === 'correo' ? `mailto:${destino}?subject=${encodeURIComponent('Tu pedido')}&body=${texto}` : `https://wa.me/${destino}?text=${texto}`;
 }
 

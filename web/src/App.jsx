@@ -91,6 +91,7 @@ function Oficina() {
     await api('cerrarSesion').catch(() => {});
     olvidarSesion();
     olvidarJornada();
+    window.location.hash = ''; // quien entre después empieza en su inicio
     setUsuario(null);
   }
 

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const windows = process.platform === 'win32';
@@ -9,4 +9,5 @@ const { status } = spawnSync(gradle, ['assembleDebug', '--no-daemon'], {
   cwd: carpeta, stdio: 'inherit', shell: windows,
 });
 if (status !== 0) process.exit(1);
-copyFileSync('movil/android/app/build/outputs/apk/debug/app-debug.apk', 'ejecutables/GestionPedidos-1.0.0.apk');
+const { version } = JSON.parse(readFileSync('movil/package.json', 'utf8'));
+copyFileSync('movil/android/app/build/outputs/apk/debug/app-debug.apk', `ejecutables/GestionPedidos-${version}.apk`);

@@ -1,12 +1,12 @@
 # Matriz de trazabilidad
 
-Relaciona cada requerimiento con el código que lo implementa y la prueba que lo verifica, como pide ISO/IEC/IEEE 29119. Corresponde a la versión web.
+Relaciona cada requerimiento con el código que lo implementa y la prueba que lo verifica, como pide ISO/IEC/IEEE 29119. Corresponde a la web y a la aplicación Android 2.0.
 
 - **Cumple:** implementado y comprobado con una prueba automática.
 - **Parcial:** funciona, con el límite que se indica.
 - **Sin verificar:** depende de un entorno que este repositorio no controla.
 
-Archivos de prueba: [reparto](../pruebas/unitarias/reparto.test.js), [geo](../pruebas/unitarias/geo.test.js), [servicio](../pruebas/unitarias/servicio.test.js), [api](../pruebas/integracion/api.test.js), [externos](../pruebas/integracion/externos.test.js), [jornada](../pruebas/e2e/jornada.spec.js) y [carga](../pruebas/rendimiento/carga.js).
+Archivos de prueba: [reparto](../pruebas/unitarias/reparto.test.js), [geo](../pruebas/unitarias/geo.test.js), [servicio](../pruebas/unitarias/servicio.test.js), [api](../pruebas/integracion/api.test.js), [externos](../pruebas/integracion/externos.test.js), [jornada](../pruebas/e2e/jornada.spec.js), [android](../pruebas/e2e/android.js) y [carga](../pruebas/rendimiento/carga.js).
 
 ## Funcionales
 
@@ -21,9 +21,9 @@ Archivos de prueba: [reparto](../pruebas/unitarias/reparto.test.js), [geo](../pr
 | RF-07 | Tablero del repartidor | `miJornada`, `Jornada.jsx` | reparto, jornada | Cumple |
 | RF-08 | Hoja de ruta y contacto | `Jornada.jsx` | reparto, jornada | Cumple |
 | RF-09 | Google Maps y Waze | `Jornada.jsx` | jornada (enlace de Waze) | Cumple |
-| RF-10 | GPS en segundo plano | `gps.js`, `registrarPosicion` | reparto, jornada | Parcial: solo con la página abierta y la pantalla encendida |
+| RF-10 | GPS en segundo plano | `gps.js`, `nativo.js`, `registrarPosicion` | reparto, jornada, android (pantalla bloqueada) | Cumple en la aplicación Android, mientras no se cierre desde recientes. En la web, solo con la página abierta y la pantalla encendida |
 | RF-11 | En camino, entregado, no entregado | `actualizarParada`, `Entrega.jsx` | reparto (foto, firma y código), jornada (firma y código) | Cumple |
-| RF-12 | Jornada y alertas | `iniciarJornada`, `alertar` | reparto, jornada | Parcial: las alertas aparecen al instante con la página abierta; no hay notificación push |
+| RF-12 | Jornada y alertas | `iniciarJornada`, `alertar`, `nativo.js` | reparto, jornada, android (notificación con pantalla bloqueada) | Cumple en la aplicación Android con la jornada iniciada y señal. En la web, la alerta aparece con la página abierta |
 | RF-13 | Enlace sin registro | `verSeguimiento`, `Seguimiento.jsx` | reparto, jornada | Cumple |
 | RF-14 | Línea de tiempo | `Seguimiento.jsx` | reparto, jornada | Cumple |
 | RF-15 | Mapa del cliente y llegada | `Seguimiento.jsx` | reparto, jornada | Parcial: muestra ubicación, línea directa y tiempo; no dibuja el recorrido, porque revelaría otras paradas |

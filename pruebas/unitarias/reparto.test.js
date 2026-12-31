@@ -98,6 +98,8 @@ describe.each([
       const cambiada = await admin('editarRuta', { id: ruta.id, repartidorId: camilo.id, pedidoIds: [7, 3, 5] });
       expect(cambiada.paradas.map((p) => p.pedidoId)).toEqual([7, 3, 5]);
       expect((await camilo('miJornada')).alertas).toMatchObject([{ mensaje: 'Cambió el orden de tus paradas.' }]);
+      await camilo('iniciarJornada');
+      expect((await camilo('registrarPosicion', { lat: 4.6, lng: -74.1 })).alertas).toMatchObject([{ mensaje: 'Cambió el orden de tus paradas.' }]);
       await admin('editarRuta', { id: ruta.id, repartidorId: diana.id, pedidoIds: [7, 3, 5] });
       expect((await camilo('miJornada')).ruta).toBeNull();
       expect((await diana('miJornada')).ruta.paradas).toHaveLength(3);

@@ -3,6 +3,7 @@ import { ErrorDominio } from '../../nucleo/errores.js';
 import { OPERACIONES } from '../../nucleo/operaciones.js';
 import { sembrarDemo } from '../../nucleo/semilla.js';
 import { ServicioPedidos } from '../../nucleo/servicio.js';
+import { esNativo, guardarDuradero, olvidarDuradero, pedirNativo } from './nativo.js';
 
 const CLAVE_CONEXION = 'pedidos.conexion';
 const CLAVE_TOKEN = 'pedidos.token';
@@ -21,15 +22,18 @@ export function leerConexion() {
 }
 
 export function guardarConexion(conexion) {
-  localStorage.setItem(CLAVE_CONEXION, JSON.stringify(conexion));
-  localStorage.removeItem(CLAVE_TOKEN);
+  guardarDuradero(CLAVE_CONEXION, JSON.stringify(conexion));
+  olvidarDuradero(CLAVE_TOKEN);
 }
 
 export const haySesion = () => Boolean(localStorage.getItem(CLAVE_TOKEN));
 export function olvidarSesion() {
-  localStorage.removeItem(CLAVE_TOKEN);
-  localStorage.removeItem(CLAVE_USUARIO);
+  olvidarDuradero(CLAVE_TOKEN);
+  olvidarDuradero(CLAVE_USUARIO);
 }
+
+/** Con los datos solo en este teléfono, un enlace no le serviría al cliente. */
+export const enlacesPublicos = () => !esNativo || Boolean(leerConexion().url);
 
 /** Dirección pública que recibe el cliente para ver su pedido. */
 export function enlaceSeguimiento(token) {
@@ -47,17 +51,17 @@ function construirRuta(ruta, datos) {
   return { camino, resto };
 }
 
+async function pedirWeb(url, opciones) {
+  const respuesta = await fetch(url, { ...opciones, signal: AbortSignal.timeout(ESPERA_MAXIMA) });
+  return { estado: respuesta.status, cuerpo: await respuesta.json().catch(() => null) };
+}
+
 async function pedirJson(url, opciones) {
-  let respuesta;
-  try {
-    respuesta = await fetch(url, { ...opciones, signal: AbortSignal.timeout(ESPERA_MAXIMA) });
-  } catch {
+  const { estado, cuerpo } = await (esNativo ? pedirNativo : pedirWeb)(url, opciones, ESPERA_MAXIMA).catch(() => {
     throw new ErrorDominio('No hay conexión con el servidor. Revisa la red o la dirección configurada.', 503);
-  }
-  const cuerpo = await respuesta.json().catch(() => null);
-  if (!respuesta.ok || !cuerpo) {
-    throw new ErrorDominio(cuerpo?.error ?? 'El servidor dio una respuesta inesperada.', respuesta.ok ? 502 : respuesta.status);
-  }
+  });
+  const correcta = estado >= 200 && estado < 300;
+  if (!correcta || !cuerpo) throw new ErrorDominio(cuerpo?.error ?? 'El servidor dio una respuesta inesperada.', correcta ? 502 : estado);
   return cuerpo;
 }
 
@@ -119,7 +123,7 @@ function escucharServidor(url, seguimiento, alCambiar) {
 async function clienteLocal() {
   const almacen = new AlmacenMemoria({
     leer: () => localStorage.getItem(CLAVE_DATOS),
-    escribir: (texto) => localStorage.setItem(CLAVE_DATOS, texto),
+    escribir: (texto) => guardarDuradero(CLAVE_DATOS, texto),
   });
   // Otra pestaña puede haber cambiado los datos.
   const oyentes = new Set();
@@ -170,7 +174,7 @@ export function escuchar(alCambiar, seguimiento) {
 export async function recuperarUsuario() {
   try {
     const usuario = await api('sesionActual');
-    localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
+    guardarDuradero(CLAVE_USUARIO, JSON.stringify(usuario));
     return usuario;
   } catch (error) {
     const guardado = JSON.parse(localStorage.getItem(CLAVE_USUARIO));
@@ -189,8 +193,8 @@ export async function api(nombre, datos = {}) {
   try {
     const resultado = await (await obtenerCliente()).ejecutar(nombre, datos, localStorage.getItem(CLAVE_TOKEN) ?? '');
     if (nombre === 'iniciarSesion') {
-      localStorage.setItem(CLAVE_TOKEN, resultado.token);
-      localStorage.setItem(CLAVE_USUARIO, JSON.stringify(resultado.usuario));
+      guardarDuradero(CLAVE_TOKEN, resultado.token);
+      guardarDuradero(CLAVE_USUARIO, JSON.stringify(resultado.usuario));
     }
     return resultado;
   } catch (error) {

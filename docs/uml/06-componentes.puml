@@ -27,5 +27,8 @@ SERVIDOR --> DB
 WEB --> LS : modo en dispositivo
 ESCRITORIO --> SERVIDOR : incluye
 ESCRITORIO --> WEB : muestra
+component "Complementos nativos\nGPS, notificaciones, almacén" as NATIVO
 MOVIL --> WEB : muestra
+WEB --> NATIVO : solo en Android
+NATIVO --> SERVIDOR : HTTP /api
 @enduml

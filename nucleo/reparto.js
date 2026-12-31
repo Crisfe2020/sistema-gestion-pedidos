@@ -49,8 +49,12 @@ export class Reparto extends ServicioBase {
         minutosRestantes: paradas.filter(abierta).at(-1)?.minutos ?? 0,
       },
       ruta: ruta ? { id: ruta.id, estado: ruta.estado, vehiculo: ruta.vehiculo, distanciaKm: ruta.distanciaKm, paradas } : null,
-      alertas: this.almacen.filtrar('alertas', 'repartidorId', usuario.id).filter((a) => !a.leida).reverse(),
+      alertas: this.#alertas(usuario),
     };
+  }
+
+  #alertas(usuario) {
+    return this.almacen.filtrar('alertas', 'repartidorId', usuario.id).filter((a) => !a.leida).reverse();
   }
 
   #detallar(ruta, usuario) {
@@ -123,7 +127,8 @@ export class Reparto extends ServicioBase {
     const ruta = this.#rutas(usuario).find((r) => r.estado === 'en_curso');
     if (ruta) this.#avisarCercania(ruta, punto);
     this.emitir({ pedidos: ruta?.paradas.filter(abierta).map((p) => p.pedidoId), repartidores: [usuario.id] });
-    return { ok: true };
+    // Con la pantalla bloqueada, la respuesta es la vía por la que el teléfono se entera de un cambio.
+    return { ok: true, alertas: this.#alertas(usuario) };
   }
 
   #avisarCercania(ruta, punto) {

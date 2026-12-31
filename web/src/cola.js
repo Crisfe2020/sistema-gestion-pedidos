@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { api } from './api.js';
+import { guardarDuradero, notificarAlertas, olvidarDuradero } from './nativo.js';
 import { useEnVivo } from './utiles.js';
 
 /* Los cambios de estado del repartidor pasan siempre por esta cola: con red salen al
@@ -13,7 +14,7 @@ const leerTexto = () => localStorage.getItem(CLAVE_COLA) ?? '[]';
 const leer = () => JSON.parse(leerTexto());
 
 function escribir(cola) {
-  localStorage.setItem(CLAVE_COLA, JSON.stringify(cola));
+  guardarDuradero(CLAVE_COLA, JSON.stringify(cola));
   window.dispatchEvent(new Event(CAMBIO));
 }
 
@@ -22,7 +23,7 @@ function suscribir(avisar) {
   return () => window.removeEventListener(CAMBIO, avisar);
 }
 
-export const olvidarJornada = () => localStorage.removeItem(CLAVE_JORNADA);
+export const olvidarJornada = () => olvidarDuradero(CLAVE_JORNADA);
 
 export function encolar(usuarioId, datos) {
   try {
@@ -93,8 +94,9 @@ export function useJornada(usuarioId) {
     try {
       await sincronizar(usuarioId, setRechazo);
       const datos = await api('miJornada');
-      localStorage.setItem(CLAVE_JORNADA, JSON.stringify({ usuarioId, datos }));
+      guardarDuradero(CLAVE_JORNADA, JSON.stringify({ usuarioId, datos }));
       setJornada(datos);
+      notificarAlertas(datos.alertas);
       setError(null);
     } catch (fallo) {
       setError(fallo);

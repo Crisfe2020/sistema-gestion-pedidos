@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { useJornada } from '../cola.js';
 import { Aviso, Encabezado, Resultado } from '../componentes/basicos.jsx';
 import { Entregar, Novedad } from '../componentes/Entrega.jsx';
+import { abrirAjustes, esNativo } from '../nativo.js';
 import { useGps } from '../gps.js';
 import { cantidad, dia, duracion, horaCorta, kilometros, useAccion, useConsulta } from '../utiles.js';
 
@@ -121,9 +122,26 @@ function Turno({ jornada, accion }) {
   const boton = (texto, operacion, clase = 'principal') => (
     <button type="button" className={clase} disabled={accion.ocupado} onClick={() => accion.ejecutar(operacion)}>{texto}</button>
   );
-  if (!activa) return boton('Iniciar jornada', 'iniciarJornada');
+  if (!activa) {
+    return (
+      <>
+        {boton('Iniciar jornada', 'iniciarJornada')}
+        {esNativo && <small>Desde que inicies y hasta que finalices la jornada compartirás tu ubicación, también con la pantalla bloqueada.</small>}
+      </>
+    );
+  }
   if (ruta?.estado === 'planificada') return boton(`Salir con ${cantidad(ruta.paradas.length, 'pedido')}`, 'iniciarRuta');
   return ruta?.estado === 'en_curso' ? null : boton('Finalizar jornada', 'finalizarJornada', '');
+}
+
+function AvisoGps({ texto }) {
+  if (!texto) return null;
+  return (
+    <>
+      <Aviso tipo="neutro">{texto}</Aviso>
+      {esNativo && <button type="button" onClick={abrirAjustes}>Abrir ajustes del teléfono</button>}
+    </>
+  );
 }
 
 function Conexion({ error, porEnviar }) {
@@ -160,7 +178,7 @@ export function Jornada({ usuario }) {
       <Aviso>{rechazo && `Un cambio no se aceptó. ${rechazo}`}</Aviso>
       <Alertas alertas={jornada.alertas} alLeer={() => leer.ejecutar()} />
       <Aviso>{turno.error || leer.error}</Aviso>
-      {avisoGps && <Aviso tipo="neutro">{avisoGps}</Aviso>}
+      <AvisoGps texto={avisoGps} />
       <Resumen resumen={jornada.resumen} />
       <Turno jornada={jornada} accion={turno} />
       <Hoja jornada={jornada} cambiar={cambiar} />

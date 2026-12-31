@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cambiosManuales, NOMBRE_ESTADO, RUTA } from '../../../nucleo/reglas.js';
-import { api, enlaceSeguimiento } from '../api.js';
+import { api, enlacesPublicos, enlaceSeguimiento } from '../api.js';
 import { Aviso, Campo, Confirmar, Dialogo, Encabezado, Resultado } from '../componentes/basicos.jsx';
 import { Totales } from '../componentes/Totales.jsx';
 import { dia, dinero, fechaHora, hoy, ir, useAccion, useConsulta, useEnVivo } from '../utiles.js';
@@ -47,6 +47,14 @@ function Enlace({ token }) {
   const [copiado, setCopiado] = useState(false);
   const url = enlaceSeguimiento(token);
   const copiar = () => navigator.clipboard.writeText(url).then(() => setCopiado(true), () => setCopiado(false));
+  if (!enlacesPublicos()) {
+    return (
+      <section className="tarjeta">
+        <h2>Seguimiento del cliente</h2>
+        <p>Para que el cliente siga su pedido, conecta esta aplicación al servidor de tu empresa en Ajustes.</p>
+      </section>
+    );
+  }
   return (
     <section className="tarjeta">
       <h2>Seguimiento del cliente</h2>
