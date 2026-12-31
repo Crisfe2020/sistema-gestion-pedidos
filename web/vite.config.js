@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-// `--mode dispositivo` genera la versión que guarda los datos en el dispositivo (móvil y GitLab Pages).
+// `--mode dispositivo` genera la versión que guarda los datos en el dispositivo (móvil y GitHub Pages).
 export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [react()],

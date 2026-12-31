@@ -1,5 +1,7 @@
 # Sistema de Gestión de Pedidos
 
+[![Integración continua](https://github.com/Crisfe2020/sistema-gestion-pedidos/actions/workflows/ci.yml/badge.svg)](https://github.com/Crisfe2020/sistema-gestion-pedidos/actions/workflows/ci.yml)
+
 Registra clientes, productos y pedidos, controla las existencias y sigue cada pedido hasta su entrega. Funciona en tres entornos con el mismo código de negocio:
 
 | Entorno | Tecnología | Dónde guarda los datos |
@@ -22,7 +24,7 @@ Cada entorno funciona por separado y sin internet. Para compartir los datos, abr
 | Diagramas UML | [`docs/uml/`](docs/uml) |
 | Evidencias de pruebas | [`docs/evidencias/`](docs/evidencias) |
 | Reporte de métricas | [`docs/metricas/REPORTE.md`](docs/metricas/REPORTE.md) |
-| Integración y despliegue continuos | [`.gitlab-ci.yml`](.gitlab-ci.yml) |
+| Integración y despliegue continuos | [`.github/workflows/`](.github/workflows) |
 
 ## Cuentas de demostración
 
@@ -49,6 +51,8 @@ Los ejecutables se guardan con Git LFS. Descárgalos desde la página del reposi
 Necesitas [Node.js 24](https://nodejs.org) o superior.
 
 ```bash
+git clone https://github.com/Crisfe2020/sistema-gestion-pedidos.git
+cd sistema-gestion-pedidos
 npm ci
 npm run build:web
 npm start
@@ -77,7 +81,7 @@ npm run build:movil        # genera ejecutables/GestionPedidos-1.0.0.apk
 
 ## Desplegar en la web
 
-**Demostración en GitLab Pages.** El trabajo `pages` publica la aplicación en cada cambio de la rama principal. Es la versión sin servidor: cada visitante guarda sus propios datos en el navegador.
+**Demostración en GitHub Pages.** El flujo `pages.yml` publica la aplicación en cada cambio de la rama principal. Requiere elegir una vez **Settings > Pages > Source: GitHub Actions**. Es la versión sin servidor: cada visitante guarda sus propios datos en el navegador.
 
 **Servidor con base de datos.** El `Dockerfile` sirve en cualquier plataforma de contenedores:
 

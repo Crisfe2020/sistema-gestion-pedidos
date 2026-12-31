@@ -19,7 +19,7 @@ node "Teléfono Android 8+" as TEL {
   database "Datos del WebView" as D3
 }
 node "Navegador" as NAV
-node "GitLab" as GL {
+node "GitHub" as GL {
   artifact "Repositorio y CI/CD" as R
   artifact "Pages: demostración" as PG
 }
