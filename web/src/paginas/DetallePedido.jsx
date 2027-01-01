@@ -67,20 +67,23 @@ function Enlace({ token }) {
   );
 }
 
-const NOMBRE_PRUEBA = { foto: 'Foto', firma: 'Firma', pin: 'Código del cliente' };
+const NOMBRE_PRUEBA = { foto: 'Foto', firma: 'Firma', pin: 'Código del cliente', novedad: 'Foto' };
 
-function Prueba({ id }) {
-  const consulta = useConsulta('pruebaEntrega', { id });
-  if (!consulta.datos) return null;
-  const { tipo, imagen, recibe, fecha, repartidor } = consulta.datos;
+function Prueba({ prueba: { tipo, imagen, recibe, fecha, repartidor } }) {
+  const novedad = tipo === 'novedad';
   return (
     <section className="tarjeta">
-      <h2>Prueba de entrega</h2>
-      <p>{NOMBRE_PRUEBA[tipo]}{recibe && `. Recibió ${recibe}`}</p>
+      <h2>{novedad ? 'Evidencia de no entrega' : 'Prueba de entrega'}</h2>
+      {!novedad && <p>{NOMBRE_PRUEBA[tipo]}{recibe && `. Recibió ${recibe}`}</p>}
       <p><small>{fechaHora(fecha)}, {repartidor}</small></p>
-      {imagen && <img className="prueba" src={imagen} alt={`${NOMBRE_PRUEBA[tipo]} de la entrega`} />}
+      {imagen && <img className="prueba" src={imagen} alt={novedad ? 'Foto de la no entrega' : `${NOMBRE_PRUEBA[tipo]} de la entrega`} />}
     </section>
   );
+}
+
+function Pruebas({ id }) {
+  const consulta = useConsulta('pruebaEntrega', { id });
+  return consulta.datos?.map((p) => <Prueba key={p.id} prueba={p} />) ?? null;
 }
 
 function Reprogramar({ pedido, alCerrar, alGuardar }) {
@@ -116,7 +119,7 @@ function Lateral({ pedido }) {
         <p><strong>{cliente.nombre}</strong><br />{cliente.documento}</p>
         <p>{[cliente.direccion, cliente.barrio, cliente.ciudad].filter(Boolean).join(', ')}<br />{cliente.telefono}</p>
       </section>
-      {pedido.estado === 'entregado' && <Prueba id={pedido.id} />}
+      <Pruebas key={pedido.estado} id={pedido.id} />
       {pedido.seguimiento && !['entregado', 'cancelado'].includes(pedido.estado) && <Enlace token={pedido.seguimiento} />}
       <section className="tarjeta">
         <h2>Historial</h2>

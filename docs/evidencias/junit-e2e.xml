@@ -1,40 +1,40 @@
-<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="28.860432">
-<testsuite name="interfaz.spec.js" timestamp="2026-12-31T21:33:43.945Z" hostname="web" tests="6" failures="0" skipped="0" time="13.599" errors="0">
-<testcase name="rechaza credenciales erróneas" classname="interfaz.spec.js" time="3.25">
+<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="28.239995">
+<testsuite name="interfaz.spec.js" timestamp="2027-01-01T20:54:27.553Z" hostname="web" tests="6" failures="0" skipped="0" time="12.034" errors="0">
+<testcase name="rechaza credenciales erróneas" classname="interfaz.spec.js" time="4.209">
 </testcase>
-<testcase name="crea un pedido, lo alista y lo cancela" classname="interfaz.spec.js" time="3.165">
+<testcase name="crea un pedido, lo alista y lo cancela" classname="interfaz.spec.js" time="2.004">
 </testcase>
-<testcase name="edita un pedido pendiente" classname="interfaz.spec.js" time="3.192">
+<testcase name="edita un pedido pendiente" classname="interfaz.spec.js" time="1.547">
 </testcase>
-<testcase name="administra clientes y productos" classname="interfaz.spec.js" time="1.646">
+<testcase name="administra clientes y productos" classname="interfaz.spec.js" time="2.013">
 </testcase>
-<testcase name="el vendedor no ve la administración" classname="interfaz.spec.js" time="0.902">
+<testcase name="el vendedor no ve la administración" classname="interfaz.spec.js" time="0.932">
 </testcase>
-<testcase name="ninguna pantalla se desborda a lo ancho" classname="interfaz.spec.js" time="1.444">
-</testcase>
-</testsuite>
-<testsuite name="interfaz.spec.js" timestamp="2026-12-31T21:33:43.945Z" hostname="movil" tests="6" failures="0" skipped="0" time="15.709" errors="0">
-<testcase name="rechaza credenciales erróneas" classname="interfaz.spec.js" time="6.818">
-</testcase>
-<testcase name="crea un pedido, lo alista y lo cancela" classname="interfaz.spec.js" time="4.022">
-</testcase>
-<testcase name="edita un pedido pendiente" classname="interfaz.spec.js" time="1.277">
-</testcase>
-<testcase name="administra clientes y productos" classname="interfaz.spec.js" time="1.378">
-</testcase>
-<testcase name="el vendedor no ve la administración" classname="interfaz.spec.js" time="0.945">
-</testcase>
-<testcase name="ninguna pantalla se desborda a lo ancho" classname="interfaz.spec.js" time="1.269">
+<testcase name="ninguna pantalla se desborda a lo ancho" classname="interfaz.spec.js" time="1.329">
 </testcase>
 </testsuite>
-<testsuite name="jornada.spec.js" timestamp="2026-12-31T21:33:43.945Z" hostname="reparto" tests="2" failures="0" skipped="0" time="22.41" errors="0">
-<testcase name="un día de reparto: empresa, repartidor y cliente en vivo" classname="jornada.spec.js" time="19.607">
+<testsuite name="interfaz.spec.js" timestamp="2027-01-01T20:54:27.553Z" hostname="movil" tests="6" failures="0" skipped="0" time="13.423" errors="0">
+<testcase name="rechaza credenciales erróneas" classname="interfaz.spec.js" time="6.106">
 </testcase>
-<testcase name="el repartidor recibe una reasignación sin recargar" classname="jornada.spec.js" time="2.803">
+<testcase name="crea un pedido, lo alista y lo cancela" classname="interfaz.spec.js" time="2.536">
+</testcase>
+<testcase name="edita un pedido pendiente" classname="interfaz.spec.js" time="1.243">
+</testcase>
+<testcase name="administra clientes y productos" classname="interfaz.spec.js" time="1.62">
+</testcase>
+<testcase name="el vendedor no ve la administración" classname="interfaz.spec.js" time="0.793">
+</testcase>
+<testcase name="ninguna pantalla se desborda a lo ancho" classname="interfaz.spec.js" time="1.125">
 </testcase>
 </testsuite>
-<testsuite name="escritorio.spec.js" timestamp="2026-12-31T21:33:43.945Z" hostname="escritorio" tests="1" failures="0" skipped="0" time="3.874" errors="0">
-<testcase name="la app de escritorio guarda los pedidos entre reinicios" classname="escritorio.spec.js" time="3.874">
+<testsuite name="jornada.spec.js" timestamp="2027-01-01T20:54:27.553Z" hostname="reparto" tests="2" failures="0" skipped="0" time="22.076" errors="0">
+<testcase name="un día de reparto: empresa, repartidor y cliente en vivo" classname="jornada.spec.js" time="19.321">
+</testcase>
+<testcase name="el repartidor recibe una reasignación sin recargar" classname="jornada.spec.js" time="2.755">
+</testcase>
+</testsuite>
+<testsuite name="escritorio.spec.js" timestamp="2027-01-01T20:54:27.553Z" hostname="escritorio" tests="1" failures="0" skipped="0" time="3.204" errors="0">
+<testcase name="la app de escritorio guarda los pedidos entre reinicios" classname="escritorio.spec.js" time="3.204">
 </testcase>
 </testsuite>
 </testsuites>

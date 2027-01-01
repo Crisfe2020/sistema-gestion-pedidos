@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-Relaciona cada requerimiento con el código que lo implementa y la prueba que lo verifica, como pide ISO/IEC/IEEE 29119. Corresponde a la web y a la aplicación Android 2.0.
+Relaciona cada requerimiento con el código que lo implementa y la prueba que lo verifica, como pide ISO/IEC/IEEE 29119. Corresponde a la web y a la aplicación Android 2.1.
 
 - **Cumple:** implementado y comprobado con una prueba automática.
 - **Parcial:** funciona, con el límite que se indica.
@@ -18,16 +18,18 @@ Archivos de prueba: [reparto](../pruebas/unitarias/reparto.test.js), [geo](../pr
 | RF-04 | Ruta óptima | `nucleo/geo.js`, `planificarRutas` | geo, reparto, externos | Parcial: el tiempo usa velocidades típicas por hora, no el tráfico del momento |
 | RF-05 | Asignar y reordenar | `crearRuta`, `editarRuta`, `Rutas.jsx` | reparto | Cumple |
 | RF-06 | Mapa en vivo | `monitoreo`, `Monitoreo.jsx` | reparto, jornada | Cumple |
-| RF-07 | Tablero del repartidor | `miJornada`, `Jornada.jsx` | reparto, jornada | Cumple |
+| RF-07 | Tablero del repartidor | `miJornada`, `Jornada.jsx` (estado en línea y mapa de la ruta) | reparto, jornada | Cumple |
 | RF-08 | Hoja de ruta y contacto | `Jornada.jsx` | reparto, jornada | Cumple |
 | RF-09 | Google Maps y Waze | `Jornada.jsx` | jornada (enlace de Waze) | Cumple |
 | RF-10 | GPS en segundo plano | `gps.js`, `nativo.js`, `registrarPosicion` | reparto, jornada, android (pantalla bloqueada) | Cumple en la aplicación Android, mientras no se cierre desde recientes. En la web, solo con la página abierta y la pantalla encendida |
-| RF-11 | En camino, entregado, no entregado | `actualizarParada`, `Entrega.jsx` | reparto (foto, firma y código), jornada (firma y código) | Cumple |
+| RF-11 | Enviado, en reparto, entregado, no entregado | `actualizarParada`, `Entrega.jsx` | reparto (foto, firma y código; foto obligatoria si nadie recibe), jornada (firma, código y foto de no entrega) | Cumple |
 | RF-12 | Jornada y alertas | `iniciarJornada`, `alertar`, `nativo.js` | reparto, jornada, android (notificación con pantalla bloqueada) | Cumple en la aplicación Android con la jornada iniciada y señal. En la web, la alerta aparece con la página abierta |
 | RF-13 | Enlace sin registro | `verSeguimiento`, `Seguimiento.jsx` | reparto, jornada | Cumple |
 | RF-14 | Línea de tiempo | `Seguimiento.jsx` | reparto, jornada | Cumple |
 | RF-15 | Mapa del cliente y llegada | `Seguimiento.jsx` | reparto, jornada | Parcial: muestra ubicación, línea directa y tiempo; no dibuja el recorrido, porque revelaría otras paradas |
 | RF-16 | Avisos al cliente | `notificar`, `enviarAvisos` | reparto, externos | Parcial: el envío automático necesita un proveedor en `AVISOS_URL`; sin él, la empresa envía con un clic |
+
+Además de los requerimientos iniciales, el administrador repone existencias desde **Panel** y **Productos** (`reponerProducto`, `Reponer.jsx`; pruebas servicio e interfaz).
 
 ## No funcionales
 

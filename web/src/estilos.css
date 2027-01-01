@@ -74,6 +74,7 @@ tbody tr:last-child td { border-bottom: 0; }
 td { overflow-wrap: anywhere; }
 .fuerte { font-weight: 600; }
 .numero { text-align: right; white-space: nowrap; }
+.botones button + button { margin-left: .5rem; }
 .botones { text-align: right; white-space: nowrap; width: 1%; }
 .bajo { color: var(--rojo); }
 
@@ -114,6 +115,7 @@ td { overflow-wrap: anywhere; }
 .dos-columnas { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.25rem; align-items: start; }
 .dos-columnas > *, .ingreso form, .ajustes form { display: grid; gap: 1rem; }
 .tarjeta .pie, .tarjeta .aviso { margin: 0; }
+.tarjeta dialog .pie { margin-top: 1.25rem; }
 .totales { display: grid; grid-template-columns: 1fr auto; row-gap: .375rem; justify-self: end; width: min(100%, 320px); }
 .totales dt { color: var(--suave); }
 .totales dd { text-align: right; }
@@ -250,7 +252,16 @@ progress::-moz-progress-bar { background: var(--verde); }
 .parada.cerrada { display: flex; justify-content: space-between; background: none; }
 .contacto { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .parada summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; text-decoration: underline; }
-.cierre { display: grid; grid-template-columns: 1.4fr 1fr; gap: .5rem; }
+.cierre { display: grid; gap: .5rem; }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.pasos > * { padding-inline: .25rem; }
+.paso { min-height: 52px; display: grid; place-items: center; border-radius: 8px; background: var(--verde-claro); color: var(--verde); font-weight: 650; text-align: center; }
+.linea { display: flex; align-items: center; gap: .625rem; font-size: 1.125rem; font-weight: 650; }
+.linea::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #82918d; }
+.linea.activa::before { background: var(--verde); border-color: var(--verde); }
+.linea small { margin-left: auto; font-weight: 400; }
+.recorrido-dia { display: grid; gap: .75rem; }
+.recorrido-dia .mapa { height: 280px; }
 .foto { display: grid; gap: .75rem; }
 .firma { width: 100%; border: 2px dashed #83938f; border-radius: 8px; touch-action: none; background: #fff; }
 

@@ -4,9 +4,11 @@ import { api } from '../api.js';
 import { useJornada } from '../cola.js';
 import { Aviso, Encabezado, Resultado } from '../componentes/basicos.jsx';
 import { Entregar, Novedad } from '../componentes/Entrega.jsx';
+import { Mapa } from '../componentes/Mapa.jsx';
 import { abrirAjustes, esNativo } from '../nativo.js';
 import { useGps } from '../gps.js';
 import { cantidad, dia, duracion, horaCorta, kilometros, useAccion, useConsulta } from '../utiles.js';
+import { puntosDeRuta } from './Rutas.jsx';
 
 const abierta = (p) => ['pendiente', 'en_camino'].includes(p.estado);
 const CERRADA = { entregada: 'Entregado', fallida: 'No entregado' };
@@ -72,6 +74,7 @@ function Productos({ parada, abiertos }) {
 
 function Acciones({ parada, actual, cambiar }) {
   const [dialogo, setDialogo] = useState(null);
+  const enReparto = parada.estado === 'en_camino';
   const cerrar = () => setDialogo(null);
   const guardar = (datos) => {
     cambiar(datos);
@@ -79,9 +82,13 @@ function Acciones({ parada, actual, cambiar }) {
   };
   return (
     <div className="cierre">
-      {parada.estado === 'pendiente'
-        ? <button type="button" className={actual ? 'principal' : ''} onClick={() => cambiar({ id: parada.pedidoId, estado: 'en_camino' })}>Voy en camino</button>
-        : <button type="button" className="principal" onClick={() => setDialogo('entregar')}>Entregar</button>}
+      <div className="pasos" role="group" aria-label={`Estado de ${parada.numero}`}>
+        <span className="paso hecho">Enviado</span>
+        {enReparto
+          ? <span className="paso hecho" aria-current="step">En reparto</span>
+          : <button type="button" className={actual ? 'principal' : ''} onClick={() => cambiar({ id: parada.pedidoId, estado: 'en_camino' })}>En reparto</button>}
+        <button type="button" className={enReparto ? 'principal' : ''} onClick={() => setDialogo('entregar')}>Entregado</button>
+      </div>
       <button type="button" onClick={() => setDialogo('novedad')}>No entregado</button>
       {dialogo === 'entregar' && <Entregar parada={parada} alGuardar={guardar} alCerrar={cerrar} />}
       {dialogo === 'novedad' && <Novedad parada={parada} alGuardar={guardar} alCerrar={cerrar} />}
@@ -118,20 +125,27 @@ function Alertas({ alertas, alLeer }) {
 }
 
 function Turno({ jornada, accion }) {
-  const { activa, ruta } = jornada;
+  const { activa, desde, ruta } = jornada;
   const boton = (texto, operacion, clase = 'principal') => (
     <button type="button" className={clase} disabled={accion.ocupado} onClick={() => accion.ejecutar(operacion)}>{texto}</button>
   );
   if (!activa) {
     return (
       <>
-        {boton('Iniciar jornada', 'iniciarJornada')}
-        {esNativo && <small>Desde que inicies y hasta que finalices la jornada compartirás tu ubicación, también con la pantalla bloqueada.</small>}
+        <p className="linea">Estás fuera de línea</p>
+        {boton('Ponerme en línea', 'iniciarJornada')}
+        <small>Mientras estés en línea la empresa y tus clientes verán tu ubicación{esNativo && ', también con la pantalla bloqueada'}.</small>
       </>
     );
   }
-  if (ruta?.estado === 'planificada') return boton(`Salir con ${cantidad(ruta.paradas.length, 'pedido')}`, 'iniciarRuta');
-  return ruta?.estado === 'en_curso' ? null : boton('Finalizar jornada', 'finalizarJornada', '');
+  const enRuta = ruta?.estado === 'en_curso';
+  return (
+    <>
+      <p className="linea activa" role="status">{enRuta ? 'En línea y en ruta' : 'En línea'}<small>Desde las {horaCorta(desde)}</small></p>
+      {ruta?.estado === 'planificada' && boton(`Marcar ${cantidad(ruta.paradas.length, 'pedido')} como ${ruta.paradas.length === 1 ? 'enviado' : 'enviados'}`, 'iniciarRuta')}
+      {!enRuta && boton('Desconectarme', 'finalizarJornada', '')}
+    </>
+  );
 }
 
 function AvisoGps({ texto }) {
@@ -159,9 +173,35 @@ function Hoja({ jornada: { ruta, resumen }, cambiar }) {
   );
 }
 
+/** Google Maps admite hasta nueve paradas intermedias en un enlace. */
+function rutaEnMaps(paradas) {
+  const puntos = paradas.slice(0, 10).map((p) => `${p.cliente.lat},${p.cliente.lng}`);
+  const intermedias = encodeURIComponent(puntos.slice(0, -1).join('|'));
+  return `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${puntos.at(-1)}${intermedias && `&waypoints=${intermedias}`}`;
+}
+
+/** Recorrido del día: las paradas conservan su número y la línea une solo las que faltan. */
+function MapaRuta({ ruta, deposito, posicion }) {
+  const paradas = ruta?.paradas ?? [];
+  const faltan = paradas.filter((p) => abierta(p) && p.cliente.lat !== null);
+  if (!faltan.length) return null;
+  const puntos = puntosDeRuta(paradas).filter((p) => p.lat !== null);
+  if (deposito) puntos.unshift({ ...deposito, tipo: 'bodega', etiqueta: 'B', texto: deposito.empresa });
+  if (posicion) puntos.push({ ...posicion, tipo: 'repartidor', etiqueta: 'Tú', texto: 'Tu ubicación' });
+  const salida = posicion ?? deposito;
+  return (
+    <section className="tarjeta recorrido-dia" aria-label="Tu ruta">
+      <h2>Tu ruta</h2>
+      <Mapa nombre="Mapa de tu ruta" puntos={puntos} lineas={[[salida, ...faltan.map((p) => p.cliente)].filter(Boolean)]} />
+      <small>La línea muestra el orden de las paradas. Para ir calle por calle, abre la ruta en Google Maps.</small>
+      <a className="boton principal" href={rutaEnMaps(faltan)} target="_blank" rel="noreferrer">Navegar la ruta completa</a>
+    </section>
+  );
+}
+
 export function Jornada({ usuario }) {
   const { jornada, porEnviar, error, rechazo, recargar, cambiar } = useJornada(usuario.id);
-  const avisoGps = useGps(Boolean(jornada?.activa));
+  const { aviso, posicion } = useGps(Boolean(jornada?.activa));
   const turno = useAccion(async (operacion) => {
     await api(operacion);
     await recargar();
@@ -178,9 +218,10 @@ export function Jornada({ usuario }) {
       <Aviso>{rechazo && `Un cambio no se aceptó. ${rechazo}`}</Aviso>
       <Alertas alertas={jornada.alertas} alLeer={() => leer.ejecutar()} />
       <Aviso>{turno.error || leer.error}</Aviso>
-      <AvisoGps texto={avisoGps} />
-      <Resumen resumen={jornada.resumen} />
+      <AvisoGps texto={aviso} />
       <Turno jornada={jornada} accion={turno} />
+      <Resumen resumen={jornada.resumen} />
+      <MapaRuta ruta={jornada.ruta} deposito={jornada.deposito} posicion={posicion} />
       <Hoja jornada={jornada} cambiar={cambiar} />
     </div>
   );

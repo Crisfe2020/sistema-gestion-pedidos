@@ -66,6 +66,18 @@ test('administra clientes y productos', async ({ page }, info) => {
   await irA(page, 'Productos');
   await expect(page.getByText('6, por reponer')).toBeVisible();
   await captura(page, `${info.project.name}-07-productos`);
+  // Reponer suma a lo que hay y quita el aviso, también en el panel.
+  await irA(page, 'Panel');
+  const fila = page.getByRole('listitem').filter({ hasText: 'Quedan 6.' });
+  await fila.getByRole('button', { name: /^Reponer/ }).click();
+  await page.getByLabel('Unidades que llegaron').fill('40');
+  await expect(page.getByText('Hay 6. Quedarán 46.')).toBeVisible();
+  await captura(page, `${info.project.name}-08-reponer`);
+  await page.getByRole('button', { name: 'Sumar al inventario' }).click();
+  await expect(fila).toHaveCount(0);
+  await irA(page, 'Productos');
+  await expect(page.locator('td[data-titulo="Existencias"]', { hasText: /^46$/ })).toBeVisible();
+  await expect(page.getByText('6, por reponer')).toHaveCount(0);
 });
 
 test('el vendedor no ve la administración', async ({ page }) => {
@@ -74,6 +86,7 @@ test('el vendedor no ve la administración', async ({ page }) => {
   await irA(page, 'Productos');
   await expect(page.getByRole('cell', { name: 'Café del Huila 500 g' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Nuevo producto' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Reponer/ })).toHaveCount(0);
   await irA(page, 'Ajustes');
   await page.getByRole('button', { name: 'Cerrar sesión' }).click();
   await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();

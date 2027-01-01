@@ -16,7 +16,7 @@ Funciona en tres entornos con el mismo código de negocio:
 | Escritorio (Windows) | Electron | SQLite en el computador |
 | Móvil (Android 8 o superior) | Capacitor | En el teléfono |
 
-> La aplicación Android es la versión 2.0, con el módulo de reparto. El instalador de Windows sigue en la 1.0, anterior a ese módulo: para usarlo en el computador, abre la web.
+> La aplicación Android es la versión 2.1, con el módulo de reparto. El instalador de Windows sigue en la 1.0, anterior a ese módulo: para usarlo en el computador, abre la web.
 
 Cada entorno funciona por separado y sin internet. Para compartir los datos, abre **Ajustes > Conexión** en el escritorio o el móvil y escribe la dirección del servidor web.
 
@@ -55,7 +55,7 @@ Los ejecutables se guardan con Git LFS. Descárgalos desde la página del reposi
 - **SmartScreen** muestra un aviso: elige **Más información > Ejecutar de todas formas**.
 - **Smart App Control**, si está activo, lo bloquea sin dar esa opción. En ese equipo usa la versión desde el código con `npm run escritorio`. La solución definitiva es firmar el instalador con un certificado.
 
-**Android:** copia `ejecutables/GestionPedidos-2.0.0.apk` al teléfono, ábrelo y permite instalar aplicaciones de ese origen. Si ya tenías la 1.0, la actualiza y conserva sus pedidos. Es una compilación de depuración, pensada para evaluar la aplicación y no para publicarla en Google Play.
+**Android:** copia `ejecutables/GestionPedidos-2.1.0.apk` al teléfono, ábrelo y permite instalar aplicaciones de ese origen. Si ya tenías la 1.0, la actualiza y conserva sus pedidos. Es una compilación de depuración, pensada para evaluar la aplicación y no para publicarla en Google Play.
 
 ## Ejecutar desde el código
 
@@ -76,9 +76,9 @@ Si PowerShell responde que la ejecución de scripts está deshabilitada, escribe
 ### Probar el reparto completo
 
 1. Entra como administrador. En **Despacho > Rutas**, elige **Planificar rutas**.
-2. En otra ventana privada entra como repartidor, inicia la jornada y sal con los pedidos.
+2. En otra ventana privada entra como repartidor, elige **Ponerme en línea** y marca los pedidos como enviados. El mapa muestra tu ruta.
 3. Como administrador abre un pedido en ruta y elige **Ver como cliente**.
-4. Entrega con el código que muestra la vista del cliente. Las tres ventanas se actualizan solas.
+4. Marca la parada **En reparto** y luego **Entregado**, con el código que muestra la vista del cliente. Si nadie recibe, elige **No entregado** y toma la foto: la empresa la ve en el pedido. Las tres ventanas se actualizan solas.
 
 ### Usar el teléfono del repartidor
 
@@ -87,7 +87,7 @@ La aplicación abre con datos de ejemplo guardados en el teléfono. Para trabaja
 1. Conecta el computador y el teléfono a la misma red Wi-Fi.
 2. En el computador ejecuta `npm run start:red`. Si Windows pregunta, permite el acceso en redes privadas. La consola muestra la dirección, por ejemplo `http://192.168.1.20:3000`.
 3. En la aplicación abre **Configurar conexión**, elige el servidor y escribe esa dirección.
-4. Entra como repartidor, inicia la jornada y permite la ubicación y las notificaciones.
+4. Entra como repartidor, elige **Ponerme en línea** y permite la ubicación y las notificaciones.
 
 La ubicación se sigue enviando con la pantalla bloqueada, y los cambios de ruta llegan como notificación. Con `start:red` cualquiera en esa red puede abrir el sistema y usar las cuentas de demostración: hazlo solo en una red de confianza.
 
@@ -107,7 +107,7 @@ Si aparece `EBUSY` sobre `app.asar`, Visual Studio Code tiene abierto el resulta
 Necesitas JDK 21 y el SDK de Android, con las variables `JAVA_HOME` y `ANDROID_HOME`.
 
 ```bash
-npm run build:movil        # genera ejecutables/GestionPedidos-2.0.0.apk
+npm run build:movil        # genera ejecutables/GestionPedidos-2.1.0.apk
 ```
 
 ## Desplegar en la web
@@ -159,6 +159,8 @@ Reglas principales:
 
 - Un pedido avanza de pendiente a en preparación, listo, en ruta y entregado. No puede saltar etapas. Si falla la entrega, se reprograma o se cancela.
 - Solo el repartidor asignado registra la salida, la entrega o la novedad.
+- Reponer suma las unidades recibidas a las existencias del momento. Solo lo hace el administrador.
+- Si nadie recibe el pedido, la foto de evidencia es obligatoria.
 - Crear un pedido descuenta existencias. Cancelarlo antes de salir, o tras una entrega fallida, las devuelve.
 - Solo se editan pedidos pendientes, y al guardarlos toman los precios vigentes.
 - El IVA (0, 5 o 19 %) se calcula por línea, después del descuento, en pesos enteros.
@@ -169,6 +171,7 @@ Reglas principales:
 - **Notificaciones:** llegan en la aplicación Android durante la jornada. Sin jornada iniciada o sin señal no llegan, porque no se usa un servicio push.
 - **Tráfico:** los tiempos se estiman con la distancia y la velocidad típica de cada hora. Con `OSRM_URL` la distancia sigue las calles, pero tampoco incluye el tráfico del momento.
 - **Direcciones:** el buscador público suele ubicar la calle, pero no el número. Marca el punto exacto en el mapa al crear cada cliente.
+- **Ruta en el mapa:** la línea une las paradas en orden, no dibuja las calles. **Navegar la ruta completa** la abre calle por calle en Google Maps, hasta diez paradas.
 - **Avisos:** sin `AVISOS_URL`, la empresa los envía con un clic por WhatsApp o correo desde **Monitoreo**.
 - **Actualización:** al abrir una base de la versión 1.0, el servidor la convierte y no se puede volver atrás. Haz antes una copia del archivo.
 

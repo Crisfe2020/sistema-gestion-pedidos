@@ -20,7 +20,7 @@ P --> E : iniciar preparación
 E --> L : marcar listo
 L --> R : el repartidor sale / avisa al cliente
 R --> D : entregar con prueba
-R --> F : registrar motivo
+R --> F : registrar motivo / foto si nadie recibe
 R --> L : quitar de la ruta
 F --> L : reprogramar
 P --> X : cancelar / devuelve existencias

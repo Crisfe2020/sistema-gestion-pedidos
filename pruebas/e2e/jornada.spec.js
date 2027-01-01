@@ -46,12 +46,20 @@ test('un día de reparto: empresa, repartidor y cliente en vivo', async ({ page:
   await telefono.goto('/');
   await entrar(telefono, 'repartidor');
   await captura(telefono, 'repartidor-01-tablero');
-  await telefono.getByRole('button', { name: 'Iniciar jornada' }).click();
-  await telefono.getByRole('button', { name: 'Salir con 3 pedidos' }).click();
+  await telefono.getByRole('button', { name: 'Ponerme en línea' }).click();
+  await expect(telefono.getByText(/^En línea/)).toBeVisible();
+  await telefono.getByRole('button', { name: 'Marcar 3 pedidos como enviados' }).click();
   const primera = telefono.getByRole('listitem', { name: /^Parada 1/ });
-  await primera.getByRole('button', { name: 'Voy en camino' }).click();
-  await expect(primera.getByRole('button', { name: 'Entregar', exact: true })).toBeVisible();
+  await primera.getByRole('button', { name: 'En reparto' }).click();
+  await expect(primera.getByRole('button', { name: 'Entregado', exact: true })).toBeVisible();
   await captura(telefono, 'repartidor-02-ruta');
+  const mapa = telefono.getByRole('region', { name: 'Mapa de tu ruta' });
+  await expect(mapa.locator('.pin.parada')).toHaveCount(3);
+  await expect(mapa.locator('.pin.repartidor')).toBeVisible();
+  await expect(mapa.locator('path')).toHaveCount(1); // la línea que une las paradas
+  await expect(telefono.getByRole('link', { name: 'Navegar la ruta completa' })).toHaveAttribute('href', /destination=4\.[\d.]+,-74\.[\d.]+&waypoints=4\..*%7C4\./);
+  await mapa.scrollIntoViewIfNeeded();
+  await captura(telefono, 'repartidor-06-mapa');
   await expect(primera.getByRole('link', { name: 'Waze' })).toHaveAttribute('href', /waze\.com\/ul\?ll=4\./);
   const alturas = await telefono.locator('.reparto button, .reparto .boton').evaluateAll((l) => l.map((b) => b.getBoundingClientRect()).map((r) => Math.min(r.width, r.height)));
   expect(Math.min(...alturas)).toBeGreaterThanOrEqual(48); // RNF-10
@@ -79,7 +87,7 @@ test('un día de reparto: empresa, repartidor y cliente en vivo', async ({ page:
 
   // Entrega con el código que solo conoce el cliente.
   const pin = await cliente.locator('.codigo .cifra').textContent();
-  await primera.getByRole('button', { name: 'Entregar', exact: true }).click();
+  await primera.getByRole('button', { name: 'Entregado', exact: true }).click();
   await telefono.getByRole('button', { name: 'Foto', exact: true }).click();
   await telefono.getByLabel('Tomar foto').setInputFiles('docs/evidencias/capturas/web-02-panel.png');
   await expect(telefono.getByAltText('Foto de la entrega')).toHaveAttribute('src', /^data:image\/jpeg/);
@@ -94,8 +102,8 @@ test('un día de reparto: empresa, repartidor y cliente en vivo', async ({ page:
   // Sin red: firma una entrega y registra una novedad; todo espera en el teléfono.
   await reparto.contexto.setOffline(true);
   const segunda = telefono.getByRole('listitem', { name: /^Parada 2/ });
-  await segunda.getByRole('button', { name: 'Voy en camino' }).click();
-  await segunda.getByRole('button', { name: 'Entregar', exact: true }).click();
+  await segunda.getByRole('button', { name: 'En reparto' }).click();
+  await segunda.getByRole('button', { name: 'Entregado', exact: true }).click();
   await telefono.getByRole('button', { name: 'Firma', exact: true }).click();
   const firma = await telefono.getByRole('img', { name: 'Espacio para firmar' }).boundingBox();
   await telefono.mouse.move(firma.x + 40, firma.y + 60);
@@ -106,6 +114,10 @@ test('un día de reparto: empresa, repartidor y cliente en vivo', async ({ page:
   const tercera = telefono.getByRole('listitem', { name: /^Parada 3/ });
   await tercera.getByRole('button', { name: 'No entregado' }).click();
   await telefono.getByLabel('Por qué no se entregó').selectOption('ausente');
+  await expect(telefono.getByRole('button', { name: 'Registrar novedad' })).toBeDisabled(); // sin foto no hay evidencia
+  await telefono.getByLabel('Tomar foto').setInputFiles('docs/evidencias/capturas/web-02-panel.png');
+  await expect(telefono.getByAltText('Foto de la no entrega')).toBeVisible();
+  await captura(telefono, 'repartidor-07-nadie-recibe');
   await telefono.getByRole('button', { name: 'Registrar novedad' }).click();
   await expect(telefono.getByText('Sin conexión')).toBeVisible();
   await expect(telefono.getByText('por enviar')).toHaveCount(2);
@@ -118,8 +130,8 @@ test('un día de reparto: empresa, repartidor y cliente en vivo', async ({ page:
 
   await reparto.contexto.setOffline(false);
   await expect(telefono.getByText('Terminaste tus entregas de hoy.')).toBeVisible({ timeout: 20_000 });
-  await telefono.getByRole('button', { name: 'Finalizar jornada' }).click();
-  await expect(telefono.getByRole('button', { name: 'Iniciar jornada' })).toBeVisible();
+  await telefono.getByRole('button', { name: 'Desconectarme' }).click();
+  await expect(telefono.getByRole('button', { name: 'Ponerme en línea' })).toBeVisible();
   await irA(telefono, 'Historial');
   await expect(telefono.getByText('2 de 3 entregas, 1 novedad')).toBeVisible();
 
@@ -127,7 +139,9 @@ test('un día de reparto: empresa, repartidor y cliente en vivo', async ({ page:
   await oficina.getByRole('button', { name: 'Fallido (1)' }).click();
   await expect(oficina.getByRole('link', { name: /^PED-/ })).toHaveCount(1); // la lista ya se filtró
   await oficina.getByRole('link', { name: /^PED-/ }).click();
-  await expect(oficina.getByText('No se pudo entregar. Cliente ausente')).toBeVisible();
+  await expect(oficina.getByText('No se pudo entregar. Nadie recibió el pedido')).toBeVisible();
+  await expect(oficina.getByAltText('Foto de la no entrega')).toHaveAttribute('src', /^data:image\/jpeg/);
+  await captura(oficina, 'despacho-05-evidencia');
   await oficina.getByRole('button', { name: 'Reprogramar' }).click();
   await oficina.getByRole('dialog').getByRole('button', { name: 'Reprogramar' }).click();
   await expect(oficina.getByText('Sin ruta asignada')).toBeVisible();

@@ -32,12 +32,14 @@ rectangle "Gestión de Pedidos" {
   usecase "Reprogramar pedido" as CU19
   usecase "Planificar y optimizar rutas" as CU20
   usecase "Asignar y reordenar paradas" as CU21
-  usecase "Iniciar y finalizar jornada" as CU22
+  usecase "Ponerse en línea y desconectarse" as CU22
   usecase "Consultar hoja de ruta" as CU23
   usecase "Compartir ubicación" as CU24
   usecase "Entregar con prueba" as CU25
   usecase "Registrar novedad" as CU26
   usecase "Seguir pedido con enlace" as CU27
+  usecase "Reponer existencias" as CU28
+  usecase "Adjuntar foto de no entrega" as CU29
   usecase "Validar existencias" as CU14
   usecase "Devolver existencias" as CU15
 }
@@ -54,6 +56,7 @@ Vendedor --> CU10
 Administrador --> CU11
 Administrador --> CU12
 Administrador --> CU13
+Administrador --> CU28
 Vendedor --> CU16
 Vendedor --> CU17
 Vendedor --> CU18
@@ -67,6 +70,7 @@ Repartidor --> CU25
 Repartidor --> CU26
 Final --> CU27
 CU22 ..> CU24 : <<include>>
+CU26 ..> CU29 : <<include>> si nadie recibe
 CU4 ..> CU14 : <<include>>
 CU5 ..> CU14 : <<include>>
 CU7 ..> CU15 : <<include>>

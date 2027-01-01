@@ -6,7 +6,7 @@ import { cantidad, duracion, kilometros, useAccion, useConsulta, useEnVivo } fro
 
 const abierta = (p) => ['pendiente', 'en_camino'].includes(p.estado);
 const ESTADO_RUTA = { planificada: 'Por salir', en_curso: 'En curso', finalizada: 'Finalizada' };
-const ESTADO_PARADA = { pendiente: '', en_camino: 'En camino', entregada: 'Entregada', fallida: 'Novedad' };
+const ESTADO_PARADA = { pendiente: '', en_camino: 'En reparto', entregada: 'Entregada', fallida: 'Novedad' };
 
 /** Puntos numerados de una ruta, para el mapa. */
 export const puntosDeRuta = (paradas) =>

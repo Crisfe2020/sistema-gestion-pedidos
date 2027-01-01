@@ -1,18 +1,18 @@
 # Reporte de métricas
 
-Generado con `npm run metricas` el 31 de diciembre de 2026. Todas las cifras salen de herramientas; ninguna se escribió a mano.
+Generado con `npm run metricas` el 1 de enero de 2027. Todas las cifras salen de herramientas; ninguna se escribió a mano.
 
 ## Resumen frente a las metas
 
 | Métrica | Resultado | Meta | Estado | Herramienta |
 | --- | --- | --- | --- | --- |
-| Pruebas unitarias y de integración | 278 de 278 | 100 % | Cumple | Vitest |
+| Pruebas unitarias y de integración | 282 de 282 | 100 % | Cumple | Vitest |
 | Pruebas de extremo a extremo | 15 de 15 | 100 % | Cumple | Playwright |
 | Cobertura de líneas | 99,5 % | ≥ 90 % | Cumple | V8 |
-| Cobertura de ramas | 90,6 % | ≥ 85 % | Cumple | V8 |
+| Cobertura de ramas | 90,9 % | ≥ 85 % | Cumple | V8 |
 | Complejidad ciclomática máxima | 10 | ≤ 10 | Cumple | ESLint |
-| Complejidad ciclomática promedio | 1,87 | ≤ 5 | Cumple | ESLint |
-| Código duplicado | 0,1 % | ≤ 3 % | Cumple | jscpd |
+| Complejidad ciclomática promedio | 1,88 | ≤ 5 | Cumple | ESLint |
+| Código duplicado | 0,3 % | ≤ 3 % | Cumple | jscpd |
 | Vulnerabilidades en producción | 0 | 0 | Cumple | npm audit |
 
 La cobertura mide `nucleo/` y `servidor/`. La interfaz se comprueba con las pruebas de extremo a extremo y no entra en ese porcentaje.
@@ -23,13 +23,13 @@ Las herramientas de desarrollo suman 8 avisos (0 críticos, 1 altos, 7 moderados
 
 | Módulo | Archivos | Líneas de código | Funciones | Complejidad promedio |
 | --- | --- | --- | --- | --- |
-| `nucleo` | 15 | 1479 | 319 | 2,10 |
+| `nucleo` | 15 | 1492 | 323 | 2,10 |
 | `servidor` | 5 | 431 | 75 | 1,63 |
-| `web/src` | 25 | 2378 | 498 | 1,76 |
+| `web/src` | 26 | 2470 | 515 | 1,77 |
 | `escritorio` | 1 | 47 | 9 | 1,78 |
-| `pruebas` | 14 | 1443 | 311 | 1,21 |
+| `pruebas` | 14 | 1497 | 316 | 1,21 |
 
-Por cada línea del producto hay 0,33 líneas de prueba.
+Por cada línea del producto hay 0,34 líneas de prueba.
 
 ## Funciones más complejas
 
@@ -42,7 +42,7 @@ Por cada línea del producto hay 0,33 líneas de prueba.
 | Function 'Pagina' | `web/src/App.jsx:48` | 10 |
 | Function 'entero' | `nucleo/reglas.js:80` | 9 |
 | Function 'ubicacion' | `nucleo/reglas.js:89` | 9 |
-| Method 'actualizarParada' | `nucleo/reparto.js:148` | 9 |
+| Method 'actualizarParada' | `nucleo/reparto.js:151` | 9 |
 
 ## Rendimiento de la API
 

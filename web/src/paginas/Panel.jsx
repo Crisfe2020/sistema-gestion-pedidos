@@ -1,5 +1,6 @@
 import { NOMBRE_ESTADO } from '../../../nucleo/reglas.js';
 import { Avance, Encabezado, Resultado } from '../componentes/basicos.jsx';
+import { Reponer } from '../componentes/Reponer.jsx';
 import { dinero, fecha, ir, useConsulta } from '../utiles.js';
 
 const diaSemana = new Intl.DateTimeFormat('es-CO', { weekday: 'short', timeZone: 'UTC' });
@@ -22,7 +23,7 @@ function VentasSemana({ dias }) {
   );
 }
 
-function Contenido({ resumen }) {
+function Contenido({ resumen, admin, recargar }) {
   return (
     <div className="panel">
       <section className="tarjeta destacada">
@@ -47,7 +48,10 @@ function Contenido({ resumen }) {
         {resumen.existenciasBajas.length === 0 && <p>Todos los productos tienen existencias suficientes.</p>}
         <ul className="lista">
           {resumen.existenciasBajas.map((p) => (
-            <li key={p.id}><span>{p.nombre}</span><strong className="bajo">{p.existencias} de {p.minimo}</strong></li>
+            <li key={p.id}>
+              <span>{p.nombre}<small className="detalle bajo">Quedan {p.existencias}. Mínimo {p.minimo}</small></span>
+              {admin && <Reponer producto={p} alTerminar={recargar} />}
+            </li>
           ))}
         </ul>
       </section>
@@ -70,14 +74,14 @@ function Contenido({ resumen }) {
   );
 }
 
-export function Panel() {
+export function Panel({ usuario }) {
   const consulta = useConsulta('resumen');
   return (
     <>
       <Encabezado titulo="Panel">
         <button type="button" className="principal" onClick={() => ir('pedidos/nuevo')}>Nuevo pedido</button>
       </Encabezado>
-      <Resultado consulta={consulta}>{(resumen) => <Contenido resumen={resumen} />}</Resultado>
+      <Resultado consulta={consulta}>{(resumen) => <Contenido resumen={resumen} admin={usuario.rol === 'admin'} recargar={consulta.recargar} />}</Resultado>
     </>
   );
 }

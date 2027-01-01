@@ -18,7 +18,7 @@ async function reducir(archivo) {
   return lienzo.toDataURL('image/jpeg', 0.6);
 }
 
-function Foto({ valor, alCambiar }) {
+function Foto({ valor, alCambiar, descripcion = 'Foto de la entrega' }) {
   const leer = useAccion(async (archivo) => archivo && alCambiar(await reducir(archivo)));
   return (
     <div className="foto">
@@ -27,7 +27,7 @@ function Foto({ valor, alCambiar }) {
         <input className="oculto" type="file" accept="image/*" capture="environment" onChange={(e) => leer.ejecutar(e.target.files[0])} />
       </label>
       <Aviso>{leer.error}</Aviso>
-      {valor && <img className="prueba" src={valor} alt="Foto de la entrega" />}
+      {valor && <img className="prueba" src={valor} alt={descripcion} />}
     </div>
   );
 }
@@ -101,16 +101,23 @@ export function Entregar({ parada, alGuardar, alCerrar }) {
 }
 
 export function Novedad({ parada, alGuardar, alCerrar }) {
-  const guardar = useAccion(async (formulario) => alGuardar({ id: parada.pedidoId, estado: 'fallida', ...Object.fromEntries(new FormData(formulario)) }));
+  const [motivo, setMotivo] = useState('ausente');
+  const [foto, setFoto] = useState('');
+  const obligatoria = motivo === 'ausente';
+  const guardar = useAccion(async (formulario) => alGuardar({
+    id: parada.pedidoId, estado: 'fallida', motivo, nota: new FormData(formulario).get('nota'), ...(foto && { foto }),
+  }));
   return (
     <Dialogo titulo={`Novedad en ${parada.numero}`} alCerrar={alCerrar}>
       <form className="reparto" onSubmit={(e) => { e.preventDefault(); guardar.ejecutar(e.target); }}>
-        <Campo etiqueta="Por qué no se entregó" name="motivo" opciones={Object.entries(MOTIVOS)} />
+        <Campo etiqueta="Por qué no se entregó" value={motivo} onChange={(e) => setMotivo(e.target.value)} opciones={Object.entries(MOTIVOS)} />
+        <p>{obligatoria ? 'Toma una foto de la puerta o la fachada como evidencia de que nadie recibió.' : 'Puedes agregar una foto como evidencia.'}</p>
+        <Foto valor={foto} alCambiar={setFoto} descripcion="Foto de la no entrega" />
         <Campo etiqueta="Detalle (opcional)" name="nota" maxLength={200} />
         <Aviso>{guardar.error}</Aviso>
         <div className="pie">
           <button type="button" onClick={alCerrar}>Volver</button>
-          <button className="peligro" disabled={guardar.ocupado}>Registrar novedad</button>
+          <button className="peligro" disabled={guardar.ocupado || (obligatoria && !foto)}>Registrar novedad</button>
         </div>
       </form>
     </Dialogo>

@@ -67,6 +67,14 @@ async function abrir() {
     llenar: (nombre, valor) => hasta(() => llamar(nombre, valor), `campo «${nombre}»`),
     ver: (texto) => hasta(() => evaluar(`document.body.innerText.includes(${JSON.stringify(texto)})`), `texto «${texto}»`),
     contiene: (texto) => evaluar(`document.body.innerText.includes(${JSON.stringify(texto)})`),
+    /** Entrega al formulario una imagen ya tomada; que «Tomar foto» abre la cámara se comprueba aparte. */
+    adjuntarFoto: () => evaluar(`document.createElement('canvas').toBlob((blob) => {
+      const campo = document.querySelector('input[type=file]');
+      const archivos = new DataTransfer();
+      archivos.items.add(new File([blob], 'foto.png', { type: 'image/png' }));
+      campo.files = archivos.files;
+      campo.dispatchEvent(new Event('change', { bubbles: true }));
+    })`),
     cerrar: () => canal.close(),
   };
 }
@@ -182,14 +190,14 @@ ubicar(4.6352, -74.0817);
 await entrar(app, 'repartidor', 'Hola, Camilo');
 await app.pulsar('Entendido');
 await captura('android-03-jornada');
-await app.pulsar('Iniciar jornada');
-await app.pulsar('Salir con 2 pedidos');
-await app.pulsar('Voy en camino');
+await app.pulsar('Ponerme en línea');
+await app.pulsar('Marcar 2 pedidos como enviados');
+await app.pulsar('En reparto');
 await llega(4.6352, 40);
 await captura('android-04-ruta');
 console.log('ok  inicia la jornada y comparte la ubicación');
 
-await app.pulsar('Entregar');
+await app.pulsar('Entregado');
 await app.pulsar('Foto');
 await app.pulsar('Tomar foto');
 await hasta(async () => /ResumedActivity.*camera/i.test(shell('dumpsys', 'activity', 'activities')), 'cámara abierta');
@@ -227,6 +235,8 @@ await app.pulsar('Entendido');
 cortar();
 await app.pulsar('No entregado');
 await app.llenar('Por qué no se entregó', 'ausente');
+await app.adjuntarFoto();
+await app.ver('Tomar otra foto');
 await app.pulsar('Registrar novedad');
 await app.ver('por enviar');
 await cerrarApp(app);
@@ -244,8 +254,8 @@ for (let i = 0; i < 2; i++) {
   await app.pulsar('Registrar novedad');
   await dormir(1500);
 }
-await app.pulsar('Finalizar jornada');
-await app.ver('Iniciar jornada');
+await app.pulsar('Desconectarme');
+await app.ver('Ponerme en línea');
 await hasta(async () => !shell('dumpsys', 'activity', 'services', APP).includes('isForeground=true'), 'fin del servicio de ubicación');
 assert.equal(await posicion(), undefined);
 console.log('ok  al finalizar la jornada deja de compartir la ubicación');

@@ -74,7 +74,7 @@ describe.each([
   });
 
   describe('permisos', () => {
-    it.each(['crearProducto', 'editarProducto', 'eliminarProducto', 'eliminarCliente', 'listarUsuarios', 'crearUsuario', 'editarUsuario'])('el vendedor no puede %s', async (nombre) => {
+    it.each(['crearProducto', 'editarProducto', 'reponerProducto', 'eliminarProducto', 'eliminarCliente', 'listarUsuarios', 'crearUsuario', 'editarUsuario'])('el vendedor no puede %s', async (nombre) => {
       await expect(vendedor(nombre, { id: 1 })).rejects.toMatchObject({ estado: 403 });
     });
   });
@@ -96,6 +96,18 @@ describe.each([
     it.each([{ precio: 0 }, { precio: 10.5 }, { existencias: -1 }, { iva: 7 }, { nombre: ' ' }])('rechaza un producto con %o', async (cambio) => {
       const base = { nombre: 'Té', codigo: 'TE', precio: 100, iva: 19, existencias: 1, minimo: 0 };
       await expect(admin('crearProducto', { ...base, ...cambio })).rejects.toMatchObject({ estado: 400 });
+    });
+    it('reponer suma a las existencias actuales y quita el aviso', async () => {
+      const [producto] = await admin('listarProductos', { texto: 'CAF-500' });
+      await admin('editarProducto', { ...producto, existencias: 3, minimo: 10 });
+      await vendedor('crearPedido', pedido({ items: [{ productoId: producto.id, cantidad: 2 }] }));
+      expect((await admin('resumen')).existenciasBajas.map((p) => p.id)).toContain(producto.id);
+      expect(await admin('reponerProducto', { id: producto.id, cantidad: '20' })).toMatchObject({ existencias: 21 });
+      expect(await existencias(producto.id)).toBe(21);
+      expect((await admin('resumen')).existenciasBajas.map((p) => p.id)).not.toContain(producto.id);
+      for (const cantidad of [0, -5, 1.5, '', undefined]) await expect(admin('reponerProducto', { id: producto.id, cantidad })).rejects.toMatchObject({ estado: 400 });
+      await admin('eliminarProducto', { id: producto.id });
+      await expect(admin('reponerProducto', { id: producto.id, cantidad: 5 })).rejects.toMatchObject({ estado: 404 });
     });
     it('edita y elimina un producto sin alterar pedidos previos', async () => {
       const [producto] = await admin('listarProductos', { texto: 'CAF-500' });

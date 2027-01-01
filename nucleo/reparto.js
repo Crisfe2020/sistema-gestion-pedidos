@@ -9,6 +9,7 @@ const MAX_INTENTOS_PIN = 5;
 const DIA = 24 * 60 * 60 * 1000;
 const MAX_IMAGEN = 550_000;
 const abierta = (parada) => ['pendiente', 'en_camino'].includes(parada.estado);
+const esImagen = (valor) => typeof valor === 'string' && valor.length <= MAX_IMAGEN && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(valor);
 const contar = (paradas, estado) => paradas.filter((p) => p.estado === estado).length;
 
 /** Trabajo del repartidor. Todo parte de su propia cuenta: ninguna operación recibe otro repartidor. */
@@ -19,7 +20,7 @@ export class Reparto extends ServicioBase {
 
   #exigirJornada(usuario) {
     const jornada = this.#jornada(usuario);
-    if (!jornada) throw new ErrorDominio('Inicia tu jornada primero.', 409);
+    if (!jornada) throw new ErrorDominio('Ponte en línea primero.', 409);
     return jornada;
   }
 
@@ -38,6 +39,7 @@ export class Reparto extends ServicioBase {
     const ruta = this.#rutaVigente(usuario);
     const delDia = this.#rutas(usuario).filter((r) => r.fecha === hoy || r.id === ruta?.id).flatMap((r) => r.paradas);
     const paradas = ruta ? this.#detallar(ruta, usuario) : [];
+    const { empresa, lat, lng } = this.configuracion();
     return {
       activa: Boolean(this.#jornada(usuario)),
       desde: this.#jornada(usuario)?.inicio ?? null,
@@ -49,6 +51,7 @@ export class Reparto extends ServicioBase {
         minutosRestantes: paradas.filter(abierta).at(-1)?.minutos ?? 0,
       },
       ruta: ruta ? { id: ruta.id, estado: ruta.estado, vehiculo: ruta.vehiculo, distanciaKm: ruta.distanciaKm, paradas } : null,
+      deposito: { empresa, lat, lng },
       alertas: this.#alertas(usuario),
     };
   }
@@ -185,18 +188,24 @@ export class Reparto extends ServicioBase {
   }
 
   #validarCierre(estado, datos, pedido) {
-    if (estado === 'fallida') {
-      const motivo = reglas.MOTIVOS[reglas.unoDe(datos.motivo, Object.keys(reglas.MOTIVOS), 'El motivo')];
-      const nota = reglas.textoOpcional(datos.nota, 'La nota', 200);
-      return { motivo: nota ? `${motivo}: ${nota}` : motivo };
-    }
+    if (estado === 'fallida') return this.#validarNovedad(datos);
     const { tipo, valor, recibe } = datos.prueba ?? {};
     reglas.unoDe(tipo, ['foto', 'firma', 'pin'], 'La prueba de entrega');
     if (tipo === 'pin') this.#comprobarPin(pedido, valor);
-    else if (typeof valor !== 'string' || valor.length > MAX_IMAGEN || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(valor)) {
-      throw new ErrorDominio('La imagen de la prueba no es válida.');
-    }
+    else if (!esImagen(valor)) throw new ErrorDominio('La imagen de la prueba no es válida.');
     return { motivo: '', prueba: { tipo, imagen: tipo === 'pin' ? '' : valor, recibe: reglas.textoOpcional(recibe, 'Quién recibe', 80) } };
+  }
+
+  /** Si nadie recibe, la foto del lugar es obligatoria; en las demás novedades es opcional. */
+  #validarNovedad({ motivo, nota, foto }) {
+    const nombre = reglas.MOTIVOS[reglas.unoDe(motivo, Object.keys(reglas.MOTIVOS), 'El motivo')];
+    if (motivo === 'ausente' && !foto) throw new ErrorDominio('Toma una foto que muestre que nadie recibió el pedido.');
+    if (foto && !esImagen(foto)) throw new ErrorDominio('La foto de la novedad no es válida.');
+    const detalle = reglas.textoOpcional(nota, 'La nota', 200);
+    return {
+      motivo: detalle ? `${nombre}: ${detalle}` : nombre,
+      prueba: foto ? { tipo: 'novedad', imagen: foto, recibe: '' } : null,
+    };
   }
 
   #comprobarPin(pedido, valor) {

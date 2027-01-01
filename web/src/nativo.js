@@ -84,7 +84,7 @@ export function seguirUbicacion(alMover, alFallar) {
     await prepararAvisos().catch(() => {});
     if (cerrado) return null;
     return vigilar(
-      { backgroundTitle: 'Jornada activa', backgroundMessage: 'Compartes tu ubicación con la empresa y tus clientes.', requestPermissions: true, distanceFilter: 0 },
+      { backgroundTitle: 'Estás en línea', backgroundMessage: 'Compartes tu ubicación con la empresa y tus clientes.', requestPermissions: true, distanceFilter: 0 },
       (posicion, error) => {
         if (cerrado) return;
         if (error) alFallar(error.code === 'NOT_AUTHORIZED' ? 1 : 2);

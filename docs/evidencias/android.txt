@@ -2,11 +2,11 @@ ok  actualiza desde la versión anterior y conserva los pedidos
 ok  crea un pedido sin servidor y lo conserva aunque se cierre de golpe
 ok  inicia la jornada y comparte la ubicación
 ok  «Tomar foto» abre la cámara
-ok  con la pantalla bloqueada 40 s envía la ubicación (6 veces, espera máxima 8.5 s)
-ok  una parada prioritaria llega como notificación con la pantalla bloqueada (1.0 s)
+ok  con la pantalla bloqueada 40 s envía la ubicación (6 veces, espera máxima 9.0 s)
+ok  una parada prioritaria llega como notificación con la pantalla bloqueada (1.7 s)
 ok  guarda los cambios sin señal, los conserva si la app se cierra de golpe y los envía al volver la red
 ok  al finalizar la jornada deja de compartir la ubicación
 
-Ejecución larga, con SEGUNDOS_BLOQUEO=420 (antes de añadir a la aplicación la consulta de la cámara):
+Ejecución larga, con SEGUNDOS_BLOQUEO=420, hecha con la versión 2.0:
 ok  con la pantalla bloqueada 420 s envía la ubicación (51 veces, espera máxima 9.4 s)
 ok  una parada prioritaria llega como notificación con la pantalla bloqueada (2.1 s)

@@ -40,9 +40,10 @@ function seguirEnNavegador(alMover, alFallar) {
 
 const seguir = esNativo ? seguirUbicacion : seguirEnNavegador;
 
-/** Envía la ubicación mientras la jornada esté activa. Devuelve un aviso si no es posible. */
+/** Envía la ubicación mientras la jornada esté activa. Devuelve la última y un aviso si no es posible. */
 export function useGps(activa) {
   const [aviso, setAviso] = useState('');
+  const [posicion, setPosicion] = useState(null);
   useEffect(() => {
     if (!activa) return undefined;
     let ultima = null;
@@ -51,12 +52,13 @@ export function useGps(activa) {
       if (!ultima || Date.now() - enviada < INTERVALO) return;
       enviada = Date.now();
       const { latitude: lat, longitude: lng, accuracy: precision } = ultima;
+      setPosicion({ lat, lng });
       // Una posición perdida no se guarda: la siguiente la reemplaza.
       api('registrarPosicion', { lat, lng, precision }).then(({ alertas }) => notificarAlertas(alertas), () => {});
     };
     // Con la pantalla bloqueada Android frena los relojes de la página, pero no las posiciones.
-    const dejar = seguir((posicion) => {
-      ultima = posicion;
+    const dejar = seguir((lectura) => {
+      ultima = lectura;
       setAviso('');
       enviar();
     }, (codigo) => setAviso(SIN_SENAL[codigo]));
@@ -65,7 +67,8 @@ export function useGps(activa) {
       dejar();
       clearInterval(reloj);
       setAviso('');
+      setPosicion(null);
     };
   }, [activa]);
-  return aviso;
+  return { aviso, posicion };
 }
