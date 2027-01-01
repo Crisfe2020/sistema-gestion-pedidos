@@ -1,4 +1,4 @@
-import { api, enlaceSeguimiento } from '../api.js';
+import { api, enlacesPublicos, enlaceSeguimiento } from '../api.js';
 import { Aviso, Encabezado, Resultado } from '../componentes/basicos.jsx';
 import { Mapa } from '../componentes/Mapa.jsx';
 import { cantidad, fechaHora, horaCorta, useAccion, useConsulta, useEnVivo } from '../utiles.js';
@@ -22,13 +22,13 @@ function Repartidor({ nombre, desde, posicion, ruta }) {
           {actual && <span>Va hacia {actual.cliente.nombre}</span>}
         </>
       ) : <span>Sin ruta en curso</span>}
-      <small>{posicion ? `Ubicación de las ${horaCorta(posicion.fecha)}` : `En jornada desde las ${horaCorta(desde)}, sin ubicación todavía`}</small>
+      <small>{posicion ? `Ubicación de las ${horaCorta(posicion.fecha)}` : `En línea desde las ${horaCorta(desde)}, sin ubicación todavía`}</small>
     </li>
   );
 }
 
 function enlaceEnvio({ canal, destino, mensaje, seguimiento }) {
-  const texto = encodeURIComponent(`${mensaje} ${enlaceSeguimiento(seguimiento)}`);
+  const texto = encodeURIComponent(enlacesPublicos() ? `${mensaje} ${enlaceSeguimiento(seguimiento)}` : mensaje);
   return canal === 'correo' ? `mailto:${destino}?subject=${encodeURIComponent('Tu pedido')}&body=${texto}` : `https://wa.me/${destino}?text=${texto}`;
 }
 
@@ -81,8 +81,8 @@ export function Monitoreo() {
               ]}
             />
             <aside className="tarjeta">
-              <h2>{cantidad(repartidores.length, 'repartidor', 'repartidores')} en jornada</h2>
-              {repartidores.length === 0 && <p>Aparecen aquí cuando inician su jornada.</p>}
+              <h2>{cantidad(repartidores.length, 'repartidor', 'repartidores')} en línea</h2>
+              {repartidores.length === 0 && <p>Aparecen aquí cuando se ponen en línea.</p>}
               <ul className="repartidores">{repartidores.map((r) => <Repartidor key={r.id} {...r} />)}</ul>
             </aside>
           </div>

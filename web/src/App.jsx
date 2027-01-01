@@ -52,9 +52,9 @@ function Pagina({ seccion, partes, ...props }) {
     case 'monitoreo': return <Monitoreo />;
     case 'clientes': return <Clientes {...props} />;
     case 'productos': return <Productos {...props} />;
-    case 'usuarios': return props.usuario.rol === 'admin' ? <Usuarios /> : <Panel />;
+    case 'usuarios': return props.usuario.rol === 'admin' ? <Usuarios /> : <Panel {...props} />;
     case 'ajustes': return <Ajustes {...props} />;
-    default: return <Panel />;
+    default: return <Panel {...props} />;
   }
 }
 
@@ -91,6 +91,7 @@ function Oficina() {
     await api('cerrarSesion').catch(() => {});
     olvidarSesion();
     olvidarJornada();
+    window.location.hash = ''; // quien entre después empieza en su inicio
     setUsuario(null);
   }
 

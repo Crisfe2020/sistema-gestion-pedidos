@@ -24,7 +24,7 @@ export const TRANSICIONES = {
 };
 
 export const MOTIVOS = {
-  ausente: 'Cliente ausente',
+  ausente: 'Nadie recibió el pedido',
   direccion: 'Dirección errada',
   rechazado: 'Cliente rechazó el pedido',
   averiado: 'Producto averiado',

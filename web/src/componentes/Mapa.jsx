@@ -19,7 +19,7 @@ function globo(texto) {
 
 function dibujar(capa, { puntos, lineas }) {
   capa.clearLayers();
-  for (const linea of lineas) L.polyline(linea.map((p) => [p.lat, p.lng]), { color: '#0b5d51', weight: 4, opacity: 0.7, dashArray: '8 8' }).addTo(capa);
+  for (const linea of lineas) L.polyline(linea.map((p) => [p.lat, p.lng]), { color: '#2138cc', weight: 5, opacity: 0.8, dashArray: '8 8' }).addTo(capa);
   for (const punto of puntos) {
     L.marker([punto.lat, punto.lng], { icon: icono(punto), alt: punto.texto, title: punto.texto, zIndexOffset: punto.tipo === 'repartidor' ? 1000 : 0 })
       .bindTooltip(globo(punto.texto))

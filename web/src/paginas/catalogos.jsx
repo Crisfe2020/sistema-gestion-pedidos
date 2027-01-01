@@ -1,5 +1,6 @@
 import { TASAS_IVA } from '../../../nucleo/reglas.js';
 import { Catalogo } from '../componentes/Catalogo.jsx';
+import { Reponer } from '../componentes/Reponer.jsx';
 import { Ubicacion } from '../componentes/Ubicacion.jsx';
 import { dinero } from '../utiles.js';
 
@@ -36,7 +37,7 @@ export function Productos({ usuario }) {
   const numero = { type: 'number', inputMode: 'numeric', required: true, step: 1 };
   return (
     <Catalogo
-      titulo="Productos" singular="producto" puedeEditar={admin} puedeEliminar={admin}
+      titulo="Productos" singular="producto" accion={Reponer} puedeEditar={admin} puedeEliminar={admin}
       operaciones={{ listar: 'listarProductos', crear: 'crearProducto', editar: 'editarProducto', eliminar: 'eliminarProducto' }}
       columnas={[
         { titulo: 'Producto', clase: 'fuerte', valor: (p) => p.nombre },

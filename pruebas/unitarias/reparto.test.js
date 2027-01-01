@@ -98,6 +98,8 @@ describe.each([
       const cambiada = await admin('editarRuta', { id: ruta.id, repartidorId: camilo.id, pedidoIds: [7, 3, 5] });
       expect(cambiada.paradas.map((p) => p.pedidoId)).toEqual([7, 3, 5]);
       expect((await camilo('miJornada')).alertas).toMatchObject([{ mensaje: 'Cambió el orden de tus paradas.' }]);
+      await camilo('iniciarJornada');
+      expect((await camilo('registrarPosicion', { lat: 4.6, lng: -74.1 })).alertas).toMatchObject([{ mensaje: 'Cambió el orden de tus paradas.' }]);
       await admin('editarRuta', { id: ruta.id, repartidorId: diana.id, pedidoIds: [7, 3, 5] });
       expect((await camilo('miJornada')).ruta).toBeNull();
       expect((await diana('miJornada')).ruta.paradas).toHaveLength(3);
@@ -148,11 +150,12 @@ describe.each([
       const { resumen, ruta } = await camilo('miJornada');
       expect(resumen).toMatchObject({ total: 5, entregadas: 0, fallidas: 0, pendientes: 5 });
       expect(resumen.minutosRestantes).toBeGreaterThan(0);
+      expect((await camilo('miJornada')).deposito).toMatchObject({ empresa: 'Distribuidora La Sabana', lat: 4.6352 });
       expect(ruta.paradas[0]).toMatchObject({ numero: 'PED-00003', cliente: { telefono: '300 555 0103', referencia: 'Segundo piso' }, items: [{ codigo: 'CAF-500' }, {}] });
     });
     it('no sale con pedidos sin alistar', async () => {
       await rutaPara(camilo, [3, 4]);
-      await expect(camilo('iniciarRuta')).rejects.toThrow('Inicia tu jornada');
+      await expect(camilo('iniciarRuta')).rejects.toThrow('Ponte en línea');
       await camilo('iniciarJornada');
       await expect(camilo('iniciarRuta')).rejects.toThrow('Faltan pedidos por alistar: PED-00004');
     });
@@ -162,12 +165,16 @@ describe.each([
       await expect(cerrar(3, { estado: 'entregada' })).rejects.toMatchObject({ estado: 400 });
       await expect(cerrar(3, { estado: 'entregada', prueba: { tipo: 'foto', valor: 'data:text/html;base64,AAAA' } })).rejects.toThrow('imagen');
       await cerrar(3, { estado: 'entregada', prueba: { tipo: 'foto', valor: FOTO, recibe: 'Marta' } });
-      expect(await vendedor('pruebaEntrega', { id: 3 })).toMatchObject({ tipo: 'foto', imagen: FOTO, recibe: 'Marta', repartidor: 'Camilo Reparto' });
+      expect(await vendedor('pruebaEntrega', { id: 3 })).toMatchObject([{ tipo: 'foto', imagen: FOTO, recibe: 'Marta', repartidor: 'Camilo Reparto' }]);
       await expect(cerrar(5, { estado: 'fallida' })).rejects.toThrow('motivo');
-      await cerrar(5, { estado: 'fallida', motivo: 'ausente', nota: 'Llamé dos veces' });
+      await expect(cerrar(5, { estado: 'fallida', motivo: 'ausente' })).rejects.toThrow('Toma una foto');
+      await expect(cerrar(5, { estado: 'fallida', motivo: 'ausente', foto: 'data:text/html;base64,AAAA' })).rejects.toThrow('no es válida');
+      expect((await admin('obtenerPedido', { id: 5 })).estado).toBe('en_ruta');
+      await cerrar(5, { estado: 'fallida', motivo: 'ausente', nota: 'Llamé dos veces', foto: FOTO });
+      expect(await vendedor('pruebaEntrega', { id: 5 })).toMatchObject([{ tipo: 'novedad', imagen: FOTO, repartidor: 'Camilo Reparto' }]);
       const fallido = await admin('obtenerPedido', { id: 5 });
       expect(fallido).toMatchObject({ estado: 'fallido' });
-      expect(fallido.historial.at(-1)).toMatchObject({ nota: 'Cliente ausente: Llamé dos veces', usuario: 'Camilo Reparto' });
+      expect(fallido.historial.at(-1)).toMatchObject({ nota: 'Nadie recibió el pedido: Llamé dos veces', usuario: 'Camilo Reparto' });
       const { pin } = (await seguir(await enlace(7))).entrega;
       await cerrar(7, { estado: 'entregada', prueba: { tipo: 'pin', valor: pin } });
       const { resumen, ruta } = await camilo('miJornada');
@@ -195,12 +202,14 @@ describe.each([
     });
     it('un pedido fallido se reprograma y vuelve a salir', async () => {
       await salir(camilo, [3]);
-      await camilo('actualizarParada', { id: 3, estado: 'fallida', motivo: 'ausente' });
+      await camilo('actualizarParada', { id: 3, estado: 'fallida', motivo: 'ausente', foto: FOTO });
       await admin('reprogramarPedido', { id: 3, fechaEntrega: HOY });
       expect(await admin('obtenerPedido', { id: 3 })).toMatchObject({ estado: 'listo', rutaId: null });
       await rutaPara(camilo, [3]);
       await camilo('iniciarRuta');
       expect((await seguir(await enlace(3))).estado).toBe('en_ruta');
+      await camilo('actualizarParada', { id: 3, estado: 'entregada', prueba: { tipo: 'firma', valor: FOTO } });
+      expect((await admin('pruebaEntrega', { id: 3 })).map((p) => p.tipo)).toEqual(['firma', 'novedad']);
     });
     it('solo va hacia una parada a la vez', async () => {
       await salir(camilo, [3, 5]);
@@ -233,7 +242,7 @@ describe.each([
       await camilo('finalizarJornada');
       expect((await admin('monitoreo')).repartidores).toEqual([]);
       expect(almacen.listar('posiciones')).toEqual([]);
-      await expect(camilo('registrarPosicion', { lat: 4.64, lng: -74.07 })).rejects.toThrow('jornada');
+      await expect(camilo('registrarPosicion', { lat: 4.64, lng: -74.07 })).rejects.toThrow('Ponte en línea');
     });
   });
 

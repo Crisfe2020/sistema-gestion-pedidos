@@ -1,6 +1,12 @@
 {
   "name": "gestion-pedidos-movil",
-  "version": "1.0.0",
+  "version": "2.2.0",
   "private": true,
-  "dependencies": { "@capacitor/android": "*", "@capacitor/core": "*" }
+  "dependencies": {
+    "@capacitor-community/background-geolocation": "*",
+    "@capacitor/android": "*",
+    "@capacitor/core": "*",
+    "@capacitor/local-notifications": "*",
+    "@capacitor/preferences": "*"
+  }
 }

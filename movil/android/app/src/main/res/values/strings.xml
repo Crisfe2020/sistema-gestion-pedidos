@@ -4,4 +4,7 @@
     <string name="title_activity_main">Gestión de Pedidos</string>
     <string name="package_name">co.aca.gestionpedidos</string>
     <string name="custom_url_scheme">co.aca.gestionpedidos</string>
+    <string name="capacitor_background_geolocation_notification_channel_name">Jornada activa</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_reparto</string>
+    <string name="capacitor_background_geolocation_notification_color">#2138cc</string>
 </resources>

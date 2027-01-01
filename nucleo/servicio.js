@@ -200,6 +200,15 @@ export class ServicioPedidos extends ServicioBase {
     return this.almacen.guardar('productos', producto);
   }
 
+  /** Suma las unidades recibidas a lo que haya en ese momento, sin pisar las ventas recientes. */
+  reponerProducto({ id, cantidad }) {
+    const unidades = reglas.entero(cantidad, 'La cantidad', { min: 1, max: 100_000 });
+    return this.almacen.transaccion(() => {
+      const producto = this.exigirActivo('productos', id);
+      return this.almacen.guardar('productos', { ...producto, existencias: producto.existencias + unidades });
+    });
+  }
+
   eliminarProducto({ id }) {
     return this.desactivar('productos', id);
   }
@@ -305,10 +314,9 @@ export class ServicioPedidos extends ServicioBase {
     return completo;
   }
 
+  /** Todas las pruebas, la más reciente primero: un pedido puede fallar y entregarse otro día. */
   pruebaEntrega({ id }) {
-    const prueba = this.almacen.buscar('pruebas', 'pedidoId', this.exigir('pedidos', id).id);
-    if (!prueba) throw new ErrorDominio('Este pedido no tiene prueba de entrega.', 404);
-    return prueba;
+    return this.almacen.filtrar('pruebas', 'pedidoId', this.exigir('pedidos', id).id).reverse();
   }
 
   /** Editar un pedido atrasado no obliga a cambiarle el día. */

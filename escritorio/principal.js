@@ -10,7 +10,7 @@ let ventana;
 function abrirVentana() {
   const origen = `http://127.0.0.1:${servidor.puerto}`;
   ventana = new BrowserWindow({
-    width: 1280, height: 820, minWidth: 380, minHeight: 600, backgroundColor: '#f3f6f5',
+    width: 1280, height: 820, minWidth: 380, minHeight: 600, backgroundColor: '#edf0f8',
     icon: join(app.getAppPath(), 'icono.png'),
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false },
   });

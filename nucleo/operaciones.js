@@ -26,6 +26,7 @@ export const OPERACIONES = {
   listarProductos: { metodo: 'GET', ruta: '/productos' },
   crearProducto: { metodo: 'POST', ruta: '/productos', roles: ADMIN },
   editarProducto: { metodo: 'PUT', ruta: '/productos/:id', roles: ADMIN },
+  reponerProducto: { metodo: 'POST', ruta: '/productos/:id/reponer', roles: ADMIN },
   eliminarProducto: { metodo: 'DELETE', ruta: '/productos/:id', roles: ADMIN },
 
   listarPedidos: { metodo: 'GET', ruta: '/pedidos' },

@@ -51,7 +51,7 @@ function Tabla({ filas, columnas, acciones }) {
 }
 
 /** Pantalla de listado, búsqueda, alta, edición y borrado de un catálogo. */
-export function Catalogo({ titulo, singular, operaciones, columnas, campos, puedeEditar, puedeEliminar, buscable = true, extra }) {
+export function Catalogo({ titulo, singular, operaciones, columnas, campos, puedeEditar, puedeEliminar, buscable = true, extra, accion: Accion }) {
   const [texto, setTexto] = useState('');
   const [editada, setEditada] = useState(null);
   const [borrada, setBorrada] = useState(null);
@@ -64,6 +64,7 @@ export function Catalogo({ titulo, singular, operaciones, columnas, campos, pued
   });
   const acciones = (fila) => (
     <>
+      {Accion && <Accion producto={fila} alTerminar={consulta.recargar} />}
       <button type="button" aria-label={`Editar ${fila.nombre}`} onClick={() => setEditada(fila)}>Editar</button>
       {puedeEliminar && (
         <button type="button" className="tenue" aria-label={`Eliminar ${fila.nombre}`} onClick={() => setBorrada(fila)}>Eliminar</button>

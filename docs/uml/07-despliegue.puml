@@ -14,8 +14,8 @@ node "Computador Windows" as PC {
   artifact "Gestion de Pedidos.exe" as A2
   database "pedidos.db local" as D2
 }
-node "Teléfono Android 8+" as TEL {
-  artifact "GestionPedidos.apk" as A3
+node "Teléfono del repartidor (Android 8+)" as TEL {
+  artifact "GestionPedidos.apk\nservicio de ubicación" as A3
   database "Datos del WebView" as D3
 }
 node "Navegador de la empresa" as NAV
@@ -33,6 +33,6 @@ REP --> A1 : HTTPS
 CLI --> A1 : HTTPS, enlace único
 NAV --> PG : HTTPS
 A2 ..> A1 : opcional
-A3 ..> A1 : opcional
+A3 --> A1 : ubicación, cambios y alertas
 R ..> PG : publica
 @enduml
