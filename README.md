@@ -16,7 +16,7 @@ Funciona en tres entornos con el mismo código de negocio:
 | Escritorio (Windows) | Electron | SQLite en el computador |
 | Móvil (Android 8 o superior) | Capacitor | En el teléfono |
 
-> La aplicación Android es la versión 2.1, con el módulo de reparto. El instalador de Windows sigue en la 1.0, anterior a ese módulo: para usarlo en el computador, abre la web.
+> La aplicación Android es la versión 2.2, con el módulo de reparto. El instalador de Windows sigue en la 1.0, anterior a ese módulo: para usarlo en el computador, abre la web.
 
 Cada entorno funciona por separado y sin internet. Para compartir los datos, abre **Ajustes > Conexión** en el escritorio o el móvil y escribe la dirección del servidor web.
 
@@ -55,7 +55,7 @@ Los ejecutables se guardan con Git LFS. Descárgalos desde la página del reposi
 - **SmartScreen** muestra un aviso: elige **Más información > Ejecutar de todas formas**.
 - **Smart App Control**, si está activo, lo bloquea sin dar esa opción. En ese equipo usa la versión desde el código con `npm run escritorio`. La solución definitiva es firmar el instalador con un certificado.
 
-**Android:** copia `ejecutables/GestionPedidos-2.1.0.apk` al teléfono, ábrelo y permite instalar aplicaciones de ese origen. Si ya tenías la 1.0, la actualiza y conserva sus pedidos. Es una compilación de depuración, pensada para evaluar la aplicación y no para publicarla en Google Play.
+**Android:** copia `ejecutables/GestionPedidos-2.2.0.apk` al teléfono, ábrelo y permite instalar aplicaciones de ese origen. Si ya tenías la 1.0, la actualiza y conserva sus pedidos. Es una compilación de depuración, pensada para evaluar la aplicación y no para publicarla en Google Play.
 
 ## Ejecutar desde el código
 
@@ -107,7 +107,7 @@ Si aparece `EBUSY` sobre `app.asar`, Visual Studio Code tiene abierto el resulta
 Necesitas JDK 21 y el SDK de Android, con las variables `JAVA_HOME` y `ANDROID_HOME`.
 
 ```bash
-npm run build:movil        # genera ejecutables/GestionPedidos-2.1.0.apk
+npm run build:movil        # genera ejecutables/GestionPedidos-2.2.0.apk
 ```
 
 ## Desplegar en la web

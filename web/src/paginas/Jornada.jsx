@@ -54,8 +54,8 @@ function Contacto({ cliente }) {
 function ParadaCerrada({ parada, orden }) {
   return (
     <li className="tarjeta parada cerrada">
-      <strong>{orden}. {parada.cliente.nombre}</strong>
-      <span className={parada.estado === 'fallida' ? 'bajo' : ''}>{CERRADA[parada.estado]}{parada.porEnviar && ', por enviar'}</span>
+      <strong><span className="orden">{orden}</span> {parada.cliente.nombre}</strong>
+      <span className={parada.estado === 'fallida' ? 'bajo' : 'entregada-hoy'}>{CERRADA[parada.estado]}{parada.porEnviar && ', por enviar'}</span>
     </li>
   );
 }
@@ -102,7 +102,7 @@ function Parada({ parada, orden, actual, enCurso, cambiar }) {
   return (
     <li className={`tarjeta parada ${actual ? 'actual' : ''}`} aria-label={`Parada ${orden}, ${cliente.nombre}`}>
       <div className="cabeza">
-        <h2>{orden}. {cliente.nombre}</h2>
+        <h2><span className="orden">{orden}</span> {cliente.nombre}</h2>
         {parada.prioridad && <strong className="sello">Prioritario</strong>}
         {parada.minutos && <span>{duracion(parada.minutos)}</span>}
       </div>

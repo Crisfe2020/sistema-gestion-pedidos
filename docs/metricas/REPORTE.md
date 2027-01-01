@@ -25,7 +25,7 @@ Las herramientas de desarrollo suman 8 avisos (0 críticos, 1 altos, 7 moderados
 | --- | --- | --- | --- | --- |
 | `nucleo` | 15 | 1492 | 323 | 2,10 |
 | `servidor` | 5 | 431 | 75 | 1,63 |
-| `web/src` | 26 | 2470 | 515 | 1,77 |
+| `web/src` | 26 | 2483 | 517 | 1,78 |
 | `escritorio` | 1 | 47 | 9 | 1,78 |
 | `pruebas` | 14 | 1497 | 316 | 1,21 |
 

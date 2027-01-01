@@ -163,7 +163,7 @@ function Ruta({ ruta, deposito, admin, ...edicion }) {
   const recorrido = [deposito, ...paradas.map((p) => p.cliente)];
   return (
     <section className="tarjeta ruta" aria-label={`Ruta ${ruta.id}`}>
-      <h2>Ruta {ruta.id}: {ruta.repartidor} <span className={`sello ${ruta.estado}`}>{ESTADO_RUTA[ruta.estado]}</span></h2>
+      <h2>Ruta {ruta.id}: {ruta.repartidor} {ruta.vehiculo && <span className="placa">{ruta.vehiculo}</span>} <span className={`sello ${ruta.estado}`}>{ESTADO_RUTA[ruta.estado]}</span></h2>
       <p>
         {cantidad(paradas.length, 'parada')}, {kilometros(ruta.distanciaKm)}, {duracion(ruta.duracionMin)}.{' '}
         <small>{ruta.fuente === 'calles' ? 'Calculado por calles.' : 'Tiempo estimado según distancia y hora del día.'}</small>

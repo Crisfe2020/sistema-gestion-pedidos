@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-Relaciona cada requerimiento con el código que lo implementa y la prueba que lo verifica, como pide ISO/IEC/IEEE 29119. Corresponde a la web y a la aplicación Android 2.1.
+Relaciona cada requerimiento con el código que lo implementa y la prueba que lo verifica, como pide ISO/IEC/IEEE 29119. Corresponde a la web y a la aplicación Android 2.2.
 
 - **Cumple:** implementado y comprobado con una prueba automática.
 - **Parcial:** funciona, con el límite que se indica.
@@ -44,7 +44,7 @@ Además de los requerimientos iniciales, el administrador repone existencias des
 | RNF-07 | Pérdida de red | `cola.js`, `sw.js`; jornada entrega, recarga sin red y sincroniza | Cumple |
 | RNF-08 | Disponibilidad de 99,5 % | `/api/salud` y revisión de salud del contenedor | Sin verificar: requiere operar el servicio y medirlo |
 | RNF-09 | Direcciones locales | `direcciones.js` normaliza Carrera, Calle, Diagonal y Transversal (geo) | Parcial: el buscador público encuentra la calle, pero no siempre el número (en una prueba real falló por unos 2,5 km). La persona debe marcar el punto exacto |
-| RNF-10 | Botones de 48 px y contraste | jornada mide los botones del repartidor | Cumple: contraste calculado entre 6,0 y 16,6 a 1 en textos y botones principales |
+| RNF-10 | Botones de 48 px y contraste | jornada mide los botones del repartidor | Cumple: contraste calculado de 5,5 a 1 o más en textos, estados y botones |
 | RNF-11 | Cada repartidor ve solo lo suyo | reparto intenta leer y cambiar la ruta de otro repartidor | Cumple |
 
 ## Normas

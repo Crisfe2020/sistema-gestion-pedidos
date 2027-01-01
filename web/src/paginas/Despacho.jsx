@@ -85,7 +85,7 @@ function Carga({ fecha }) {
           <div className="pie sin-impresion"><button type="button" onClick={() => window.print()}>Imprimir</button></div>
           {grupos.map((g) => (
             <section key={g.titulo} className="carga">
-              <h2>{g.titulo}{g.vehiculo && `, ${g.vehiculo}`} <small>{cantidad(g.pedidos, 'pedido')}</small></h2>
+              <h2>{g.titulo} {g.vehiculo && <span className="placa">{g.vehiculo}</span>} <small>{cantidad(g.pedidos, 'pedido')}</small></h2>
               <table>
                 <thead><tr><th>Producto</th><th>Código</th><th className="numero">Cantidad</th><th className="numero">Pedidos</th><th>Observaciones</th></tr></thead>
                 <tbody>

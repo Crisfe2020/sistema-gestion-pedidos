@@ -4,5 +4,5 @@
   "webDir": "../web/dist-local",
   "loggingBehavior": "none",
   "server": { "androidScheme": "http" },
-  "android": { "useLegacyBridge": true, "backgroundColor": "#f3f6f5" }
+  "android": { "useLegacyBridge": true, "backgroundColor": "#edf0f8" }
 }

@@ -42,7 +42,7 @@ function Firma({ alCambiar }) {
   const empezar = (e) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     const pincel = lienzo.current.getContext('2d');
-    Object.assign(pincel, { lineWidth: 5, lineCap: 'round', lineJoin: 'round', strokeStyle: '#13211e' });
+    Object.assign(pincel, { lineWidth: 5, lineCap: 'round', lineJoin: 'round', strokeStyle: '#10163a' });
     pincel.beginPath();
     pincel.moveTo(...punto(e));
     trazando.current = true;

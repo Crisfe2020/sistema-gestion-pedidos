@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { NOMBRE_ESTADO, RUTA } from '../../../nucleo/reglas.js';
+import { NOMBRE_ESTADO } from '../../../nucleo/reglas.js';
 
 export function Campo({ etiqueta, ayuda, opciones, ...props }) {
   const id = useId();
@@ -50,18 +50,8 @@ export function Resultado({ consulta, vacio, children }) {
   return children(consulta.datos);
 }
 
-/** Avance del pedido: un tramo por etapa. */
-export function Avance({ estado }) {
-  const etapa = RUTA.indexOf(estado);
-  return (
-    <span className={`avance ${estado}`}>
-      <span className="tramos" aria-hidden="true">
-        {RUTA.map((paso, i) => <i key={paso} className={i <= etapa ? 'hecho' : ''} />)}
-      </span>
-      {NOMBRE_ESTADO[estado]}
-    </span>
-  );
-}
+/** Estado del pedido, con un color por etapa. */
+export const Avance = ({ estado }) => <span className={`avance ${estado}`}>{NOMBRE_ESTADO[estado]}</span>;
 
 export function Pestanas({ nombre, opciones, actual, alElegir }) {
   return (
